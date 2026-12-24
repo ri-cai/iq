@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>IQ</title>
 <meta name="description" content="Daily puzzles, maths training and quick brain games: Word, Bee, Equation, Chess, Globe, Sudoku, Speed Maths and more.">
 <meta name="theme-color" content="#F3F4F8" media="(prefers-color-scheme: light)">
@@ -34,7 +34,7 @@
     --accent: #7D93F2; --good: #3DAE6E; --near: #D8A62A; --miss: #4E5466; --bad: #EF6B6B; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); touch-action: pan-x pan-y; }   /* scroll, but never zoom (the Globe map zooms itself) */
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.45 var(--font); -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -380,8 +380,13 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .sm .mm-err { margin: 0; color: var(--bad); font-size: 15px; font-weight: 700; }
 .sm .sm-import { align-self: center; }
 .sm .sm-importbox { gap: 10px; padding-bottom: 14px; }
-.sm .sm-importbox textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 500 15px ui-monospace, Menlo, monospace; resize: vertical; }
+.sm .sm-importbox textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 500 16px ui-monospace, Menlo, monospace; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { .sm .tick.show { animation: none; } .sm .toggle span { transition: none; } }
+/* iPhone home-screen apps on iOS 26 blur the page just below the status bar; start everything beneath that blur. */
+@media (display-mode: standalone) {
+  :root { padding-top: calc(env(safe-area-inset-top, 0px) + 24px); }
+  .sm .game, .sm .practice { padding-top: calc(env(safe-area-inset-top, 0px) + 24px); }
+}
 .score-note { color: var(--muted); font-weight: 700; }
 </style>
 </head>
@@ -394,6 +399,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
 const isTouch = () => matchMedia('(pointer: coarse)').matches;
+
+// No zooming the pages on iPhone. Safari sometimes ignores the page's no-zoom setting, so stop the pinch gesture itself;
+// the Globe map handles its own pinching with pointer events, which this doesn't touch.
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
 /* ---------- days and seeded randomness: the same daily puzzle all day, a new one at midnight ---------- */
 function dayNumber(date = new Date()) { return Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 1)) / 86400000); }
@@ -1089,7 +1098,7 @@ GAMES.globe = (() => {
   function paintView() { const svg = $('#map svg'); if (svg) svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); }
   function wireMap() {
     const m = $('#map svg'); if (!m) return;
-    m.addEventListener('pointerdown', e => { m.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); start = { view: { ...view }, pts: new Map(pointers) }; });
+    m.addEventListener('pointerdown', e => { try { m.setPointerCapture(e.pointerId); } catch (er) { /* fine without it */ } pointers.set(e.pointerId, [e.clientX, e.clientY]); start = { view: { ...view }, pts: new Map(pointers) }; });
     m.addEventListener('pointermove', e => {
       if (!pointers.has(e.pointerId) || !start) return;
       pointers.set(e.pointerId, [e.clientX, e.clientY]);
