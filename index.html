@@ -3103,7 +3103,7 @@ window.SM = {
 // A game only draws while its own page is open (some finish an action a moment after a tap).
 Object.values(GAMES).forEach(g => { const d = g.draw; g.draw = function () { if (current !== g || !document.getElementById('stage')) return; return d.apply(this, arguments); }; });
 render();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 </script>
 </body>
