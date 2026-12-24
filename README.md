@@ -2,9 +2,9 @@
 
 Daily puzzles, maths training and quick brain games, free and offline, on your iPhone and PC.
 
-- **Today’s puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe and Sudoku.
-- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability and Markets.
-- **Training** (about a minute each, best scores kept): Memory grid, Sequences, Triples and Colour clash.
+- **Today’s puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe, Sudoku, Code (crack the colour code) and Nonogram (picture logic).
+- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability, Markets, and Kelly (how much to bet on a 60% coin).
+- **Training** (best scores kept): Memory grid, Sequences, Triples, Colour clash, N-back and Minesweeper.
 
 ## Put it online
 

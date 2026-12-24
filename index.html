@@ -26,6 +26,7 @@
   --c-word: #2F8F5B; --c-bee: #E3A514; --c-equation: #6E4FC9; --c-chess: #3E4A5E; --c-globe: #1F78B4;
   --c-sudoku: #C8413A; --c-memory: #0E9384; --c-sequences: #E0711B; --c-triples: #A83B8F; --c-clash: #4155D4;
   --c-mental: #2E4A42; --c-advanced: #2E4A42; --c-probability: #2E4A42; --c-markets: #2E4A42;
+  --c-code: #0B7285; --c-nonogram: #D6336C; --c-mines: #5C940D; --c-nback: #7048E8; --c-kelly: #2E4A42;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -195,7 +196,7 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; width: min(100%, 470px); }
 .pad button { height: clamp(42px, 6.4dvh, 54px); border: 0; border-radius: 10px; background: var(--soft); font-size: 24px; font-weight: 750; }
 .tools { display: flex; gap: 8px; width: min(100%, 470px); }
-.tools button { flex: 1; min-height: clamp(40px, 5.6dvh, 46px); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; font-weight: 700; }
+.tools button { flex: 1; white-space: nowrap; padding: 0 14px; min-height: clamp(40px, 5.6dvh, 46px); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; font-weight: 700; }
 .tools button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .timer { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; }
 
@@ -224,6 +225,66 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .clash-btns button { min-height: 66px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 20px; font-weight: 800; }
 .clash-btns button.right { background: var(--good); color: #fff; } .clash-btns button.wrong { background: var(--bad); color: #fff; }
 .big-start { min-height: 58px; min-width: 220px; }
+/* Code */
+.cboard { display: grid; gap: 5px; }
+.crow { display: grid; grid-template-columns: 18px auto auto; align-items: center; gap: 10px; padding: 3px 8px; border-radius: 10px; }
+.cboard { --ps: 30px; }
+.crow.live { background: var(--surface); box-shadow: 0 0 0 1.5px var(--line); }
+.cnum { color: var(--muted); font-size: 12px; font-weight: 700; text-align: right; }
+.cpegs { display: flex; gap: 6px; }
+.cpegs.reveal { justify-content: center; margin: 4px 0 12px; }
+.peg { display: block; width: var(--ps, 30px); height: var(--ps, 30px); border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18); }
+.cpegs.reveal .peg { --ps: 34px; }
+.peg.empty { background: var(--soft); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .15); }
+.peg.dim { opacity: .45; }
+.pegbtn { padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.cfb { display: grid; grid-template-columns: repeat(2, calc(var(--ps, 30px) * .34)); gap: calc(var(--ps, 30px) * .08); }
+.cfb i { width: calc(var(--ps, 30px) * .34); height: calc(var(--ps, 30px) * .34); border-radius: 50%; border: 1.5px solid var(--line); }
+.cfb i.b { background: var(--ink); border-color: var(--ink); }
+.cfb i.w { background: #fff; border-color: var(--ink); }
+.palette { display: flex; gap: 10px; justify-content: center; }
+.pal { width: 44px; height: 44px; border: 3px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line), inset 0 -3px 0 rgba(0, 0, 0, .18); }
+/* Nonogram */
+.nono { display: grid; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ncol, .nrow { display: flex; color: var(--ink); font-size: calc(var(--nc) * .5); font-weight: 800; line-height: 1.05; }
+.ncol { flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 3px; }
+.nrow { justify-content: flex-end; align-items: center; gap: calc(var(--nc) * .22); padding-right: 5px; }
+.ncol.ok, .nrow.ok { color: var(--muted); opacity: .45; }
+.nc { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); position: relative; }
+.nono > .nc:nth-child(1) { border-top: 0; }
+.nc.f { background: var(--ink); }
+.nc.x::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: calc(var(--nc) * .55); }
+.nc.b5 { border-right: 2px solid var(--ink); }
+.nc.d5 { border-bottom: 2px solid var(--ink); }
+/* Minesweeper */
+.mboard { display: grid; gap: 2px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mc { padding: 0; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--c-mines) 22%, var(--soft)); font-size: calc(var(--mc) * .55); font-weight: 800; line-height: 1; }
+.mc.open { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.mc.flag { color: var(--bad); }
+.mc.mine { color: var(--ink); }
+.mc.boom { background: var(--bad); color: #fff; }
+/* N-back */
+.nbgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; aspect-ratio: 1; }
+.nbc { border-radius: 12px; background: var(--soft); transition: background .08s; }
+.nbc.on { background: var(--c-nback); }
+.nbmatch { min-width: 220px; min-height: 60px; font-size: 20px; }
+.nbmatch.right { background: var(--good); border-color: var(--good); }
+.nbmatch.wrong { background: var(--bad); border-color: var(--bad); }
+/* Kelly */
+.kbal { font-size: clamp(48px, 15vw, 72px); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kcoin { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); font-size: 32px; font-weight: 800; }
+.kcoin.won { background: var(--good); color: #fff; } .kcoin.lost { background: var(--bad); color: #fff; }
+.kpcts button { min-width: 52px; }
+.kbets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; }
+.kbets .btn { min-height: 58px; font-size: 18px; }
+.kchart { width: 100%; height: 130px; margin: 4px 0; overflow: visible; }
+.kchart polyline { fill: none; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.kchart polyline.you { stroke: var(--accent); } .kchart polyline.k { stroke: var(--good); stroke-dasharray: 5 3; }
+.kchart line.base { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.klegend { display: flex; justify-content: center; gap: 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.klegend i { display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; }
+.klegend i.you { background: var(--accent); } .klegend i.k { background: var(--good); } .klegend i.base { background: var(--line); }
+.kexplain { font-size: 14px; text-align: left; }
 
 /* Maths: the Speed Maths modes */
 .sm { width: 100%; max-width: 560px; font-variant-numeric: tabular-nums; }
@@ -382,9 +443,9 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); toast
 
 /* ---------- games ---------- */
 const GAMES = {};
-const DAILY = ['word', 'bee', 'equation', 'chess', 'globe', 'sudoku'];
-const MATHS = ['mental', 'advanced', 'probability', 'markets'];
-const TRAINING = ['memory', 'sequences', 'triples', 'clash'];
+const DAILY = ['word', 'bee', 'equation', 'chess', 'globe', 'sudoku', 'code', 'nonogram'];
+const MATHS = ['mental', 'advanced', 'probability', 'markets', 'kelly'];
+const TRAINING = ['memory', 'sequences', 'triples', 'clash', 'nback', 'mines'];
 const ICONS = {
   word: '<svg viewBox="0 0 44 44"><rect x="1" y="13" width="13" height="18" rx="3" fill="#fff"/><rect x="15.5" y="13" width="13" height="18" rx="3" fill="#F2C94C"/><rect x="30" y="13" width="13" height="18" rx="3" fill="#fff" opacity=".45"/></svg>',
   bee: '<svg viewBox="0 0 44 44"><path d="M13 4h18l9 18-9 18H13L4 22z" fill="none" stroke="#2A2104" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="22" r="5" fill="#2A2104"/></svg>',
@@ -396,6 +457,11 @@ const ICONS = {
   sequences: '<svg viewBox="0 0 44 44"><text x="22" y="28" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#fff">2 4 8 ?</text></svg>',
   triples: '<svg viewBox="0 0 44 44"><ellipse cx="8" cy="22" rx="5.5" ry="11" fill="#fff"/><path d="M22 10l6 12-6 12-6-12z" fill="none" stroke="#fff" stroke-width="2.6"/><ellipse cx="36" cy="22" rx="5.5" ry="11" fill="#fff" opacity=".5"/></svg>',
   clash: '<svg viewBox="0 0 44 44"><text x="22" y="29" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="17" fill="#FFD43B">RED</text></svg>',
+  code: '<svg viewBox="0 0 44 44"><circle cx="11" cy="15" r="6" fill="#FF8787"/><circle cx="33" cy="15" r="6" fill="#FFD43B"/><circle cx="11" cy="31" r="6" fill="#8CE99A"/><circle cx="33" cy="31" r="6" fill="#fff"/></svg>',
+  nonogram: '<svg viewBox="0 0 44 44"><g fill="#fff"><rect x="14" y="14" width="8" height="8"/><rect x="22" y="14" width="8" height="8"/><rect x="30" y="22" width="8" height="8"/><rect x="14" y="30" width="8" height="8"/><rect x="22" y="30" width="8" height="8"/></g><g fill="none" stroke="#fff" stroke-width="1.4" opacity=".6"><rect x="14" y="14" width="24" height="24"/></g><text x="7" y="21" font-family="sans-serif" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">2</text><text x="26" y="10" font-family="sans-serif" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">1 1</text></svg>',
+  mines: '<svg viewBox="0 0 44 44"><circle cx="22" cy="24" r="10" fill="#fff"/><path d="M22 8v32M6 24h32M11 13l22 22M33 13 11 35" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="2.4" fill="#5C940D"/></svg>',
+  nback: '<svg viewBox="0 0 44 44"><g fill="#fff" opacity=".35"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="16.5" y="3" width="11" height="11" rx="3"/><rect x="3" y="16.5" width="11" height="11" rx="3"/><rect x="30" y="16.5" width="11" height="11" rx="3"/><rect x="3" y="30" width="11" height="11" rx="3"/><rect x="16.5" y="30" width="11" height="11" rx="3"/><rect x="30" y="30" width="11" height="11" rx="3"/><rect x="30" y="3" width="11" height="11" rx="3"/></g><rect x="16.5" y="16.5" width="11" height="11" rx="3" fill="#fff"/></svg>',
+  kelly: '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#fff" stroke-width="3.2"/><text x="22" y="29" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="19" fill="#fff">£</text></svg>',
   mental: '<svg viewBox="0 0 44 44" stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M5 12h12M11 6v12M27 12h12M6 32l10 0M27 27l10 10M37 27 27 37"/><circle cx="11" cy="27" r="1.6" fill="#fff" stroke="none"/><circle cx="11" cy="37" r="1.6" fill="#fff" stroke="none"/></svg>',
   advanced: '<svg viewBox="0 0 44 44"><text x="11" y="20" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#fff">3</text><path d="M5 24h12" stroke="#fff" stroke-width="2.6"/><text x="11" y="38" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#fff">4</text><text x="32" y="31" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#fff">%</text></svg>',
   probability: '<svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><g fill="#fff"><circle cx="14" cy="14" r="3"/><circle cx="30" cy="14" r="3"/><circle cx="22" cy="22" r="3"/><circle cx="14" cy="30" r="3"/><circle cx="30" cy="30" r="3"/></g></svg>',
@@ -1182,6 +1248,219 @@ GAMES.sudoku = (() => {
   return g;
 })();
 
+/* ---------- Code: crack the four-colour code (Mastermind) ---------- */
+GAMES.code = (() => {
+  const g = { id: 'code', name: 'Code', how: '<p>Crack the secret code: four colours, chosen from six, and colours can repeat. You have ten tries.</p><p>After each try, a <b>black</b> dot means a right colour in the right place, and a <b>white</b> dot means a right colour in the wrong place. The dots aren’t in any order.</p>' };
+  const COLS = ['#E03131', '#F08C00', '#F5C800', '#2F9E44', '#1C7ED6', '#9C36B5'], N = 4, ROWS = 10;
+  let st = null, cur = [], practice = false, msg = '';
+  const newCode = r => Array.from({ length: N }, () => rint(r, 0, 5));
+  function mark(guess, code) {
+    let black = 0; const gc = Array(6).fill(0), cc = Array(6).fill(0);
+    for (let i = 0; i < N; i++) { if (guess[i] === code[i]) black++; else { gc[guess[i]]++; cc[code[i]]++; } }
+    let white = 0; for (let c = 0; c < 6; c++) white += Math.min(gc[c], cc[c]);
+    return [black, white];
+  }
+  g.status = () => { const s = dailyState('code'); if (!s) return { text: streakNow('code') ? `Streak ${streakNow('code')}` : 'New puzzle' }; return { done: s.status !== 'playing', text: s.status === 'won' ? `Cracked in ${s.guesses.length}` : s.status === 'lost' ? 'Missed' : plural(s.guesses.length, 'try', 'tries') + ' so far' }; };
+  g.enter = () => { practice = false; cur = []; msg = ''; st = dailyState('code'); if (!st) { st = { code: newCode(dailyRng('code')), guesses: [], status: 'playing' }; setDaily('code', st); } g.draw(); };
+  const peg = (c, extra = '') => `<span class="peg${c === undefined ? ' empty' : ''}${extra}" style="${c === undefined ? '' : `background: ${COLS[c]}`}"></span>`;
+  g.draw = () => {
+    if (!st) return;
+    const rows = [];
+    for (let r = 0; r < ROWS; r++) {
+      const gs = st.guesses[r], live = !gs && r === st.guesses.length && st.status === 'playing';
+      const pegs = Array.from({ length: N }, (_, i) => gs ? peg(gs[i]) : live ? `<button class="pegbtn" data-act="unset" data-i="${i}" aria-label="Slot ${i + 1}">${peg(cur[i])}</button>` : peg(undefined, ' dim')).join('');
+      let fb = '';
+      if (gs) { const [b, w] = mark(gs, st.code); fb = Array.from({ length: N }, (_, i) => `<i class="${i < b ? 'b' : i < b + w ? 'w' : ''}"></i>`).join(''); }
+      rows.push(`<div class="crow${live ? ' live' : ''}"><span class="cnum">${r + 1}</span><div class="cpegs">${pegs}</div><div class="cfb" aria-label="${gs ? mark(gs, st.code).join(' black, ') + ' white' : ''}">${fb}</div></div>`);
+    }
+    const done = st.status !== 'playing';
+    const tail = done
+      ? `<div class="result"><h2>${st.status === 'won' ? `Cracked in ${st.guesses.length}` : 'Out of tries'}</h2>${st.status === 'won' ? '' : `<p>The code was</p><div class="cpegs reveal">${st.code.map(c => peg(c)).join('')}</div>`}${practice ? '' : statsHtml('code', { wonWord: 'cracked' })}<div class="btn-row">${practice ? '' : '<button class="btn" data-act="share">Share</button>'}<button class="btn primary" data-act="practice">${practice ? 'Another' : 'Practice'}</button></div></div>`
+      : `<div class="palette">${COLS.map((c, i) => `<button class="pal" data-act="pick" data-c="${i}" style="background: ${c}" aria-label="Colour ${i + 1}"></button>`).join('')}</div>
+         <div class="btn-row"><button class="btn" data-act="back1">Delete</button><button class="btn primary" data-act="check"${cur.filter(x => x !== undefined).length === N ? '' : ' disabled'}>Check</button></div>`;
+    $('#stage').innerHTML = `${msg ? `<div class="msg" role="status">${esc(msg)}</div>` : ''}<div class="cboard">${rows.join('')}</div>${tail}`;
+    const t = $('.page-title'); if (t) t.innerHTML = `Code${practice ? '<small>Practice</small>' : ''}`;
+    const board = $('#stage .cboard');
+    fitStage(() => { const ps = Math.max(16, Math.min(40, Math.floor((spareFor(board) - (ROWS - 1) * 5) / ROWS - 6), Math.floor((stageWidth() - 120) / N - 8))); board.style.setProperty('--ps', ps + 'px'); });
+  };
+  function put(c) { const i = cur.findIndex((x, j) => x === undefined && j < N); const k = i < 0 ? (cur.length < N ? cur.length : -1) : i; if (k < 0) return; cur[k] = c; msg = ''; g.draw(); }
+  function check() {
+    if (st.status !== 'playing' || cur.filter(x => x !== undefined).length < N) return;
+    st.guesses.push(cur.slice(0, N)); cur = [];
+    if (mark(st.guesses[st.guesses.length - 1], st.code)[0] === N) st.status = 'won';
+    else if (st.guesses.length >= ROWS) st.status = 'lost';
+    if (!practice) { setDaily('code', st); if (st.status !== 'playing') recordDaily('code', st.status === 'won'); }
+    g.draw();
+  }
+  g.key = k => {
+    if (!st || st.status !== 'playing') return false;
+    if (/^[1-6]$/.test(k)) { put(+k - 1); return true; }
+    if (k === 'Backspace') { g.act('back1'); return true; }
+    if (k === 'Enter') { check(); return true; }
+    return false;
+  };
+  g.act = (act, b) => {
+    if (!st) return false;
+    if (act === 'pick' && st.status === 'playing') { put(+b.dataset.c); return true; }
+    if (act === 'unset' && st.status === 'playing') { cur[+b.dataset.i] = undefined; g.draw(); return true; }
+    if (act === 'back1') { for (let i = N - 1; i >= 0; i--) if (cur[i] !== undefined) { cur[i] = undefined; break; } g.draw(); return true; }
+    if (act === 'check') { check(); return true; }
+    if (act === 'practice') { practice = true; st = { code: newCode(freeRng()), guesses: [], status: 'playing' }; cur = []; msg = ''; g.draw(); return true; }
+    if (act === 'share') { copyText(`Code ${dayNumber()} ${st.status === 'won' ? st.guesses.length : 'X'}/${ROWS}\n` + st.guesses.map(gs => { const [bk, w] = mark(gs, st.code); return '⚫'.repeat(bk) + '⚪'.repeat(w) + '·'.repeat(N - bk - w); }).join('\n')); return true; }
+    return false;
+  };
+  g._code = () => st && st.code.slice();   // used by the tests
+  return g;
+})();
+
+/* ---------- Nonogram: reveal the picture from the number clues ---------- */
+const NONO = (() => {
+  const runs = line => { const out = []; let n = 0; for (const v of line) { if (v === 1) n++; else if (n) { out.push(n); n = 0; } } if (n) out.push(n); return out; };
+  // Every way to place a line's blocks that fits what's already known (0 unknown, 1 filled, 2 empty); returns what's certain.
+  function solveLine(clue, cells) {
+    const L = cells.length, canFill = Array(L).fill(false), canEmpty = Array(L).fill(false), work = Array(L).fill(2);
+    let any = false;
+    const blocks = clue.length ? clue : [];
+    (function place(bi, start) {
+      if (bi === blocks.length) {
+        for (let i = start; i < L; i++) if (cells[i] === 1) return;
+        any = true;
+        for (let i = 0; i < L; i++) { const v = i < start ? work[i] : 2; if (v === 1) canFill[i] = true; else canEmpty[i] = true; }
+        return;
+      }
+      const len = blocks[bi], rest = blocks.slice(bi + 1).reduce((a, x) => a + x + 1, 0);
+      for (let s = start; s + len + rest <= L; s++) {
+        if (s > start && cells[s - 1] === 1) break;
+        let ok = true; for (let i = s; i < s + len; i++) if (cells[i] === 2) { ok = false; break; }
+        if (!ok) continue;
+        if (s + len < L && cells[s + len] === 1) continue;
+        for (let i = start; i < s; i++) work[i] = 2;
+        for (let i = s; i < s + len; i++) work[i] = 1;
+        if (s + len < L) work[s + len] = 2;
+        place(bi + 1, Math.min(L, s + len + 1));
+        for (let i = start; i < Math.min(L, s + len + 1); i++) work[i] = 2;
+      }
+    })(0, 0);
+    if (!any) return null;
+    return cells.map((v, i) => (v ? v : canFill[i] && !canEmpty[i] ? 1 : canEmpty[i] && !canFill[i] ? 2 : 0));
+  }
+  function solvable(rowsC, colsC, n) {
+    const g = Array.from({ length: n }, () => Array(n).fill(0));
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let r = 0; r < n; r++) { const res = solveLine(rowsC[r], g[r]); if (!res) return false; for (let c = 0; c < n; c++) if (res[c] !== g[r][c]) { g[r][c] = res[c]; changed = true; } }
+      for (let c = 0; c < n; c++) { const col = g.map(row => row[c]), res = solveLine(colsC[c], col); if (!res) return false; for (let r = 0; r < n; r++) if (res[r] !== g[r][c]) { g[r][c] = res[r]; changed = true; } }
+    }
+    return g.every(row => row.every(v => v !== 0));
+  }
+  function make(r, n) {
+    for (let tries = 0; tries < 400; tries++) {
+      const p = 0.52 + r() * 0.12, sol = Array.from({ length: n }, () => Array.from({ length: n }, () => (r() < p ? 1 : 2)));
+      const rowsC = sol.map(runs), colsC = Array.from({ length: n }, (_, c) => runs(sol.map(row => row[c])));
+      if (rowsC.some(x => !x.length) || colsC.some(x => !x.length)) continue;
+      if (solvable(rowsC, colsC, n)) return { n, sol: sol.map(row => row.map(v => (v === 1 ? 1 : 0))), rowsC, colsC };
+    }
+    return null;
+  }
+  // The grid the line-by-line logic reaches (used to check puzzles).
+  function solveGrid(rowsC, colsC, n) {
+    const g = Array.from({ length: n }, () => Array(n).fill(0));
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let r = 0; r < n; r++) { const res = solveLine(rowsC[r], g[r]); if (!res) return null; for (let c = 0; c < n; c++) if (res[c] !== g[r][c]) { g[r][c] = res[c]; changed = true; } }
+      for (let c = 0; c < n; c++) { const res = solveLine(colsC[c], g.map(row => row[c])); if (!res) return null; for (let r = 0; r < n; r++) if (res[r] !== g[r][c]) { g[r][c] = res[r]; changed = true; } }
+    }
+    return g;
+  }
+  return { make, runs, solvable, solveLine, solveGrid };
+})();
+GAMES.nonogram = (() => {
+  const g = { id: 'nonogram', name: 'Nonogram', how: '<p>Fill in squares to reveal a picture. The numbers by each row and column give the runs of filled squares in order: <b>3 1</b> means a run of three, a gap, then one.</p><p>Tap or drag to fill. Switch to ✕ to mark squares you know are empty. Every puzzle can be solved by logic alone.</p>' };
+  const SIZES = [[5, 'Small'], [10, 'Medium'], [15, 'Large']];
+  let st = null, practice = false, size = 10, mode = 1, paint = null, timer = 0;
+  function fresh(r, n) { const p = NONO.make(r, n) || NONO.make(freeRng(), n); return { n, sol: p.sol, rowsC: p.rowsC, colsC: p.colsC, grid: Array.from({ length: n }, () => Array(n).fill(0)), status: 'playing', secs: 0 }; }
+  g.status = () => { const s = dailyState('nonogram'); if (!s) return { text: streakNow('nonogram') ? `Streak ${streakNow('nonogram')}` : 'New puzzle' }; return { done: s.status === 'solved', text: s.status === 'solved' ? `Solved in ${fmtTime(s.secs)}` : 'In progress' }; };
+  g.enter = () => { practice = false; mode = 1; st = dailyState('nonogram'); if (!st) { st = fresh(dailyRng('nonogram'), 10); setDaily('nonogram', st); } g.draw(); tick(); };
+  g.leave = () => { clearInterval(timer); if (!practice && st) setDaily('nonogram', st); };
+  function tick() { clearInterval(timer); timer = setInterval(() => { if (!st || st.status !== 'playing' || document.hidden || !current || current.id !== 'nonogram') return; st.secs++; const t = $('.timer'); if (t) t.textContent = fmtTime(st.secs); if (st.secs % 10 === 0 && !practice) setDaily('nonogram', st); }, 1000); }
+  const lineOf = (k, isCol) => isCol ? st.grid.map(row => row[k]) : st.grid[k];
+  const lineDone = (k, isCol) => { const want = isCol ? st.colsC[k] : st.rowsC[k], have = NONO.runs(lineOf(k, isCol)); return have.length === want.length && have.every((v, i) => v === want[i]); };
+  g.draw = () => {
+    if (!st) return;
+    const n = st.n, done = st.status === 'solved';
+    const maxRow = Math.max(...st.rowsC.map(c => c.length)), maxCol = Math.max(...st.colsC.map(c => c.length));
+    let html = `<div class="nono" style="grid-template-columns: auto repeat(${n}, var(--nc)); grid-template-rows: auto repeat(${n}, var(--nc))"><span></span>`;
+    for (let c = 0; c < n; c++) html += `<span class="ncol${lineDone(c, true) ? ' ok' : ''}${(c + 1) % 5 === 0 && c < n - 1 ? ' b5' : ''}">${st.colsC[c].map(v => `<b>${v}</b>`).join('')}</span>`;
+    for (let r = 0; r < n; r++) {
+      html += `<span class="nrow${lineDone(r, false) ? ' ok' : ''}">${st.rowsC[r].map(v => `<b>${v}</b>`).join('')}</span>`;
+      for (let c = 0; c < n; c++) {
+        const v = st.grid[r][c];
+        html += `<span class="nc${v === 1 ? ' f' : v === 2 ? ' x' : ''}${(c + 1) % 5 === 0 && c < n - 1 ? ' b5' : ''}${(r + 1) % 5 === 0 && r < n - 1 ? ' d5' : ''}" data-r="${r}" data-c="${c}"></span>`;
+      }
+    }
+    html += '</div>';
+    const sizes = practice ? `<div class="seg" role="group" aria-label="Size">${SIZES.map(([k, l]) => `<button data-act="nsize" data-v="${k}" aria-pressed="${size === k}">${l}</button>`).join('')}</div>` : '';
+    const tail = done
+      ? `<div class="result"><h2>Solved in ${fmtTime(st.secs)}</h2>${practice ? '' : statsHtml('nonogram')}<div class="btn-row"><button class="btn primary" data-act="practice">${practice ? 'Another' : 'Practice'}</button></div></div>`
+      : `<div class="tools" style="width: auto"><button data-act="nmode" data-v="1" aria-pressed="${mode === 1}">■ Fill</button><button data-act="nmode" data-v="2" aria-pressed="${mode === 2}">✕ Empty</button></div>${practice ? '' : '<button class="link-btn" data-act="practice">Practice puzzles</button>'}`;
+    $('#stage').innerHTML = `${sizes}<div class="hud" style="max-width: 470px"><span class="timer">${fmtTime(st.secs)}</span><span class="score-note">${n}×${n}</span></div>${html}${tail}`;
+    const t = $('.page-title'); if (t) t.innerHTML = `Nonogram${practice ? '<small>Practice</small>' : ''}`;
+    const grid = $('#stage .nono');
+    fitStage(() => {
+      const fromW = (stageWidth() - 8) / (n + maxRow * 0.62 + 0.3), fromH = (spareFor(grid) - 6) / (n + maxCol * 0.8 + 0.3);
+      grid.style.setProperty('--nc', Math.max(14, Math.min(40, Math.floor(Math.min(fromW, fromH)))) + 'px');
+    });
+    wire();
+  };
+  function setCell(r, c, v) {
+    if (st.grid[r][c] === v) return false;
+    st.grid[r][c] = v;
+    const el = $(`#stage .nc[data-r="${r}"][data-c="${c}"]`); if (el) el.className = `nc${v === 1 ? ' f' : v === 2 ? ' x' : ''}${(c + 1) % 5 === 0 && c < st.n - 1 ? ' b5' : ''}${(r + 1) % 5 === 0 && r < st.n - 1 ? ' d5' : ''}`;
+    return true;
+  }
+  function finishCheck() {
+    const solved = st.sol.every((row, r) => row.every((v, c) => (v === 1) === (st.grid[r][c] === 1)));
+    if (solved) { st.status = 'solved'; if (!practice) { setDaily('nonogram', st); recordDaily('nonogram', true); } toast('Solved!'); }
+    else if (!practice) setDaily('nonogram', st);
+    g.draw();
+  }
+  function wire() {
+    const grid = $('#stage .nono'); if (!grid || st.status !== 'playing') return;
+    const cellAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.classList && el.classList.contains('nc') ? el : null; };
+    grid.addEventListener('pointerdown', e => {
+      const el = cellAt(e); if (!el) return;
+      e.preventDefault(); grid.setPointerCapture(e.pointerId);
+      const r = +el.dataset.r, c = +el.dataset.c, now = st.grid[r][c];
+      paint = { v: now === mode ? 0 : mode, r, c, axis: null };   // tapping a square that's already in this mode clears it
+      setCell(r, c, paint.v);
+    });
+    grid.addEventListener('pointermove', e => {
+      if (!paint) return;
+      const el = cellAt(e); if (!el) return;
+      let r = +el.dataset.r, c = +el.dataset.c;
+      if (!paint.axis && (r !== paint.r || c !== paint.c)) paint.axis = r === paint.r ? 'row' : c === paint.c ? 'col' : (Math.abs(r - paint.r) > Math.abs(c - paint.c) ? 'col' : 'row');
+      if (paint.axis === 'row') r = paint.r; else if (paint.axis === 'col') c = paint.c;   // a drag stays in its row or column
+      setCell(r, c, paint.v);
+    });
+    const end = () => { if (!paint) return; paint = null; finishCheck(); };
+    grid.addEventListener('pointerup', end); grid.addEventListener('pointercancel', end);
+  }
+  g.act = (act, b) => {
+    if (act === 'nmode') { mode = +b.dataset.v; g.draw(); return true; }
+    if (act === 'practice' || act === 'nsize') {
+      if (act === 'nsize') size = +b.dataset.v;
+      practice = true; $('#stage').innerHTML = '<p class="score-note">Making a puzzle…</p>';
+      setTimeout(() => { st = fresh(freeRng(), size); g.draw(); tick(); }, 30);
+      return true;
+    }
+    return false;
+  };
+  g._sol = () => st && st.sol;   // used by the tests
+  return g;
+})();
+
 /* ---------- shared bits for the quick training games ---------- */
 function introHtml(id, unit) {
   const best = store.best[id];
@@ -1408,6 +1687,229 @@ GAMES.clash = (() => {
     return false;
   };
   g.key = k => { const map = { r: 0, b: 1, g: 2, y: 3 }; const i = map[String(k).toLowerCase()]; if (s && !s.over && i !== undefined) { const b = document.querySelectorAll('.clash-btns button')[i]; if (b) b.click(); return true; } return false; };
+  return g;
+})();
+
+/* ---------- N-back: does this square match the one n steps back? ---------- */
+GAMES.nback = (() => {
+  const g = { id: 'nback', name: 'N-back', how: '<p>A square lights up, one at a time. Tap <b>Match</b> when it’s in the same place as the one <b>n</b> steps back. In 2-back, that’s the one before last.</p><p>There are three rounds. Do well and the next round goes up a level; struggle and it comes down.</p>' };
+  const STEP = 2200, SHOW = 600, BLOCKS = 3;
+  let s = null, timer = 0;
+  g.status = () => ({ text: store.best.nback ? `Best ${store.best.nback}-back` : 'Play' });
+  g.enter = () => { clearTimeout(timer); s = null; g.draw(); };
+  g.leave = () => clearTimeout(timer);
+  function makeSeq(n, len, r) {
+    const seq = [];
+    for (let i = 0; i < len; i++) { if (i >= n && r() < 0.3) seq.push(seq[i - n]); else { let v; do { v = rint(r, 0, 8); } while (i >= n && v === seq[i - n]); seq.push(v); } }
+    return seq;
+  }
+  function startBlock() {
+    const len = 15 + s.n;
+    Object.assign(s, { seq: makeSeq(s.n, len, freeRng()), i: -1, hits: 0, misses: 0, falses: 0, tapped: false, lit: -1, flash: '' });
+    s.phase = 'run'; g.draw(); timer = setTimeout(step, 900);
+  }
+  function step() {
+    // score the trial that just ended
+    if (s.i >= s.n) { const match = s.seq[s.i] === s.seq[s.i - s.n]; if (match && !s.tapped) s.misses++; }
+    s.i++; s.tapped = false; s.flash = '';
+    if (s.i >= s.seq.length) { endBlock(); return; }
+    s.lit = s.seq[s.i]; g.draw();
+    timer = setTimeout(() => { s.lit = -1; g.draw(); timer = setTimeout(step, STEP - SHOW); }, SHOW);
+  }
+  function endBlock() {
+    const matches = s.seq.filter((v, i) => i >= s.n && v === s.seq[i - s.n]).length;
+    const rate = matches ? s.hits / matches : 1, good = rate >= 0.8 && s.falses <= 2, bad = rate < 0.5 || s.falses > 4;
+    s.log.push({ n: s.n, hits: s.hits, matches, falses: s.falses });
+    if (good) s.reached = Math.max(s.reached, s.n);
+    s.block++;
+    if (s.block >= BLOCKS) { s.phase = 'over'; s.newBest = recordBest('nback', s.reached); g.draw(); return; }
+    s.next = good ? s.n + 1 : bad ? Math.max(1, s.n - 1) : s.n;
+    s.phase = 'between'; g.draw();
+  }
+  g.draw = () => {
+    if (!s) { $('#stage').innerHTML = introHtml('nback', '-back').replace(' -back', '-back') + '<p class="score-note">Starts at 1-back</p>'; setTitle(g.name); return; }
+    if (s.phase === 'over') {
+      $('#stage').innerHTML = `<div class="result"><h2>${s.reached ? `${s.reached}-back` : 'Keep practising'}</h2><p>${s.newBest ? 'New best!' : store.best.nback ? `Your best: ${store.best.nback}-back` : 'Get 80% of the matches with few wrong taps to pass a level.'}</p>
+        <div class="dist" style="max-width: 300px">${s.log.map((b, k) => `<div><span>${k + 1}</span><i class="${b.hits / Math.max(1, b.matches) >= 0.8 && b.falses <= 2 ? 'hit' : ''}" style="width: 100%">${b.n}-back: ${b.hits} of ${b.matches} matches, ${plural(b.falses, 'wrong tap')}</i></div>`).join('')}</div>
+        <div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`;
+      return;
+    }
+    if (s.phase === 'between') {
+      const b = s.log[s.log.length - 1];
+      $('#stage').innerHTML = `<div class="result"><h2>Round ${s.block} done</h2><p>${b.hits} of ${b.matches} matches, ${plural(b.falses, 'wrong tap')}</p><p>Next round: <b>${s.next}-back</b>${s.next > b.n ? ' (up a level)' : s.next < b.n ? ' (down a level)' : ''}</p><div class="btn-row"><button class="btn primary" data-act="nbnext">Start round ${s.block + 1}</button></div></div>`;
+      return;
+    }
+    const cells = Array.from({ length: 9 }, (_, k) => `<span class="nbc${k === s.lit ? ' on' : ''}"></span>`).join('');
+    $('#stage').innerHTML = `<div class="hud"><span>${s.n}-back</span><span>Round ${s.block + 1} of ${BLOCKS}</span></div>
+      <p class="score-note">${s.i < 0 ? 'Get ready…' : `${Math.max(0, s.seq.length - s.i - 1)} to go`}</p>
+      <div class="nbgrid">${cells}</div>
+      <button class="btn primary nbmatch${s.flash ? ' ' + s.flash : ''}" data-act="nbmatch"${s.i < s.n ? ' disabled' : ''}>Match</button>`;
+    const grid = $('#stage .nbgrid'); grid.style.width = Math.max(180, Math.min(360, stageWidth(), spareFor(grid))) + 'px';
+  };
+  function match() {
+    if (!s || s.phase !== 'run' || s.i < s.n || s.tapped) return;
+    s.tapped = true;
+    if (s.seq[s.i] === s.seq[s.i - s.n]) { s.hits++; s.flash = 'right'; } else { s.falses++; s.flash = 'wrong'; }
+    g.draw();
+  }
+  g.act = act => {
+    if (act === 'start') { clearTimeout(timer); s = { n: 1, block: 0, reached: 0, log: [] }; startBlock(); return true; }
+    if (act === 'nbnext') { s.n = s.next; startBlock(); return true; }
+    if (act === 'nbmatch') { match(); return true; }
+    return false;
+  };
+  g.key = k => { if (k === ' ' || k === 'm' || k === 'M' || k === 'Enter') { if (s && s.phase === 'run') { match(); return true; } } return false; };
+  g._state = () => s;   // used by the tests
+  return g;
+})();
+
+/* ---------- Minesweeper ---------- */
+GAMES.mines = (() => {
+  const g = { id: 'mines', name: 'Minesweeper', how: '<p>Clear every square that isn’t a mine. A number tells you how many mines touch that square, including diagonally. Your first tap is always safe.</p><p>Flag a mine by switching to ⚑ (or press and hold a square). Tap a number once all its mines are flagged to clear the squares around it.</p>' };
+  const LEVELS = [['easy', 'Easy', 9, 9, 10], ['medium', 'Medium', 12, 12, 24], ['hard', 'Hard', 14, 14, 40]];
+  let s = null, level = 'easy', flagMode = false, timer = 0, press = null;
+  const L = () => LEVELS.find(l => l[0] === level);
+  const bestKey = () => 'mines-' + level;
+  g.status = () => { const b = LEVELS.map(l => store.best['mines-' + l[0]]).filter(Boolean); return { text: store.best['mines-easy'] ? `Best ${fmtTime(store.best['mines-easy'])} on Easy` : b.length ? 'Played' : 'Play' }; };
+  g.enter = () => { clearInterval(timer); s = null; flagMode = false; newBoard(); };
+  g.leave = () => clearInterval(timer);
+  function newBoard() { const [, , cols, rows, mines] = L(); s = { cols, rows, mines, cells: Array(cols * rows).fill(null).map(() => ({ m: false, n: 0, open: false, flag: false })), started: false, over: false, won: false, secs: 0, boom: -1 }; clearInterval(timer); g.draw(); }
+  const nbrs = i => { const out = [], x = i % s.cols, y = Math.floor(i / s.cols); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < s.cols && ny < s.rows) out.push(ny * s.cols + nx); } return out; };
+  function lay(safe) {
+    const keepClear = new Set([safe, ...nbrs(safe)]), r = freeRng();
+    const spots = shuffleR(r, [...Array(s.cols * s.rows).keys()].filter(i => !keepClear.has(i))).slice(0, s.mines);
+    spots.forEach(i => { s.cells[i].m = true; });
+    s.cells.forEach((c, i) => { c.n = nbrs(i).filter(j => s.cells[j].m).length; });
+    s.started = true; s.t0 = Date.now();
+    timer = setInterval(() => { if (s.over || document.hidden) return; s.secs++; const t = $('.timer'); if (t) t.textContent = fmtTime(s.secs); }, 1000);
+  }
+  function open(i) {
+    const stack = [i];
+    while (stack.length) {
+      const j = stack.pop(), c = s.cells[j];
+      if (c.open || c.flag) continue;
+      c.open = true;
+      if (c.m) { s.over = true; s.boom = j; return; }
+      if (c.n === 0) nbrs(j).forEach(k => { if (!s.cells[k].open) stack.push(k); });
+    }
+  }
+  function afterMove() {
+    if (s.over) { clearInterval(timer); s.cells.forEach(c => { if (c.m) c.open = true; }); }
+    else if (s.cells.every(c => c.m || c.open)) {
+      s.over = true; s.won = true; clearInterval(timer); s.cells.forEach(c => { if (c.m) c.flag = true; });
+      s.secs = Math.max(1, Math.round((Date.now() - s.t0) / 1000));   // the real time taken, from the first tap
+      const prev = store.best[bestKey()]; if (!prev || s.secs < prev) { store.best[bestKey()] = s.secs; save(); s.newBest = true; }
+    }
+    g.draw();
+  }
+  function tap(i) {
+    if (s.over) return;
+    const c = s.cells[i];
+    if (flagMode && !c.open) { c.flag = !c.flag; g.draw(); return; }
+    if (c.flag) return;
+    if (!s.started) lay(i);
+    if (c.open && c.n > 0) {   // a number with all its mines flagged clears the squares around it
+      const around = nbrs(i);
+      if (around.filter(k => s.cells[k].flag).length === c.n) around.forEach(k => { if (!s.cells[k].flag && !s.cells[k].open) open(k); });
+    } else open(i);
+    afterMove();
+  }
+  const NUM = ['', '#1C7ED6', '#2F9E44', '#E03131', '#364FC7', '#A61E4D', '#0C8599', '#212529', '#868E96'];
+  g.draw = () => {
+    if (!s) return;
+    const flags = s.cells.filter(c => c.flag).length;
+    const cells = s.cells.map((c, i) => {
+      const cls = ['mc', c.open ? 'open' : '', c.open && c.m ? 'mine' : '', i === s.boom ? 'boom' : '', c.flag && !c.open ? 'flag' : ''].filter(Boolean).join(' ');
+      const inner = c.open ? (c.m ? '✹' : c.n ? `<b style="color: ${NUM[c.n]}">${c.n}</b>` : '') : c.flag ? '⚑' : '';
+      return `<button class="${cls}" data-act="mc" data-i="${i}" aria-label="Square ${i + 1}">${inner}</button>`;
+    }).join('');
+    const seg = `<div class="seg" role="group" aria-label="Difficulty">${LEVELS.map(([k, n]) => `<button data-act="mlevel" data-v="${k}" aria-pressed="${level === k}">${n}</button>`).join('')}</div>`;
+    const tail = s.over
+      ? `<div class="result"><h2>${s.won ? `Cleared in ${fmtTime(s.secs)}` : 'Boom'}</h2><p>${s.won ? (s.newBest ? 'New best!' : `Your best: ${fmtTime(store.best[bestKey()])}`) : 'That was a mine.'}</p><div class="btn-row"><button class="btn primary" data-act="mnew">Play again</button></div></div>`
+      : `<div class="tools" style="width: auto"><button data-act="mflag" aria-pressed="${flagMode}">⚑ Flag</button><button data-act="mnew">New board</button></div>`;
+    $('#stage').innerHTML = `${seg}<div class="hud" style="max-width: 470px"><span class="timer">${fmtTime(s.secs)}</span><span>⚑ ${s.mines - flags}</span></div>
+      <div class="mboard" style="grid-template-columns: repeat(${s.cols}, var(--mc)); grid-template-rows: repeat(${s.rows}, var(--mc))">${cells}</div>${tail}`;
+    const board = $('#stage .mboard');
+    fitStage(() => { const mc = Math.max(20, Math.min(44, Math.floor(Math.min((stageWidth() - (s.cols - 1) * 2) / s.cols, (spareFor(board) - (s.rows - 1) * 2) / s.rows)))); board.style.setProperty('--mc', mc + 'px'); });
+    wirePress();
+  };
+  function wirePress() {   // press and hold to flag
+    const board = $('#stage .mboard'); if (!board || s.over) return;
+    board.addEventListener('pointerdown', e => { const b = e.target.closest('.mc'); if (!b) return; press = { i: +b.dataset.i, t: setTimeout(() => { const c = s.cells[press.i]; if (!c.open) { c.flag = !c.flag; press.used = true; if (navigator.vibrate) navigator.vibrate(15); g.draw(); } }, 420) }; });
+    const cancel = () => { if (press) clearTimeout(press.t); };
+    board.addEventListener('pointerup', cancel); board.addEventListener('pointerleave', cancel); board.addEventListener('pointercancel', cancel);
+    board.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  g.act = (act, b) => {
+    if (act === 'mc') { if (press && press.used) { press = null; return true; } press = null; tap(+b.dataset.i); return true; }
+    if (act === 'mflag') { flagMode = !flagMode; g.draw(); return true; }
+    if (act === 'mnew') { flagMode = false; newBoard(); return true; }
+    if (act === 'mlevel') { level = b.dataset.v; flagMode = false; newBoard(); return true; }
+    return false;
+  };
+  g._state = () => s;   // used by the tests
+  return g;
+})();
+
+/* ---------- Kelly: how much would you bet on a coin that lands heads 60% of the time? ---------- */
+GAMES.kelly = (() => {
+  const g = { id: 'kelly', name: 'Kelly', how: '<p>You start with £25. A coin lands heads 60% of the time. For 100 flips, choose how much to bet and on which side; a win pays what you bet, a loss costs it. Like the famous experiment this is based on, winnings are capped at £250.</p><p>At the end you’ll see how the <b>Kelly strategy</b> (betting 20% of your money on heads every flip) did on the same flips.</p>' };
+  const START = 25, CAP = 250, FLIPS = 100, P = 0.6, PCTS = [5, 10, 20, 50, 100];
+  let s = null;
+  const money = v => '£' + (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, '');
+  g.status = () => ({ text: store.best.kelly ? `Best ${money(store.best.kelly)}` : 'Play' });
+  g.enter = () => { s = null; g.draw(); };
+  function start() {
+    const r = freeRng();
+    s = { bal: START, kelly: START, i: 0, flips: Array.from({ length: FLIPS }, () => (r() < P ? 'H' : 'T')), pct: 10, path: [START], kpath: [START], last: null, over: false };
+    g.draw();
+  }
+  function bet(side) {
+    if (!s || s.over) return;
+    const stake = Math.min(s.bal, Math.max(0, Math.round(s.bal * s.pct) / 100)), coin = s.flips[s.i];
+    if (stake <= 0) return;
+    s.bal = Math.min(CAP, Math.max(0, s.bal + (coin === side ? stake : -stake)));
+    s.kelly = Math.min(CAP, s.kelly + (coin === 'H' ? 0.2 : -0.2) * s.kelly);
+    s.last = { coin, side, stake, won: coin === side };
+    s.i++; s.path.push(s.bal); s.kpath.push(s.kelly);
+    if (s.i >= FLIPS || s.bal < 0.01 || s.bal >= CAP) finish(); else g.draw();
+  }
+  function finish() {
+    while (s.kpath.length < FLIPS + 1) { const c = s.flips[s.kpath.length - 1]; s.kelly = Math.min(CAP, s.kelly + (c === 'H' ? 0.2 : -0.2) * s.kelly); s.kpath.push(s.kelly); }   // Kelly plays every flip
+    s.over = true; s.newBest = recordBest('kelly', Math.round(s.bal * 100) / 100); g.draw();
+  }
+  function chart() {
+    const W = 300, H = 120, max = Math.max(CAP / 2, ...s.path, ...s.kpath), x = i => (i / FLIPS) * W, y = v => H - (v / max) * H;
+    const line = (pts, cls) => `<polyline class="${cls}" points="${pts.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+    return `<svg class="kchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Your money and the Kelly strategy's, flip by flip">${line(s.kpath, 'k')}${line(s.path, 'you')}<line class="base" x1="0" x2="${W}" y1="${y(START)}" y2="${y(START)}"/></svg>
+      <div class="klegend"><span><i class="you"></i>You</span><span><i class="k"></i>Kelly (20% on heads)</span><span><i class="base"></i>£25 start</span></div>`;
+  }
+  g.draw = () => {
+    if (!s) { $('#stage').innerHTML = introHtml('kelly', '').replace(/Your best: ([\d.]+) /, (m, v) => `Your best: ${money(+v)}`) + '<p class="score-note">Start with £25 · heads 60% · 100 flips</p>'; setTitle(g.name); return; }
+    if (s.over) {
+      const verdict = s.bal >= CAP ? 'You hit the £250 cap' : s.bal < 0.01 ? 'Bust' : money(s.bal);
+      $('#stage').innerHTML = `<div class="result"><h2>${verdict}</h2><p>${s.newBest ? 'New best! ' : ''}Kelly ended on ${money(s.kpath[s.kpath.length - 1])} with the same flips.</p>${chart()}
+        <p class="kexplain">Kelly bets the fraction <b>p − q = 0.6 − 0.4 = 20%</b> of your money each time: the most growth without risk of going bust. Betting more grows faster on lucky runs, but the losses compound.</p>
+        <div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`;
+      return;
+    }
+    const stake = Math.min(s.bal, Math.round(s.bal * s.pct) / 100), l = s.last;
+    $('#stage').innerHTML = `<div class="hud"><span>Flip ${s.i + 1} of ${FLIPS}</span><span>Heads 60%</span></div>
+      <div class="kbal">${money(s.bal)}</div>
+      <p class="msg">${l ? `${l.coin === 'H' ? 'Heads' : 'Tails'}: you ${l.won ? 'won' : 'lost'} ${money(l.stake)}` : 'Choose your bet'}</p>
+      <div class="kcoin${l ? (l.won ? ' won' : ' lost') : ''}">${l ? l.coin : '?'}</div>
+      <p class="score-note">Bet ${s.pct}% of your money: ${money(stake)}</p>
+      <div class="seg kpcts" role="group" aria-label="How much to bet">${PCTS.map(p => `<button data-act="kpct" data-v="${p}" aria-pressed="${s.pct === p}">${p === 100 ? 'All' : p + '%'}</button>`).join('')}</div>
+      <div class="kbets"><button class="btn primary" data-act="kbet" data-v="H">Bet heads</button><button class="btn" data-act="kbet" data-v="T">Bet tails</button></div>`;
+  };
+  g.act = (act, b) => {
+    if (act === 'start') { start(); return true; }
+    if (act === 'kpct' && s) { s.pct = +b.dataset.v; g.draw(); return true; }
+    if (act === 'kbet') { bet(b.dataset.v); return true; }
+    return false;
+  };
+  g.key = k => { if (!s || s.over) return false; if (k === 'h' || k === 'H') { bet('H'); return true; } if (k === 't' || k === 'T') { bet('T'); return true; } return false; };
+  g._state = () => s;   // used by the tests
   return g;
 })();
 
