@@ -67,7 +67,22 @@ button:disabled { cursor: default; opacity: .45; }
 .page-title small { font-size: 15px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .how { margin: 0 0 14px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 16px; }
 .how p { margin: 0 0 6px; } .how p:last-child { margin: 0; }
-.stage { display: grid; gap: 14px; justify-items: center; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.stage > * { flex-shrink: 0; }
+/* game pages fill the screen exactly and never scroll; only lists scroll inside their own box */
+html.in-game, html.in-game body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.in-game #app { height: 100%; display: flex; flex-direction: column; padding: 6px 14px 10px; }
+html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.gamebar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 46px; margin: 0 -4px 6px; flex-shrink: 0; }
+.gamebar .back { justify-self: start; }
+.gamebar .page-title { margin: 0; font-size: 21px; font-weight: 800; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 0; line-height: 1.15; }
+.gamebar .page-title small { font-size: 11px; letter-spacing: .08em; }
+.howbtn { justify-self: end; width: 36px; height: 36px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 17px; font-weight: 800; }
+.howwrap { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(10, 12, 20, .45); }
+.howwrap .how { width: min(100%, 440px); margin: 0; padding: 20px; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.howwrap .how h2 { margin: 0 0 8px; font-size: 20px; }
+.howwrap .how p { margin: 0 0 10px; }
+.howwrap .how .btn { width: 100%; margin-top: 6px; }
 .btn { min-height: 48px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 16px; font-weight: 700; }
 .btn.primary { border-color: transparent; background: var(--ink); color: var(--bg); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -89,15 +104,16 @@ button:disabled { cursor: default; opacity: .45; }
 .grow-row { display: grid; gap: 6px; }
 .cell { width: var(--cs); height: var(--cs); display: grid; place-items: center; border: 2px solid var(--line); border-radius: 6px; font-size: calc(var(--cs) * .52); font-weight: 800; text-transform: uppercase; background: var(--surface); }
 .cell.filled { border-color: var(--muted); animation: pop .08s; }
-.cell.c, .cell.p, .cell.a { border-color: transparent; color: #fff; animation: flip .35s both; }
+.cell.c, .cell.p, .cell.a { border-color: transparent; color: #fff; }
+.cell.flip { animation: flip .35s both; }
 .cell.c { background: var(--good); } .cell.p { background: var(--near); } .cell.a { background: var(--miss); }
 .grow-row.shake { animation: shake .35s; }
 @keyframes pop { 50% { transform: scale(1.08); } }
 @keyframes flip { 0% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-.kb { display: grid; gap: 7px; width: 100%; max-width: 520px; touch-action: manipulation; }
+.kb { display: grid; gap: 7px; width: 100%; max-width: 520px; margin-top: auto; touch-action: manipulation; }
 .kb-row { display: flex; gap: 5px; justify-content: center; }
-.key { flex: 1; min-width: 0; height: 54px; padding: 0; border: 0; border-radius: 7px; background: var(--soft); font-size: 18px; font-weight: 750; text-transform: uppercase; user-select: none; -webkit-user-select: none; }
+.key { flex: 1; min-width: 0; height: clamp(42px, 6.6dvh, 56px); padding: 0; border: 0; border-radius: 7px; background: var(--soft); font-size: 18px; font-weight: 750; text-transform: uppercase; user-select: none; -webkit-user-select: none; }
 .key.wide { flex: 1.6; font-size: 14px; }
 .key.c { background: var(--good); color: #fff; } .key.p { background: var(--near); color: #fff; } .key.a { background: var(--miss); color: #fff; opacity: .75; }
 
@@ -106,7 +122,7 @@ button:disabled { cursor: default; opacity: .45; }
 .bee-word .ctr { color: var(--c-bee); }
 .bee-word .caret { display: inline-block; width: 2px; height: 30px; margin-left: 2px; vertical-align: -4px; background: var(--c-bee); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.hive { position: relative; width: 264px; height: 270px; }
+.hive { position: relative; width: 242px; height: 256px; transform-origin: top center; }
 .hex { position: absolute; width: 88px; height: 78px; border: 0; background: var(--soft); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); font-size: 28px; font-weight: 800; text-transform: uppercase; transition: transform .08s; }
 .hex:active { transform: scale(.92); }
 .hex.ctr { background: var(--c-bee); color: #2A2104; }
@@ -114,15 +130,17 @@ button:disabled { cursor: default; opacity: .45; }
 .rankline { display: flex; justify-content: space-between; align-items: baseline; font-weight: 750; }
 .track { position: relative; height: 8px; margin: 8px 0 2px; border-radius: 4px; background: var(--soft); }
 .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--c-bee); }
-.found { width: 100%; max-width: 520px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
-.found h3 { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+.stage > .found { flex: 1 1 0; min-height: 76px; overflow-y: auto; overscroll-behavior: contain; }
+.found { width: 100%; max-width: 520px; padding: 10px 14px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.found h3 { position: sticky; top: -10px; display: flex; align-items: center; gap: 6px; margin: -10px -14px 6px; padding: 8px 14px 6px; background: var(--surface); font-size: 15px; color: var(--muted); }
+.mini { min-height: 32px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--surface); font-size: 14px; font-weight: 700; color: var(--ink); }
 .found ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; text-transform: capitalize; }
 .found li.pg { font-weight: 800; color: var(--c-bee); }
 .found li.missed { color: var(--muted); }
 
 /* Chess */
 .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(100%, 520px); aspect-ratio: 1; border-radius: 8px; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.sq { position: relative; display: grid; place-items: center; border: 0; padding: 0; background: #EBD9B4; font-family: 'Pieces', serif; font-size: min(10vw, 52px); line-height: 1; }
+.sq { position: relative; display: grid; place-items: center; border: 0; padding: 0; background: #EBD9B4; font-family: 'Pieces', serif; font-size: calc(var(--sq, 44px) * .8); line-height: 1; }
 .sq.dark { background: #B58863; }
 .sq.last { box-shadow: inset 0 0 0 100px rgba(214, 186, 50, .45); }
 .sq.sel { box-shadow: inset 0 0 0 100px rgba(59, 91, 219, .45); }
@@ -158,7 +176,8 @@ button:disabled { cursor: default; opacity: .45; }
 .sugg { position: absolute; left: 0; right: 0; top: 56px; z-index: 5; margin: 0; padding: 4px; list-style: none; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
 .sugg button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; text-align: left; font-size: 17px; }
 .sugg button.on, .sugg button:hover { background: var(--soft); }
-.glist { width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.glist { width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; display: grid; align-content: start; gap: 6px; }
+.stage > .glist { flex: 1 1 0; min-height: 56px; overflow-y: auto; overscroll-behavior: contain; }
 .glist li { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 650; }
 .glist li.new { border-color: var(--ink); }
 .glist i { width: 18px; height: 18px; border-radius: 5px; }
@@ -166,17 +185,17 @@ button:disabled { cursor: default; opacity: .45; }
 
 /* Sudoku */
 .sud { display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); width: min(100%, 470px); aspect-ratio: 1; border: 2.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--surface); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.sc { position: relative; display: grid; place-items: center; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; background: var(--surface); font-size: min(6.4vw, 30px); font-weight: 600; color: var(--accent); }
+.sc { position: relative; display: grid; place-items: center; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; background: var(--surface); font-size: calc(var(--cell, 40px) * .62); font-weight: 600; color: var(--accent); }
 .sc.given { color: var(--ink); font-weight: 800; }
 .sc.br { border-right: 2.5px solid var(--ink); } .sc.bb { border-bottom: 2.5px solid var(--ink); }
 .sc.peer { background: var(--soft); } .sc.same { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); } .sc.sel { background: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
 .sc.clash { color: var(--bad); }
-.sc .notes { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font-size: min(2.4vw, 11px); font-weight: 700; color: var(--muted); line-height: 1; }
+.sc .notes { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font-size: calc(var(--cell, 40px) * .26); font-weight: 700; color: var(--muted); line-height: 1; }
 .sc .notes span { display: grid; place-items: center; }
 .pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; width: min(100%, 470px); }
-.pad button { height: 54px; border: 0; border-radius: 10px; background: var(--soft); font-size: 24px; font-weight: 750; }
+.pad button { height: clamp(42px, 6.4dvh, 54px); border: 0; border-radius: 10px; background: var(--soft); font-size: 24px; font-weight: 750; }
 .tools { display: flex; gap: 8px; width: min(100%, 470px); }
-.tools button { flex: 1; min-height: 46px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; font-weight: 700; }
+.tools button { flex: 1; min-height: clamp(40px, 5.6dvh, 46px); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; font-weight: 700; }
 .tools button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .timer { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; }
 
@@ -208,6 +227,11 @@ button:disabled { cursor: default; opacity: .45; }
 
 /* Maths: the Speed Maths modes */
 .sm { width: 100%; max-width: 560px; font-variant-numeric: tabular-nums; }
+.stage > .sm { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.sm .home { flex: 1; min-height: 0; }
+.sm .home .settings { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sm .home > * { flex-shrink: 0; }
+.sm .home > .settings { flex-shrink: 1; }
 .sm .home { display: flex; flex-direction: column; gap: 16px; }
 .sm .start { min-height: 56px; border: 0; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 20px; font-weight: 750; }
 .sm .start:disabled { opacity: .35; cursor: default; }
@@ -407,20 +431,49 @@ let current = null;          // the open game
 let showHow = false;
 const route = () => { const h = location.hash.slice(1); return GAMES[h] ? h : ''; };
 function pageHtml(g, body, opts = {}) {
-  return `<header class="bar"><button class="back" data-act="home">${BACK}<span>IQ</span></button><span class="grow"></span>${opts.noHow ? '' : `<button class="link-btn" data-act="how" aria-expanded="${showHow}">How to play</button>`}</header>
-    <h1 class="page-title">${esc(g.name)}${opts.tag ? `<small>${esc(opts.tag)}</small>` : ''}</h1>
-    ${showHow ? `<div class="how">${g.how}</div>` : ''}
+  return `<header class="gamebar"><button class="back" data-act="home">${BACK}<span>IQ</span></button><h1 class="page-title">${esc(g.name)}${opts.tag ? `<small>${esc(opts.tag)}</small>` : ''}</h1><button class="howbtn" data-act="how" aria-label="How to play" aria-expanded="false">?</button></header>
     <div class="stage" id="stage">${body}</div>`;
 }
+/* ---------- fitting each game on one screen ---------- */
+// How much height the stage has left for one element, after everything else in it.
+function spareFor(el) {
+  const st = $('#stage'); if (!st || !el) return 0;
+  const cs = getComputedStyle(st), gap = parseFloat(cs.rowGap) || 0;
+  let used = 0, n = 0;
+  for (const c of st.children) {
+    if (c === el || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed' || c.offsetHeight === 0) continue;
+    used += c.offsetHeight; n++;
+  }
+  return st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used - gap * n;
+}
+const stageWidth = () => { const st = $('#stage'); return st ? st.clientWidth : 360; };
+// Size the game, and on a short screen hide the least important extras (marked data-optional) until it fits.
+function fitStage(size) {
+  const st = $('#stage'); if (!st) return;
+  size();
+  const extras = [...st.querySelectorAll('[data-optional]')].sort((a, b) => (+a.dataset.optional) - (+b.dataset.optional));
+  while (st.scrollHeight - st.clientHeight > 1 && extras.length) { extras.shift().style.display = 'none'; size(); }
+}
+let resizeTimer = 0;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (current && !(document.activeElement && document.activeElement.matches && document.activeElement.matches('input, textarea'))) current.draw(); }, 150); });
 function render() {
   const id = route();
   if (current && current.id !== id && current.leave) current.leave();
+  document.documentElement.classList.toggle('in-game', !!id);
+  closeHow();
   if (!id) { current = null; document.title = 'IQ'; app.innerHTML = homeHtml(); return; }
   const g = GAMES[id];
   if (current !== g) { current = g; showHow = false; document.title = g.name + ' · IQ'; app.innerHTML = pageHtml(g, ''); g.enter(); }
   else g.draw();
 }
 function redraw() { if (current) current.draw(); }
+// How to play opens as a card over the game, so nothing moves.
+function openHow() {
+  if (!current) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="howwrap" id="how" data-act="how-close"><div class="how" role="dialog" aria-label="How to play"><h2>How to play</h2>${current.how}<button class="btn primary" data-act="how-close">Got it</button></div></div>`);
+  const b = $('.howbtn'); if (b) b.setAttribute('aria-expanded', 'true');
+}
+function closeHow() { const h = $('#how'); if (h) h.remove(); const b = $('.howbtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 let navDepth = 0;
 function openGame(id) { navDepth++; location.hash = '#' + id; }
@@ -433,9 +486,9 @@ function statsHtml(id, opts = {}) {
   let dist = '';
   if (opts.dist) {
     const max = Math.max(1, ...opts.dist.map(k => s.dist[k] || 0));
-    dist = `<div class="dist">${opts.dist.map(k => `<div><span>${k}</span><i class="${opts.hit === k ? 'hit' : ''}" style="width: ${Math.max(8, 100 * (s.dist[k] || 0) / max)}%">${s.dist[k] || 0}</i></div>`).join('')}</div>`;
+    dist = `<div class="dist" data-optional="1">${opts.dist.map(k => `<div><span>${k}</span><i class="${opts.hit === k ? 'hit' : ''}" style="width: ${Math.max(8, 100 * (s.dist[k] || 0) / max)}%">${s.dist[k] || 0}</i></div>`).join('')}</div>`;
   }
-  return `<div class="statrow"><div><b>${s.played}</b><span>played</span></div><div><b>${pct}%</b><span>${opts.wonWord || 'solved'}</span></div><div><b>${streakNow(id)}</b><span>streak</span></div><div><b>${s.maxStreak}</b><span>best streak</span></div></div>${dist}`;
+  return `<div class="statrow" data-optional="2"><div><b>${s.played}</b><span>played</span></div><div><b>${pct}%</b><span>${opts.wonWord || 'solved'}</span></div><div><b>${streakNow(id)}</b><span>streak</span></div><div><b>${s.maxStreak}</b><span>best streak</span></div></div>${dist}`;
 }
 
 /* ---------- the guessing grid shared by Word and Equation ---------- */
@@ -448,7 +501,7 @@ function scoreGuess(guess, answer) {
 function makeGuessGame(cfg) {
   // cfg: id, name, how, len, rows, keys (array of rows), show(ch), valid(guess) -> error or '', newAnswer(rng), dailyAnswer(), wonWord
   const g = { id: cfg.id, name: cfg.name, how: cfg.how };
-  let st = null, cur = '', msg = '', shakeRow = -1, practice = false, ready = false;
+  let st = null, cur = '', msg = '', shakeRow = -1, flipRow = -1, practice = false, ready = false;
   const keyState = () => { const k = {}; st.guesses.forEach(gs => scoreGuess(gs, st.answer).forEach((r, i) => { const ch = gs[i]; if (k[ch] !== 'c') k[ch] = r === 'c' ? 'c' : (k[ch] === 'p' ? 'p' : r); })); return k; };
   g.status = () => { const s = dailyState(cfg.id); return s ? { done: s.status !== 'playing', text: s.status === 'won' ? `Solved in ${s.guesses.length}` : s.status === 'lost' ? 'Missed' : `${plural(s.guesses.length, 'guess', 'guesses')} so far` } : { text: streakNow(cfg.id) ? `Streak ${streakNow(cfg.id)}` : 'New puzzle' }; };
   g.enter = async () => {
@@ -465,7 +518,7 @@ function makeGuessGame(cfg) {
     for (let r = 0; r < cfg.rows; r++) {
       const gs = st.guesses[r], res = gs ? scoreGuess(gs, st.answer) : null, live = !gs && r === st.guesses.length && st.status === 'playing';
       const cells = Array.from({ length: cfg.len }, (_, i) => {
-        if (gs) return `<div class="cell ${res[i]}" style="animation-delay: ${i * 70}ms">${esc(cfg.show(gs[i]))}</div>`;
+        if (gs) return `<div class="cell ${res[i]}${r === flipRow ? ' flip' : ''}" style="animation-delay: ${i * 70}ms">${esc(cfg.show(gs[i]))}</div>`;
         const ch = live ? cur[i] : '';
         return `<div class="cell${ch ? ' filled' : ''}">${ch ? esc(cfg.show(ch)) : ''}</div>`;
       }).join('');
@@ -482,9 +535,14 @@ function makeGuessGame(cfg) {
         <div class="btn-row">${practice ? '' : '<button class="btn" data-act="share">Share</button>'}<button class="btn primary" data-act="practice">${practice ? 'Another' : 'Practice'}</button></div></div>`;
     }
     $('#stage').innerHTML = `<div class="msg" role="status">${esc(msg)}</div><div class="grid" style="--cs: ${cs}">${rows.join('')}</div>${tail}`;
+    const grid = $('#stage .grid');
+    fitStage(() => {
+      const wMax = (stageWidth() - (cfg.len - 1) * 6) / cfg.len, hMax = (spareFor(grid) - (cfg.rows - 1) * 6) / cfg.rows;
+      grid.style.setProperty('--cs', Math.max(18, Math.floor(Math.min(wMax, hMax, cfg.len > 6 ? 54 : 62))) + 'px');
+    });
     const tag = practice ? 'Practice' : '';
     const t = $('.page-title'); if (t) t.innerHTML = `${esc(g.name)}${tag ? `<small>${tag}</small>` : ''}`;
-    shakeRow = -1;
+    shakeRow = -1; flipRow = -1;   // only the row just entered flips, once
   };
   g.key = key => {
     if (!st || st.status !== 'playing') return false;
@@ -497,7 +555,7 @@ function makeGuessGame(cfg) {
   function submit() {
     if (cur.length < cfg.len) return flash('Not enough ' + (cfg.unit || 'letters'));
     const err = cfg.valid(cur); if (err) return flash(err);
-    st.guesses.push(cur); cur = '';
+    st.guesses.push(cur); cur = ''; flipRow = st.guesses.length - 1;
     if (st.guesses[st.guesses.length - 1] === st.answer) st.status = 'won';
     else if (st.guesses.length >= cfg.rows) st.status = 'lost';
     if (!practice) { setDaily(cfg.id, st); if (st.status !== 'playing') recordDaily(cfg.id, st.status === 'won', st.status === 'won' ? String(st.guesses.length) : 'X'); }
@@ -521,15 +579,13 @@ document.addEventListener('click', e => {
   // The maths games handle their own buttons. The path is recorded when the tap happens, so this still works after they redraw.
   if (e.composedPath().some(el => el.classList && el.classList.contains('sm'))) return;
   const b = e.target.closest('[data-act], [data-key]'); if (!b || b.disabled) return;
+  if (b.id === 'how' && e.target.closest('.how')) return;
   if (b.dataset.key) { if (current && current.key) current.key(b.dataset.key); return; }
   const act = b.dataset.act;
   if (act === 'open') openGame(b.dataset.id);
   else if (act === 'home') goHome();
-  else if (act === 'how') {
-    showHow = !showHow; b.setAttribute('aria-expanded', String(showHow));
-    const h = app.querySelector('.how');
-    if (h) h.remove(); else app.querySelector('.page-title').insertAdjacentHTML('afterend', `<div class="how">${current.how}</div>`);
-  }
+  else if (act === 'how') { if ($('#how')) closeHow(); else openHow(); }
+  else if (act === 'how-close') closeHow();
   else if (current && current.act) current.act(act, b, e);
 });
 document.addEventListener('keydown', e => {
@@ -605,11 +661,16 @@ GAMES.bee = (() => {
       ${over ? '' : `<div class="bee-word" aria-live="polite">${word}<span class="caret"></span></div>
       <div class="hive">${letters.map((c, i) => `<button class="hex${i === 0 ? ' ctr' : ''}" style="left: ${hexPos[i][0]}px; top: ${hexPos[i][1]}px" data-key="${c}">${esc(c)}</button>`).join('')}</div>
       <div class="btn-row"><button class="btn" data-key="Backspace">Delete</button><button class="btn" data-act="shuffle" aria-label="Shuffle the letters">Shuffle</button><button class="btn primary" data-key="Enter">Enter</button></div>`}
-      <div class="found"><h3>${plural(st.found.length, 'word')} found${over ? `, ${missed.length} missed` : ''}</h3>
+      <div class="found"><h3><span>${plural(st.found.length, 'word')} found${over ? `, ${missed.length} missed` : ''}</span>${over ? '' : `<span class="grow"></span><button class="mini" data-act="reveal">${confirmReveal > Date.now() ? 'Tap again' : 'Reveal'}</button><button class="mini" data-act="practice">${practice ? 'Another' : 'Practice'}</button>`}</h3>
         <ul>${found.map(w => `<li class="${new Set(w).size === 7 ? 'pg' : ''}">${esc(w)}</li>`).join('')}${missed.map(w => `<li class="missed${new Set(w).size === 7 ? ' pg' : ''}">${esc(w)}</li>`).join('')}</ul></div>
       ${over ? `<div class="result"><h2>${RANKS[r][0]}</h2><p>${score} of ${total} points</p>${practice ? '' : statsHtml('bee', { wonWord: 'reached Good' })}<div class="btn-row"><button class="btn primary" data-act="practice">${practice ? 'Another' : 'Practice'}</button></div></div>`
-        : `<div class="btn-row"><button class="btn" data-act="reveal">${confirmReveal > Date.now() ? 'Tap again to reveal' : 'Reveal the answers'}</button>${!practice ? '<button class="btn" data-act="practice">Practice</button>' : '<button class="btn" data-act="practice">Another</button>'}</div>`}`;
+        : ''}`;
     const t = $('.page-title'); if (t) t.innerHTML = `Bee${practice ? '<small>Practice</small>' : ''}`;
+    const hive = $('#stage .hive'), stg = $('#stage');
+    if (hive) {
+      const short = stg.scrollHeight - stg.clientHeight;
+      if (short > 0) { const k = Math.max(0.6, (256 - short) / 256); hive.style.transform = `scale(${k})`; hive.style.marginBottom = `${-256 * (1 - k)}px`; }
+    }
   };
   function say(t, ms = 1300) { msg = t; g.draw(); setTimeout(() => { if (msg === t) { msg = ''; g.draw(); } }, ms); }
   function submit() {
@@ -767,8 +828,10 @@ GAMES.chess = (() => {
       : `<div class="btn-row"><button class="btn" data-act="hint">Hint</button><button class="btn" data-act="solution">Show solution</button></div>`;
     const bandSel = practice ? `<div class="seg" role="group" aria-label="Difficulty">${BANDS.map(([k, n]) => `<button data-act="band" data-b="${k}" aria-pressed="${band === k}">${n}</button>`).join('')}</div>` : '';
     $('#stage').innerHTML = `${bandSel}<div class="msg" role="status">${esc(line)}</div><div class="board" role="grid" aria-label="Chess board">${sqs}</div>${promoHtml}${controls}
-      <p class="cap">Lichess puzzle, rated ${pz.rating}. <a href="https://lichess.org/training/${esc(pz.id)}" target="_blank" rel="noopener">Open on Lichess</a></p>`;
+      <p class="cap" data-optional="0">Lichess puzzle, rated ${pz.rating}. <a href="https://lichess.org/training/${esc(pz.id)}" target="_blank" rel="noopener">Open on Lichess</a></p>`;
     const t = $('.page-title'); if (t) t.innerHTML = `Chess${practice ? '<small>Practice</small>' : ''}`;
+    const el = $('#stage .board');
+    fitStage(() => { const size = Math.max(200, Math.floor(Math.min(stageWidth(), 520, spareFor(el)))); el.style.width = el.style.height = size + 'px'; el.style.setProperty('--sq', size / 8 + 'px'); });
   };
   function tryMove(from, to, promotion) {
     const exp = pz.moves[pz.ply];
@@ -1069,6 +1132,12 @@ GAMES.sudoku = (() => {
       <div class="tools"><button data-act="notes" aria-pressed="${notesMode}">Notes</button><button data-act="erase">Erase</button><button data-act="undo"${undo.length ? '' : ' disabled'}>Undo</button><button data-act="shint">Hint</button></div>
       ${practice ? '' : '<button class="link-btn" data-act="practice">Practice puzzles</button>'}`}`;
     const t = $('.page-title'); if (t) t.innerHTML = `Sudoku${practice ? '<small>Practice</small>' : ''}`;
+    const el = $('#stage .sud'), pad = $('#stage .pad'), tools = $('#stage .tools');
+    fitStage(() => {
+      const size = Math.max(220, Math.floor(Math.min(stageWidth(), 470, spareFor(el))));
+      el.style.width = el.style.height = size + 'px'; el.style.setProperty('--cell', size / 9 + 'px');
+      if (pad) pad.style.width = size + 'px'; if (tools) tools.style.width = size + 'px';
+    });
   };
   function setCell(i, d, asNote) {
     if (i < 0 || st.status !== 'playing' || st.puzzle[i] !== '0') return;
@@ -1151,6 +1220,7 @@ GAMES.memory = (() => {
     $('#stage').innerHTML = `<div class="hud"><span>Level ${s.L}</span><span class="lives" aria-label="${s.lives} lives">${'●'.repeat(s.lives)}${'○'.repeat(3 - s.lives)}</span></div>
       <p class="msg">${s.phase === 'show' ? 'Remember these' : s.phase === 'input' ? `Tap ${s.pattern.size - s.picked.size} more` : s.phase === 'good' ? 'Got them all' : 'Missed one'}</p>
       <div class="mgrid" style="grid-template-columns: repeat(${s.n}, 1fr)">${tiles}</div>`;
+    const el = $('#stage .mgrid'); el.style.width = Math.max(180, Math.floor(Math.min(stageWidth(), 420, spareFor(el)))) + 'px';
   };
   g.act = (act, b) => {
     if (act === 'start') { clear(); s = null; level(1); return true; }
@@ -1267,6 +1337,8 @@ GAMES.triples = (() => {
     $('#stage').innerHTML = `<div class="hud"><span>${plural(s.score, 'triple')}</span><span>${fmtTime(Math.max(0, s.left))}</span></div>
       <div class="cards">${s.table.map((c, i) => `<button class="card${s.sel.includes(i) ? ' sel' : ''}${s.flash && s.flash.cards.includes(i) ? ' ' + s.flash.kind : ''}${s.hint === i ? ' sel' : ''}" data-act="card" data-i="${i}" data-c="${c}" aria-label="Card ${i + 1}">${cardSvg(c)}</button>`).join('')}</div>
       <button class="btn" data-act="thint">Hint</button>`;
+    const el = $('#stage .cards'), cardW = (spareFor(el) - 3 * 8) / 4 * 1.45;
+    el.style.width = Math.max(240, Math.floor(Math.min(stageWidth(), 460, 3 * cardW + 16))) + 'px';
   };
   g.act = (act, b) => {
     if (act === 'start') {
