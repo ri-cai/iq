@@ -3,7 +3,7 @@
 Daily puzzles, maths training and quick brain games, free and offline, on your iPhone and PC.
 
 - **Today’s puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe, Sudoku, Code (crack the colour code) and Nonogram (picture logic).
-- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability, Markets, and Kelly (how much to bet on a 60% coin).
+- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability, Markets, Kelly (how much to bet on a 60% coin), Estimathon (estimate with a range, scored for tightness, no clock) and Scalper (60-second trading).
 - **Training** (best scores kept): Memory grid, Sequences, Triples, Colour clash, N-back and Minesweeper.
 
 ## Put it online
@@ -25,7 +25,7 @@ After that you can delete the Speed Maths app and its repository if you like.
 ## Credits
 
 - Chess puzzles: the [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0, public domain), via a selection published by FeXd/puzzle-chess.
-- Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- Map, city locations, and the population and GDP figures in Estimathon (World Bank data): [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - Words: the ENABLE word list (public domain); common words chosen with the English Speller Database / SCOWL (MIT-like licence) and [wordfreq](https://github.com/rspeer/wordfreq) (data CC BY-SA 4.0).
 - [chess.js](https://github.com/jhlywa/chess.js) 0.13.4 (BSD 2-Clause, see `LICENSE-chess.js.txt`).
 - Chess pieces: Noto Sans Symbols 2 (SIL Open Font License, see `OFL.txt`).

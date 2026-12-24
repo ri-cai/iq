@@ -27,6 +27,7 @@
   --c-sudoku: #C8413A; --c-memory: #0B7A6E; --c-sequences: #B8540C; --c-triples: #A83B8F; --c-clash: #4155D4;
   --c-mental: #2E4A42; --c-advanced: #2E4A42; --c-probability: #2E4A42; --c-markets: #2E4A42;
   --c-code: #0B7285; --c-nonogram: #D6336C; --c-mines: #4A7A0A; --c-nback: #7048E8; --c-kelly: #2E4A42;
+  --c-estimathon: #2E4A42; --c-scalper: #2E4A42;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -286,6 +287,44 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .klegend i { display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; }
 .klegend i.you { background: var(--accent); } .klegend i.k { background: var(--good); } .klegend i.base { background: var(--line); }
 .kexplain { font-size: 14px; text-align: left; }
+/* Estimathon */
+.edots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.edot { width: 14px; height: 14px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: transparent; }
+.edot.done { background: var(--muted); border-color: var(--muted); }
+.edot.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.eq { width: 100%; max-width: 520px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 19px; font-weight: 650; line-height: 1.35; }
+.erange { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; width: 100%; max-width: 520px; }
+.erange label { display: grid; gap: 4px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.eto { padding-bottom: 14px; color: var(--muted); font-weight: 700; }
+.ein { width: 100%; min-height: 52px; padding: 0 10px; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; background: transparent; color: var(--accent); font: 750 26px var(--font); text-align: center; outline: none; -webkit-appearance: none; appearance: none; }
+.ein:focus { border-bottom-color: var(--accent); }
+.eunits button { min-width: 0; padding: 0 9px; font-size: 13px; }
+.eformula { font-size: 18px; font-weight: 750; color: var(--ink) !important; }
+.efeed { width: 100%; max-width: 520px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--good); }
+.efeed.miss { border-left-color: var(--bad); }
+.efeed > b { display: block; font-size: 19px; }
+.efeed p { margin: 4px 0 0; } .efeed .why { color: var(--muted); font-size: 14px; }
+.enext { min-width: 220px; min-height: 54px; font-size: 18px; }
+.stage > .elist { flex: 1 1 0; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; }
+.elist { width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; display: grid; align-content: start; gap: 6px; }
+.elist li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+.elist li b { color: var(--good); } .elist li.miss b { color: var(--bad); }
+.elist small { color: var(--muted); font-size: 13px; }
+/* Scalper */
+.sp-price { display: grid; justify-items: center; }
+.sp-price b { font-size: clamp(44px, 13vw, 64px); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .15s; }
+.sp-price b.up, .sp-pnl b.up { color: var(--good); } .sp-price b.down, .sp-pnl b.down { color: var(--bad); }
+.sp-price span { color: var(--muted); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sp-chart { width: 100%; max-width: 520px; height: 150px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); overflow: visible; }
+.stage > .sp-chart { flex: 1 1 0; min-height: 110px; max-height: 260px; }
+.sp-chart polyline { fill: none; vector-effect: non-scaling-stroke; }
+.sp-chart polyline.px { stroke: var(--ink); stroke-width: 2.2; } .sp-chart polyline.ma { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sp-chart circle.b { fill: var(--good); } .sp-chart circle.s { fill: var(--bad); }
+.sp-pnl { display: flex; align-items: baseline; gap: 10px; font-weight: 700; } .sp-pnl span { color: var(--muted); } .sp-pnl b { font-size: 28px; font-variant-numeric: tabular-nums; }
+.sp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; }
+.sp-btns .btn { display: grid; justify-items: center; min-height: 72px; font-size: 22px; touch-action: manipulation; }
+.sp-btns small { font-size: 13px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
+.sp-sell { background: var(--bad); border-color: var(--bad); color: #fff; } .sp-buy { background: var(--good); border-color: var(--good); color: #fff; }
 
 /* Maths: the Speed Maths modes */
 .sm { width: 100%; max-width: 560px; font-variant-numeric: tabular-nums; }
@@ -384,8 +423,8 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 @media (prefers-reduced-motion: reduce) { .sm .tick.show { animation: none; } .sm .toggle span { transition: none; } }
 /* iPhone home-screen apps on iOS 26 blur the page just below the status bar; start everything beneath that blur. */
 @media (display-mode: standalone) {
-  :root { padding-top: calc(env(safe-area-inset-top, 0px) + 24px); }
-  .sm .game, .sm .practice { padding-top: calc(env(safe-area-inset-top, 0px) + 24px); }
+  :root { padding-top: calc(env(safe-area-inset-top, 0px) + 6px); }
+  .sm .game, .sm .practice { padding-top: calc(env(safe-area-inset-top, 0px) + 6px); }
 }
 .score-note { color: var(--muted); font-weight: 700; }
 </style>
@@ -458,7 +497,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); toast
 /* ---------- games ---------- */
 const GAMES = {};
 const DAILY = ['word', 'bee', 'equation', 'chess', 'globe', 'sudoku', 'code', 'nonogram'];
-const MATHS = ['mental', 'advanced', 'probability', 'markets', 'kelly'];
+const MATHS = ['mental', 'advanced', 'probability', 'markets', 'kelly', 'estimathon', 'scalper'];
 const TRAINING = ['memory', 'sequences', 'triples', 'clash', 'nback', 'mines'];
 const ICONS = {
   word: '<svg viewBox="0 0 44 44"><rect x="1" y="13" width="13" height="18" rx="3" fill="#fff"/><rect x="15.5" y="13" width="13" height="18" rx="3" fill="#F2C94C"/><rect x="30" y="13" width="13" height="18" rx="3" fill="#fff" opacity=".45"/></svg>',
@@ -475,6 +514,8 @@ const ICONS = {
   nonogram: '<svg viewBox="0 0 44 44"><g fill="#fff"><rect x="14" y="14" width="8" height="8"/><rect x="22" y="14" width="8" height="8"/><rect x="30" y="22" width="8" height="8"/><rect x="14" y="30" width="8" height="8"/><rect x="22" y="30" width="8" height="8"/></g><g fill="none" stroke="#fff" stroke-width="1.4" opacity=".6"><rect x="14" y="14" width="24" height="24"/></g><text x="7" y="21" font-family="sans-serif" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">2</text><text x="26" y="10" font-family="sans-serif" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">1 1</text></svg>',
   mines: '<svg viewBox="0 0 44 44"><circle cx="22" cy="24" r="10" fill="#fff"/><path d="M22 8v32M6 24h32M11 13l22 22M33 13 11 35" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="2.4" fill="#5C940D"/></svg>',
   nback: '<svg viewBox="0 0 44 44"><g fill="#fff" opacity=".35"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="16.5" y="3" width="11" height="11" rx="3"/><rect x="3" y="16.5" width="11" height="11" rx="3"/><rect x="30" y="16.5" width="11" height="11" rx="3"/><rect x="3" y="30" width="11" height="11" rx="3"/><rect x="16.5" y="30" width="11" height="11" rx="3"/><rect x="30" y="30" width="11" height="11" rx="3"/><rect x="30" y="3" width="11" height="11" rx="3"/></g><rect x="16.5" y="16.5" width="11" height="11" rx="3" fill="#fff"/></svg>',
+  estimathon: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 30h32M10 24v12M34 24v12"/><path d="M22 6l4 8-4 8-4-8z" fill="#fff" stroke="none"/></svg>',
+  scalper: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30l8-8 6 6 9-12 6 7 7-9"/><circle cx="18" cy="28" r="3" fill="#8CE99A" stroke="none"/><circle cx="33" cy="23" r="3" fill="#FF8787" stroke="none"/></svg>',
   kelly: '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#fff" stroke-width="3.2"/><text x="22" y="29" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="19" fill="#fff">£</text></svg>',
   mental: '<svg viewBox="0 0 44 44" stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M5 12h12M11 6v12M27 12h12M6 32l10 0M27 27l10 10M37 27 27 37"/><circle cx="11" cy="27" r="1.6" fill="#fff" stroke="none"/><circle cx="11" cy="37" r="1.6" fill="#fff" stroke="none"/></svg>',
   advanced: '<svg viewBox="0 0 44 44"><text x="11" y="20" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#fff">3</text><path d="M5 24h12" stroke="#fff" stroke-width="2.6"/><text x="11" y="38" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#fff">4</text><text x="32" y="31" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#fff">%</text></svg>',
@@ -1945,6 +1986,262 @@ GAMES.kelly = (() => {
     return false;
   };
   g.key = k => { if (!s || s.over) return false; if (k === 'h' || k === 'H') { bet('H'); return true; } if (k === 't' || k === 'T') { bet('T'); return true; } return false; };
+  g._state = () => s;   // used by the tests
+  return g;
+})();
+
+/* ---------- Estimathon: 13 number questions, a range for each (based on Jane Street's contest) ---------- */
+const EST = (() => {
+  let sieve = null;
+  const primesUpTo = n => { if (!sieve || sieve.length <= n) { const s = new Uint8Array(n + 1); s[0] = s[1] = 1; for (let i = 2; i * i <= n; i++) if (!s[i]) for (let j = i * i; j <= n; j += i) s[j] = 1; sieve = s; } return sieve; };
+  const primeCount = n => { const s = primesUpTo(n); let c = 0; for (let i = 2; i < n; i++) if (!s[i]) c++; return c; };
+  const nthPrime = k => { const lim = Math.ceil(k * (Math.log(k) + Math.log(Math.log(k)) + 2)) + 30, s = primesUpTo(lim); let c = 0; for (let i = 2; i <= lim; i++) if (!s[i] && ++c === k) return i; return NaN; };
+  const fact = n => { let x = 1n; for (let i = 2n; i <= BigInt(n); i++) x *= i; return x; };
+  const choose = (n, k) => fact(n) / (fact(k) * fact(n - k));
+  const zeros = n => { let z = 0; for (let p = 5; p <= n; p *= 5) z += Math.floor(n / p); return z; };
+  const fib = n => { let a = 1, b = 1; for (let i = 3; i <= n; i++) [a, b] = [b, a + b]; return b; };
+  const arrangements = w => { const c = {}; for (const ch of w) c[ch] = (c[ch] || 0) + 1; let x = fact(w.length); for (const v of Object.values(c)) x /= fact(v); return Number(x); };
+  const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
+  const fmt = n => n.toLocaleString('en-GB');
+  const MATHS = [
+    r => { const n = pickR(r, [10000, 50000, 100000, 1000000]); return { q: `How many prime numbers are there below ${fmt(n)}?`, a: primeCount(n) }; },
+    r => { const n = pickR(r, [100, 500, 1000, 5000, 10000]); return { q: `What is the ${ord(n)} prime number?`, a: nthPrime(n) }; },
+    r => { const k = rint(r, 60, 1000); return { q: `How many digits does 2<sup>${k}</sup> have?`, a: Math.floor(k * Math.log10(2)) + 1 }; },
+    r => { const n = rint(r, 12, 20); return { q: `What is ${n}! (${n} factorial)?`, a: Number(fact(n)) }; },
+    r => { const n = rint(r, 1000, 9999); return { q: `How many zeros are at the end of ${fmt(n)}! (${fmt(n)} factorial)?`, a: zeros(n) }; },
+    r => { const n = rint(r, 20, 40), k = Math.floor(n / 2) - rint(r, 0, 5); return { q: `How many ways are there to choose ${k} people from a group of ${n}?`, a: Number(choose(n, k)) }; },
+    r => { const w = pickR(r, ['MISSISSIPPI', 'STATISTICS', 'BANANAS', 'PROBABILITY', 'ECONOMICS', 'MATHEMATICS', 'BOOKKEEPER', 'COMMITTEE', 'ASSESSMENT']); return { q: `How many different ways can the letters of ${w} be arranged?`, a: arrangements(w) }; },
+    r => { const n = rint(r, 40, 75); return { q: `What is the ${ord(n)} Fibonacci number (1, 1, 2, 3, 5, 8, …)?`, a: fib(n) }; },
+    r => { const k = rint(r, 3, 8); return { q: `How many different ${k}-card hands can be dealt from a 52-card deck?`, a: Number(choose(52, k)) }; },
+    r => { const n = rint(r, 200, 2000); return { q: `What is 1² + 2² + 3² + … + ${fmt(n)}²?`, a: n * (n + 1) * (2 * n + 1) / 6 }; },
+  ];
+  const THE = new Set(['United States', 'United Kingdom', 'United Arab Emirates', 'Dominican Republic', 'Central African Republic', 'Philippines', 'Netherlands', 'Bahamas', 'Solomon Islands', 'Republic of the Congo', 'Gambia']);
+  const hav = (a, b) => { const R = Math.PI / 180, dLa = (b[2] - a[2]) * R, dLo = (b[3] - a[3]) * R; return 2 * 6371 * Math.asin(Math.sqrt(Math.sin(dLa / 2) ** 2 + Math.cos(a[2] * R) * Math.cos(b[2] * R) * Math.sin(dLo / 2) ** 2)); };
+  function round(r, data) {
+    const qs = shuffleR(r, MATHS).slice(0, 5).map(f => Object.assign(f(r), { kind: 'maths' }));
+    for (const [name, pop, py, gdp, gy] of shuffleR(r, data.countries).slice(0, 4)) {
+      const nm = (THE.has(name) ? 'the ' : '') + esc(name), poss = nm + (name.endsWith('s') ? '’' : '’s');
+      qs.push(r() < 0.5 ? { q: `How many people lived in ${nm} in ${py}?`, a: pop, kind: 'people' } : { q: `What was ${poss} GDP in ${gy}, in US dollars?`, a: gdp * 1e6, kind: 'dollars' });
+    }
+    const cs = shuffleR(r, data.cities);
+    for (let k = 0; qs.length < 13 && k + 1 < cs.length; k += 2) {
+      const a = cs[k], b = cs[k + 1], d = hav(a, b);
+      if (a[1] === b[1] || d < 400) continue;
+      qs.push({ q: `How far is it from ${esc(a[0])} (${esc(a[1])}) to ${esc(b[0])} (${esc(b[1])}), in a straight line, in kilometres?`, a: Math.round(d), kind: 'km' });
+    }
+    return shuffleR(r, qs);
+  }
+  // Jane Street's scoring: (10 + the sum of floor(max / min) over good ranges) × 2^(number missed). Lower is better.
+  function score(qs, ranges) {
+    let good = 0, sum = 0;
+    qs.forEach((q, i) => { const [lo, hi] = ranges[i] || []; if (lo > 0 && hi >= lo && q.a >= lo && q.a <= hi) { good++; sum += Math.floor(hi / lo); } });
+    return { good, sum, total: (10 + sum) * 2 ** (qs.length - good) };
+  }
+  function one(r, data) {
+    const kind = r();
+    if (kind < 0.4) return Object.assign(pickR(r, MATHS)(r), { kind: 'maths', why: 'Worked out exactly.' });
+    if (kind < 0.7) {
+      const [name, pop, py, gdp, gy] = pickR(r, data.countries);
+      const nm = (THE.has(name) ? 'the ' : '') + esc(name), poss = nm + (name.endsWith('s') ? '’' : '’s');
+      return r() < 0.5 ? { q: `How many people lived in ${nm} in ${py}?`, a: pop, kind: 'people', why: 'World Bank estimate, via Natural Earth.' }
+        : { q: `What was ${poss} GDP in ${gy}, in US dollars?`, a: gdp * 1e6, kind: 'dollars', why: 'World Bank figure, via Natural Earth.' };
+    }
+    for (;;) {
+      const a = pickR(r, data.cities), b = pickR(r, data.cities), d = hav(a, b);
+      if (a[1] !== b[1] && d >= 400) return { q: `How far is it from ${esc(a[0])} (${esc(a[1])}) to ${esc(b[0])} (${esc(b[1])}), in a straight line, in kilometres?`, a: Math.round(d), kind: 'km', why: 'The shortest distance over the Earth’s surface between the two cities.' };
+    }
+  }
+  // Up to 10 points when the range holds the answer: 10 for a near-exact range, fewer the wider it is. A miss scores 0.
+  const points = (lo, hi, a) => (lo > 0 && hi >= lo && a >= lo && a <= hi ? Math.max(1, Math.round(10 - 5 * Math.log10(hi / lo))) : 0);
+  return { round, one, points, score, primeCount, nthPrime, arrangements, zeros, fib, hav };
+})();
+GAMES.estimathon = (() => {
+  const g = { id: 'estimathon', name: 'Estimathon', how: '<p>Estimate the answer to each question by giving a range: a minimum and a maximum. There’s no clock.</p><p>If the answer is inside your range you score up to <b>10 points</b>: 10 for a near-exact range, fewer the wider it is (a range ten times wide scores 5). Miss, and you score nothing.</p><p>IQ keeps count of how often your ranges hold the answer, which shows how well calibrated you are. Use the thousand, million, billion and trillion buttons instead of typing zeros.</p>' };
+  const UNITS = [['', '×1'], ['k', 'thousand'], ['m', 'million'], ['bn', 'billion'], ['tn', 'trillion']], MULT = { '': 1, k: 1e3, m: 1e6, bn: 1e9, tn: 1e12 };
+  let data = null, s = null, r = null;
+  const human = x => {
+    if (!Number.isFinite(x)) return '?';
+    const ax = Math.abs(x), sig = v => (Math.round(v * 100) / 100).toLocaleString('en-GB');
+    if (ax >= 1e15) return x.toExponential(2).replace('e+', ' × 10^');
+    if (ax >= 1e12) return sig(x / 1e12) + ' trillion'; if (ax >= 1e9) return sig(x / 1e9) + ' billion'; if (ax >= 1e6) return sig(x / 1e6) + ' million';
+    return (Math.round(x * 1000) / 1000).toLocaleString('en-GB');
+  };
+  const unitWord = q => (q.kind === 'km' ? ' km' : q.kind === 'dollars' ? ' US dollars' : q.kind === 'people' ? ' people' : '');
+  function bound(txt, unit) {
+    const t = String(txt || '').trim().toLowerCase().replace(/[,\s£$]/g, ''); if (!t) return NaN;
+    const m = t.match(/^(\d*\.?\d+)(e[+-]?\d+)?(k|m|mn|b|bn|t|tn)?$/); if (!m) return NaN;
+    const suf = m[3] ? { k: 'k', m: 'm', mn: 'm', b: 'bn', bn: 'bn', t: 'tn', tn: 'tn' }[m[3]] : m[2] ? '' : unit;   // a number typed with its own scale ignores the unit buttons
+    return parseFloat(m[1] + (m[2] || '')) * MULT[suf || ''];
+  }
+  const range = () => { let lo = bound(s.lo, s.unit), hi = bound(s.hi, s.unit); if (lo > hi) [lo, hi] = [hi, lo]; return [lo, hi]; };
+  const life = () => store.est || (store.est = { n: 0, hits: 0, pts: 0 });
+  const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
+  g.status = () => { const L = store.est; return { text: L && L.n ? `${pct(L.hits, L.n)}% held` : 'Play' }; };
+  g.enter = async () => {
+    s = null;
+    try { if (!data) data = await loadData('estimathon'); } catch (e) { $('#stage').innerHTML = '<p class="msg">Couldn’t load the questions. Check your connection and try again.</p>'; return; }
+    g.draw();
+  };
+  function next() {
+    let q, tries = 0;
+    do { q = EST.one(r, data); } while (s.seen.has(q.q) && ++tries < 30);
+    s.seen.add(q.q);
+    Object.assign(s, { q, lo: '', hi: '', unit: s.unit || '', state: 'ask', err: '' });
+    g.draw();
+    if (!isTouch()) setTimeout(() => { const m = $('#emin'); if (m) m.focus(); }, 30);
+  }
+  function check() {
+    const [lo, hi] = range();
+    if (!(lo > 0) || !(hi > 0)) { s.err = 'Give a minimum and a maximum, both above zero.'; g.draw(); return; }
+    const pts = EST.points(lo, hi, s.q.a), ok = pts > 0;
+    s.n++; s.pts += pts; if (ok) { s.hits++; s.ratios.push(hi / lo); }
+    const L = life(); L.n++; L.pts += pts; if (ok) L.hits++; save();
+    Object.assign(s, { state: 'shown', last: { lo, hi, pts, ok } });
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    g.draw();
+  }
+  const preview = () => {
+    const [lo, hi] = range();
+    if (!(lo > 0) && !(hi > 0)) return 'Give a minimum and a maximum';
+    if (!(lo > 0) || !(hi > 0)) return lo > 0 ? `From ${human(lo)} to …` : `Up to ${human(hi)}`;
+    return `${human(lo)} to ${human(hi)} · worth ${Math.max(1, Math.round(10 - 5 * Math.log10(hi / lo)))} if it’s right`;
+  };
+  g.draw = () => {
+    if (!data) return;
+    const L = life();
+    if (!s) {
+      $('#stage').innerHTML = `<p class="score-note">${L.n ? `Your ranges have held the answer ${pct(L.hits, L.n)}% of the time (${L.hits} of ${L.n}), averaging ${(L.pts / L.n).toFixed(1)} points.` : 'No questions answered yet'}</p>
+        <p class="score-note" style="max-width: 340px; text-align: center; font-weight: 500">Give a range for each answer. Tight ranges score more, but a miss scores nothing.</p>
+        <button class="btn primary big-start" data-act="start">Start</button>`;
+      setTitle(g.name); return;
+    }
+    if (s.state === 'summary') {
+      const avgR = s.ratios.length ? Math.exp(s.ratios.reduce((p, x) => p + Math.log(x), 0) / s.ratios.length) : 0;
+      $('#stage').innerHTML = `<div class="result"><h2>${plural(s.pts, 'point')}</h2><p>From ${plural(s.n, 'question')}: your range held the answer ${s.hits} ${s.hits === 1 ? 'time' : 'times'} (${pct(s.hits, s.n)}%).${avgR ? ` Your right ranges were about ×${avgR < 10 ? avgR.toFixed(1) : Math.round(avgR)} wide on average.` : ''}</p>
+        <p>All time: ${pct(L.hits, L.n)}% held, ${(L.n ? L.pts / L.n : 0).toFixed(1)} points a question.</p>
+        <div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`;
+      return;
+    }
+    const q = s.q, shown = s.state === 'shown', lt = s.last;
+    $('#stage').innerHTML = `<div class="hud"><span>${s.n ? `${s.hits} of ${s.n} held` : 'Question 1'}</span><span>${plural(s.pts, 'point')} <button class="link-btn" data-act="eend" style="min-height: 0; padding: 0 0 0 10px">End</button></span></div>
+      <div class="eq">${q.q}</div>
+      ${shown ? `<div class="efeed${lt.ok ? '' : ' miss'}" role="status"><b>${lt.ok ? `Inside: +${lt.pts}` : 'Missed it: 0'}</b>
+          <p>The answer is <b>${human(q.a)}${unitWord(q)}</b>. You said ${human(lt.lo)} to ${human(lt.hi)}.</p><p class="why">${q.why}</p></div>
+        <button class="btn primary enext" data-act="enext">Next question</button>`
+      : `<div class="erange"><label><span>Min</span><input id="emin" class="ein" type="text" inputmode="decimal" autocomplete="off" value="${esc(s.lo)}"></label><span class="eto">to</span><label><span>Max</span><input id="emax" class="ein" type="text" inputmode="decimal" autocomplete="off" value="${esc(s.hi)}"></label></div>
+        <div class="seg eunits" role="group" aria-label="Units">${UNITS.map(([k, n]) => `<button data-act="eunit" data-v="${k}" aria-pressed="${s.unit === k}">${n}</button>`).join('')}</div>
+        <p class="score-note" id="eprev">${esc(preview())}</p>${s.err ? `<p class="msg" style="color: var(--bad)">${esc(s.err)}</p>` : ''}
+        <button class="btn primary enext" data-act="echeck">Check</button>`}`;
+    if (!shown) {
+      const sync = () => { s.lo = $('#emin').value; s.hi = $('#emax').value; s.err = ''; $('#eprev').textContent = preview(); };
+      $('#emin').addEventListener('input', sync); $('#emax').addEventListener('input', sync);
+      $('#emin').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#emax').focus(); } });
+      $('#emax').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    }
+  };
+  g.key = k => { if (s && s.state === 'shown' && k === 'Enter') { next(); return true; } return false; };
+  g.act = (act, b) => {
+    if (act === 'start') { r = freeRng(); s = { n: 0, hits: 0, pts: 0, ratios: [], seen: new Set(), unit: '' }; next(); return true; }
+    if (!s) return false;
+    if (act === 'eunit' && s.state === 'ask') { s.unit = b.dataset.v; g.draw(); return true; }
+    if (act === 'echeck' && s.state === 'ask') { check(); return true; }
+    if (act === 'enext' && s.state === 'shown') { next(); return true; }
+    if (act === 'eend') { s.state = s.n ? 'summary' : s.state; if (!s.n) { s = null; } g.draw(); return true; }
+    return false;
+  };
+  g._state = () => s;   // used by the tests
+  return g;
+})();
+
+/* ---------- Scalper: trade a wobbling price for 60 seconds ---------- */
+GAMES.scalper = (() => {
+  const g = { id: 'scalper', name: 'Scalper', how: '<p>Trade one stock for 60 seconds. Its price wobbles around a fair value that drifts, and now and then jumps on news. Buy the dips and sell the pops: the dashed line is the recent average.</p><p>Each tap trades 100 shares: you buy at the ask and sell at the bid, so every trade costs the spread. You can hold up to 5 lots either way, and anything still open is closed at the end.</p>' };
+  const TICK = 200, TICKS = 300, LOT = 100, MAXPOS = 5, HALF = 0.05, VIEW = 120, MA = 20;
+  let s = null, timer = 0;
+  const money = v => `${v < 0 ? '−' : v > 0 ? '+' : ''}£${Math.abs(Math.round(v)).toLocaleString('en-GB')}`;
+  const best = () => store.best.scalper;
+  g.status = () => ({ text: best() !== undefined ? `Best ${money(best())}` : 'Play' });
+  g.enter = () => { clearInterval(timer); s = null; g.draw(); };
+  g.leave = () => clearInterval(timer);
+  function normal(r) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const pnl = () => s.cash + s.pos * LOT * (s.pos > 0 ? s.price - HALF : s.price + HALF);   // what you'd have if you closed now
+  function start() {
+    s = { r: freeRng(), fair: 100, x: 0, price: 100, hist: [100], pos: 0, cash: 0, trades: [], t: 0, over: false };
+    clearInterval(timer); layout(); paint();
+    timer = setInterval(step, TICK);
+  }
+  function step() {
+    if (!s || s.over || document.hidden) return;
+    const r = s.r;
+    s.fair += normal(r) * 0.012;
+    if (r() < 0.006) s.fair += (r() < 0.5 ? -1 : 1) * (0.25 + r() * 0.5);   // news
+    s.x = 0.88 * s.x + normal(r) * 0.06;                                     // the wobble that keeps pulling back
+    s.price = Math.round((s.fair + s.x) * 100) / 100;
+    s.hist.push(s.price); s.t++;
+    if (s.t >= TICKS) finish(); else paint();
+  }
+  function trade(side) {
+    if (!s || s.over) return;
+    if (side > 0 && s.pos >= MAXPOS) return flash('Max 5 lots long');
+    if (side < 0 && s.pos <= -MAXPOS) return flash('Max 5 lots short');
+    const px = side > 0 ? s.price + HALF : s.price - HALF;
+    s.pos += side; s.cash -= side * px * LOT; s.trades.push({ t: s.hist.length - 1, side, px });
+    paint();
+  }
+  function flatten() { while (s && !s.over && s.pos !== 0) trade(s.pos > 0 ? -1 : 1); }
+  function flash(t) { const m = $('#sp-msg'); if (m) { m.textContent = t; setTimeout(() => { if (m.textContent === t) m.textContent = ''; }, 900); } }
+  function finish() {
+    clearInterval(timer);
+    if (s.pos) { const side = s.pos > 0 ? -1 : 1, px = side > 0 ? s.price + HALF : s.price - HALF; s.cash -= side * px * LOT * Math.abs(s.pos); s.pos = 0; }
+    s.over = true; s.final = Math.round(s.cash);
+    if (best() === undefined || s.final > best()) { store.best.scalper = s.final; save(); s.newBest = true; }
+    g.draw();
+  }
+  function chart() {
+    const h = s.hist.slice(-VIEW), off = s.hist.length - h.length, lo = Math.min(...h) - 0.05, hi = Math.max(...h) + 0.05;
+    const x = i => (i / (VIEW - 1)) * 300, y = v => 112 - ((v - lo) / Math.max(0.2, hi - lo)) * 104;
+    const ma = h.map((v, i) => { const a = s.hist.slice(Math.max(0, off + i - MA + 1), off + i + 1); return a.reduce((p, q) => p + q, 0) / a.length; });
+    const dots = s.trades.filter(t => t.t >= off).map(t => `<circle cx="${x(t.t - off).toFixed(1)}" cy="${y(t.px - t.side * HALF).toFixed(1)}" r="3.4" class="${t.side > 0 ? 'b' : 's'}"/>`).join('');
+    return `<polyline class="ma" points="${ma.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/><polyline class="px" points="${h.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>${dots}`;
+  }
+  function layout() {   // drawn once per game, so quick taps never land on a button that's being redrawn
+    $('#stage').innerHTML = `<div class="hud"><span id="sp-time">60s</span><span id="sp-pos">Flat</span></div>
+      <div class="sp-price"><b id="sp-px">100.00</b><span id="sp-ba"></span></div>
+      <svg class="sp-chart" viewBox="0 0 300 116" preserveAspectRatio="none" id="sp-chart" aria-label="Price chart"></svg>
+      <div class="sp-pnl"><span>Profit</span><b id="sp-pnl">£0</b></div>
+      <p class="msg" id="sp-msg"></p>
+      <div class="sp-btns"><button class="btn sp-sell" data-act="spsell">Sell<small id="sp-bid"></small></button><button class="btn sp-buy" data-act="spbuy">Buy<small id="sp-ask"></small></button></div>
+      <button class="link-btn" data-act="spflat">Close position</button>`;
+    setTitle(g.name);
+  }
+  function paint() {
+    if (!s || !$('#sp-px')) return;
+    const prev = s.hist[s.hist.length - 2] ?? s.price, p = pnl();
+    $('#sp-px').textContent = s.price.toFixed(2); $('#sp-px').className = s.price > prev ? 'up' : s.price < prev ? 'down' : '';
+    $('#sp-ba').textContent = `bid ${(s.price - HALF).toFixed(2)} · ask ${(s.price + HALF).toFixed(2)}`;
+    $('#sp-bid').textContent = (s.price - HALF).toFixed(2); $('#sp-ask').textContent = (s.price + HALF).toFixed(2);
+    $('#sp-time').textContent = `${Math.max(0, Math.ceil((TICKS - s.t) * TICK / 1000))}s`;
+    $('#sp-pos').textContent = s.pos > 0 ? `Long ${s.pos}` : s.pos < 0 ? `Short ${-s.pos}` : 'Flat';
+    $('#sp-pnl').textContent = money(p); $('#sp-pnl').className = p > 0 ? 'up' : p < 0 ? 'down' : '';
+    $('#sp-chart').innerHTML = chart();
+  }
+  g.draw = () => {
+    if (!s) { $('#stage').innerHTML = `<p class="score-note">${best() !== undefined ? `Your best: ${money(best())}` : 'No score yet'}</p><p class="score-note" style="max-width: 340px; text-align: center; font-weight: 500">60 seconds. Buy the dips, sell the pops, and mind the spread.</p><button class="btn primary big-start" data-act="start">Start</button>`; setTitle(g.name); return; }
+    if (!s.over) { layout(); paint(); return; }
+    const buys = s.trades.filter(t => t.side > 0), sells = s.trades.filter(t => t.side < 0), avg = a => a.reduce((p, t) => p + t.px, 0) / a.length;
+    $('#stage').innerHTML = `<div class="result"><h2>${money(s.final)}</h2><p>${s.newBest ? 'New best! ' : best() !== undefined ? `Your best: ${money(best())}. ` : ''}${plural(s.trades.length, 'trade')}.</p>
+      ${buys.length && sells.length ? `<p>Average buy ${avg(buys).toFixed(2)}, average sell ${avg(sells).toFixed(2)}: ${avg(sells) > avg(buys) ? 'you sold higher than you bought.' : 'you bought higher than you sold.'}</p>` : ''}
+      <svg class="sp-chart" viewBox="0 0 300 116" preserveAspectRatio="none">${chart()}</svg>
+      <div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`;
+  };
+  g.act = act => {
+    if (act === 'start') { start(); return true; }
+    if (act === 'spbuy') { trade(1); return true; }
+    if (act === 'spsell') { trade(-1); return true; }
+    if (act === 'spflat') { flatten(); return true; }
+    return false;
+  };
+  g.key = k => { if (!s || s.over) return false; if (k === 'b' || k === 'ArrowUp') { trade(1); return true; } if (k === 's' || k === 'ArrowDown') { trade(-1); return true; } if (k === 'f') { flatten(); return true; } return false; };
   g._state = () => s;   // used by the tests
   return g;
 })();
