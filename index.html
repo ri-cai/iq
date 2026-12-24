@@ -348,7 +348,7 @@ let toastTimer = 0;
 function toast(msg, ms = 1400) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms); }
 const dataCache = {};
 async function loadData(name) {
-  if (!dataCache[name]) dataCache[name] = fetch('data/' + name + '.json').then(r => { if (!r.ok) throw new Error('load'); return r.json(); });
+  if (!dataCache[name]) dataCache[name] = fetch(name + '.json').then(r => { if (!r.ok) throw new Error('load'); return r.json(); });
   try { return await dataCache[name]; } catch (e) { delete dataCache[name]; throw e; }
 }
 function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
@@ -724,7 +724,7 @@ GAMES.chess = (() => {
   g.enter = async () => {
     practice = false; msg = ''; sel = null;
     app.innerHTML = pageHtml(g, '<p class="score-note">Loading…</p>');
-    try { if (typeof Chess === 'undefined') await loadScript('lib/chess.js'); if (!all) all = await loadData('chess'); }
+    try { if (typeof Chess === 'undefined') await loadScript('chess.js'); if (!all) all = await loadData('chess'); }
     catch (e) { app.innerHTML = pageHtml(g, '<p class="msg">Couldn’t load the puzzles. Check your connection and try again.</p>'); return; }
     const med = inBand('medium'), p = med[dailyIndex('chess', med.length)];
     const saved = dailyState('chess');
