@@ -424,7 +424,8 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 /* iPhone home-screen apps on iOS 26 blur the page just below the status bar; start everything beneath that blur. */
 @media (display-mode: standalone) {
   :root { padding-top: calc(env(safe-area-inset-top, 0px) + 6px); }
-  .sm .game, .sm .practice { padding-top: calc(env(safe-area-inset-top, 0px) + 6px); }
+  html.in-game #app { padding-top: 14px; }   /* game pages sit a little lower than the home page */
+  .sm .game, .sm .practice { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
 }
 .score-note { color: var(--muted); font-weight: 700; }
 </style>
