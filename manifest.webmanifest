@@ -1,7 +1,7 @@
 {
- "name": "Brain",
- "short_name": "Brain",
- "description": "Daily puzzles and quick brain-training games.",
+ "name": "IQ",
+ "short_name": "IQ",
+ "description": "Daily puzzles, maths training and quick brain games.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

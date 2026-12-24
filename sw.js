@@ -1,6 +1,6 @@
-// Keeps Brain working offline. App files are checked for updates every time you open it online;
+// Keeps IQ working offline. App files are checked for updates every time you open it online;
 // fonts and the math renderer are kept after their first download.
-const CACHE = 'brain-v1';
+const CACHE = 'iq-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './lib/chess.js'];
 
 self.addEventListener('install', e => {

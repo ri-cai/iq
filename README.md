@@ -1,18 +1,26 @@
-# Brain
+# IQ
 
-Daily puzzles and quick brain-training games, free and offline, on your iPhone and PC.
+Daily puzzles, maths training and quick brain games, free and offline, on your iPhone and PC.
 
-**Daily puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe and Sudoku.
-**Training games** (about a minute each, best scores kept): Memory grid, Sequences, Triples and Colour clash.
+- **Today’s puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe and Sudoku.
+- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability and Markets.
+- **Training** (about a minute each, best scores kept): Memory grid, Sequences, Triples and Colour clash.
 
 ## Put it online
 
-1. On GitHub, create a new **public** repository called `brain`.
-2. **Add file → Upload files**, and drag in everything from this folder, including the `data` and `lib` folders. Commit.
+1. On GitHub, open your public repository `iq` (or create it).
+2. **Add file → Upload files**, and drag in everything from this folder, including the `data` and `lib` folders. Files with the same names are replaced. Commit.
 3. **Settings → Pages → Deploy from a branch → main, / (root) → Save.**
-4. After a minute or two it's at `https://ri-cai.github.io/brain/`. On your iPhone, open it in Safari, tap Share, then **Add to Home Screen**.
+4. It’s at `https://ri-cai.github.io/iq/`. On your iPhone, open it in Safari, tap Share, then **Add to Home Screen**.
 
-Progress and streaks are saved on each device. Nothing is uploaded anywhere.
+Progress is saved on each device. Nothing is uploaded anywhere.
+
+## Your Speed Maths scores
+
+- **On a computer**, IQ finds your Speed Maths scores and settings by itself, because both apps live on `ri-cai.github.io`.
+- **On an iPhone**, each home-screen app keeps its own data, so move them once: in the Speed Maths app, tap **Copy scores for IQ** at the bottom of the page. Then in IQ, open any Maths game, tap **Bring your scores from Speed Maths**, paste, and tap **Bring them in**. (The link only appears while IQ has no maths scores yet.)
+
+After that you can delete the Speed Maths app and its repository if you like.
 
 ## Credits
 
