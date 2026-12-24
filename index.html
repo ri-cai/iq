@@ -23,10 +23,10 @@
   --bg: #F3F4F8; --surface: #FFFFFF; --ink: #171A24; --muted: #5F6678; --line: #DCDFE8; --soft: #E9EBF2;
   --accent: #3B5BDB; --good: #2F9E5F; --near: #D9A21B; --miss: #8D93A3; --bad: #D64545;
   --font: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --c-word: #2F8F5B; --c-bee: #E3A514; --c-equation: #6E4FC9; --c-chess: #3E4A5E; --c-globe: #1F78B4;
-  --c-sudoku: #C8413A; --c-memory: #0E9384; --c-sequences: #E0711B; --c-triples: #A83B8F; --c-clash: #4155D4;
+  --c-word: #267A4E; --c-bee: #E3A514; --c-equation: #6E4FC9; --c-chess: #3E4A5E; --c-globe: #1F78B4;
+  --c-sudoku: #C8413A; --c-memory: #0B7A6E; --c-sequences: #B8540C; --c-triples: #A83B8F; --c-clash: #4155D4;
   --c-mental: #2E4A42; --c-advanced: #2E4A42; --c-probability: #2E4A42; --c-markets: #2E4A42;
-  --c-code: #0B7285; --c-nonogram: #D6336C; --c-mines: #5C940D; --c-nback: #7048E8; --c-kelly: #2E4A42;
+  --c-code: #0B7285; --c-nonogram: #D6336C; --c-mines: #4A7A0A; --c-nback: #7048E8; --c-kelly: #2E4A42;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,7 +55,7 @@ button:disabled { cursor: default; opacity: .45; }
 .tile:active { transform: scale(.97); }
 .tile .ic { width: 44px; height: 44px; }
 .tile .nm { font-size: 19px; font-weight: 750; line-height: 1.15; }
-.tile .st { font-size: 14px; font-weight: 600; opacity: .92; }
+.tile .st { font-size: 14px; font-weight: 600; }
 .tile .done { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .95); display: grid; place-items: center; }
 .tile[data-g="bee"] { color: #2A2104; }
 .tile[data-g="bee"] .done { background: rgba(42, 33, 4, .9); }
@@ -88,7 +88,7 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .btn.primary { border-color: transparent; background: var(--ink); color: var(--bg); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .msg { min-height: 26px; font-size: 16px; font-weight: 700; text-align: center; }
-#toast { position: fixed; left: 50%; top: calc(16px + env(safe-area-inset-top, 0px)); z-index: 40; width: max-content; max-width: calc(100vw - 32px); text-align: center; transform: translate(-50%, -10px); padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+#toast { position: fixed; left: 50%; top: calc(60px + env(safe-area-inset-top, 0px)); z-index: 40; width: max-content; max-width: calc(100vw - 32px); text-align: center; transform: translate(-50%, -10px); padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 .result { width: 100%; max-width: 520px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
 .result h2 { margin: 0 0 4px; font-size: 24px; }
@@ -236,6 +236,7 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .peg { display: block; width: var(--ps, 30px); height: var(--ps, 30px); border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18); }
 .cpegs.reveal .peg { --ps: 34px; }
 .peg.empty { background: var(--soft); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .15); }
+@media (prefers-color-scheme: dark) { .peg.empty { background: var(--line); } }
 .peg.dim { opacity: .45; }
 .pegbtn { padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .cfb { display: grid; grid-template-columns: repeat(2, calc(var(--ps, 30px) * .34)); gap: calc(var(--ps, 30px) * .08); }
@@ -414,9 +415,13 @@ function loadStore() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* storage full or blocked */ } }
 function dailyState(id) { const d = store.daily[id]; return d && d.day === dayNumber() ? d.state : null; }
-function setDaily(id, state) { store.daily[id] = { day: dayNumber(), state }; save(); }
+// The day the open page was drawn for. Phones keep the app open in the background for days,
+// so a daily puzzle left open overnight must never be saved or scored as the next day's.
+let shownDay = dayNumber();
+function setDaily(id, state) { if (shownDay !== dayNumber()) { checkDay(); return; } store.daily[id] = { day: dayNumber(), state }; save(); }
 function statsOf(id) { return store.stats[id] || (store.stats[id] = { played: 0, won: 0, streak: 0, maxStreak: 0, lastDay: null, lastWin: null, dist: {} }); }
 function recordDaily(id, won, bucket) {
+  if (shownDay !== dayNumber()) { checkDay(); return; }
   const s = statsOf(id), d = dayNumber();
   if (s.lastDay === d) return;
   s.played++; s.lastDay = d;
@@ -527,12 +532,34 @@ function render() {
   if (current && current.id !== id && current.leave) current.leave();
   document.documentElement.classList.toggle('in-game', !!id);
   closeHow();
+  shownDay = dayNumber();
   if (!id) { current = null; document.title = 'IQ'; app.innerHTML = homeHtml(); return; }
   const g = GAMES[id];
   if (current !== g) { current = g; showHow = false; document.title = g.name + ' · IQ'; app.innerHTML = pageHtml(g, ''); g.enter(); }
   else g.draw();
 }
 function redraw() { if (current) current.draw(); }
+// A new day while the app was open: daily puzzles start today's, and the home screen updates.
+let switchingDay = false;
+function checkDay() {
+  const d = dayNumber(); if (d === shownDay || switchingDay) return;
+  if (!current || !DAILY.includes(current.id)) {   // the home screen updates; training and maths games don't depend on the date
+    shownDay = d;
+    if (!current && !route()) app.innerHTML = homeHtml();
+    return;
+  }
+  switchingDay = true;
+  try {
+    const g = current;
+    if (g.leave) g.leave();   // anything it saves on the way out is refused: it belongs to yesterday
+    shownDay = d;
+    closeHow(); app.innerHTML = pageHtml(g, ''); g.enter();
+    toast('A new day: here’s today’s puzzle', 2600);
+  } finally { switchingDay = false; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkDay(); });
+window.addEventListener('focus', checkDay);
+setInterval(checkDay, 30000);
 // How to play opens as a card over the game, so nothing moves.
 function openHow() {
   if (!current) return;
@@ -893,7 +920,7 @@ GAMES.chess = (() => {
       ? `<div class="result"><h2>${pz.status === 'solved' ? (pz.mistakes || pz.hints ? 'Solved' : 'Solved cleanly') : 'Not this time'}</h2><p>${pz.status === 'solved' ? (pz.mistakes ? plural(pz.mistakes, 'wrong move') : 'No wrong moves') + (pz.hints ? `, ${plural(pz.hints, 'hint')}` : '') : 'Have another go tomorrow, or practise below.'}</p>${practice ? '' : statsHtml('chess')}<div class="btn-row"><button class="btn primary" data-act="next">${practice ? 'Next puzzle' : 'Practice'}</button></div></div>`
       : `<div class="btn-row"><button class="btn" data-act="hint">Hint</button><button class="btn" data-act="solution">Show solution</button></div>`;
     const bandSel = practice ? `<div class="seg" role="group" aria-label="Difficulty">${BANDS.map(([k, n]) => `<button data-act="band" data-b="${k}" aria-pressed="${band === k}">${n}</button>`).join('')}</div>` : '';
-    $('#stage').innerHTML = `${bandSel}<div class="msg" role="status">${esc(line)}</div><div class="board" role="grid" aria-label="Chess board">${sqs}</div>${promoHtml}${controls}
+    $('#stage').innerHTML = `${bandSel}<div class="msg" role="status">${esc(line)}</div><div class="board" role="group" aria-label="Chess board">${sqs}</div>${promoHtml}${controls}
       <p class="cap" data-optional="0">Lichess puzzle, rated ${pz.rating}. <a href="https://lichess.org/training/${esc(pz.id)}" target="_blank" rel="noopener">Open on Lichess</a></p>`;
     const t = $('.page-title'); if (t) t.innerHTML = `Chess${practice ? '<small>Practice</small>' : ''}`;
     const el = $('#stage .board');
@@ -1192,7 +1219,7 @@ GAMES.sudoku = (() => {
     const solved = st.status === 'solved';
     const lv = practice ? `<div class="seg" role="group" aria-label="Difficulty">${LEVELS.map(([k, n]) => `<button data-act="level" data-l="${k}" aria-pressed="${level === k}">${n}</button>`).join('')}</div>` : '';
     $('#stage').innerHTML = `${lv}<div class="hud" style="max-width: 470px"><span class="timer">${fmtTime(st.elapsed)}</span><span class="score-note">${practice ? LEVELS.find(l => l[0] === level)[1] : 'Medium'}</span></div>
-      <div class="sud" role="grid" aria-label="Sudoku grid">${cells}</div>
+      <div class="sud" role="group" aria-label="Sudoku grid">${cells}</div>
       ${solved ? `<div class="result"><h2>Solved in ${fmtTime(st.elapsed)}</h2><p>${st.hints ? plural(st.hints, 'hint') + ' used' : 'No hints'}</p>${practice ? '' : statsHtml('sudoku')}<div class="btn-row"><button class="btn primary" data-act="practice">${practice ? 'Another' : 'Practice'}</button></div></div>`
         : `<div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-act="num" data-d="${d}" style="${done(d) ? 'opacity: .3' : ''}">${d}</button>`).join('')}</div>
       <div class="tools"><button data-act="notes" aria-pressed="${notesMode}">Notes</button><button data-act="erase">Erase</button><button data-act="undo"${undo.length ? '' : ' disabled'}>Undo</button><button data-act="shint">Hint</button></div>
