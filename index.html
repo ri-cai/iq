@@ -155,6 +155,7 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .sq .ring { position: absolute; inset: 0; border-radius: 50%; border: calc(var(--sq, 44px) * .1) solid rgba(0, 0, 0, .14); }
 .sq .crd { position: absolute; font: 700 11px var(--font); color: #779556; }
 .sq.dark .crd { color: #EBECD0; }
+.sq.mark::after { content: ''; position: absolute; inset: 0; background: rgba(235, 97, 80, .22); box-shadow: inset 0 0 0 calc(var(--sq, 44px) * .07) rgba(232, 72, 60, .95); pointer-events: none; }
 .sq .crd.f { right: 3px; bottom: 1px; } .sq .crd.r { left: 3px; top: 1px; }
 .promo { display: flex; gap: 8px; justify-content: center; }
 .promo button { width: 60px; height: 60px; padding: 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -734,6 +735,18 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); toast
 
 /* ---------- games ---------- */
 const GAMES = {};
+// Chess.com-style square marks: right-click a square with a mouse to outline it in red; a normal click clears them
+const MARKS = new Set();
+(() => {
+  let lastPointer = '';
+  document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
+  document.addEventListener('contextmenu', e => {
+    const sq = e.target.closest && e.target.closest('#stage .board .sq'); if (!sq) return;
+    e.preventDefault(); if (lastPointer !== 'mouse') return;
+    const k = sq.dataset.sq; if (MARKS.has(k)) MARKS.delete(k); else MARKS.add(k); sq.classList.toggle('mark', MARKS.has(k));
+  });
+  window.addEventListener('hashchange', () => MARKS.clear());
+})();
 const pieceSvg = (colour, type) => `<svg class="pcs" viewBox="0 0 40 40" aria-hidden="true"><use href="#pc-${colour}${type}"/></svg>`;
 const DAILY = ['word', 'bee', 'equation', 'chess', 'globe', 'sudoku', 'code', 'nonogram'];
 const MATHS = ['mental', 'advanced', 'probability', 'estimathon', 'countdown', 'g24'];
@@ -1213,7 +1226,7 @@ GAMES.chess = (() => {
     let sqs = '';
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
       const rr = flip ? 7 - r : r, cc = flip ? 7 - c : c, sq = 'abcdefgh'[cc] + (8 - rr), pc = board[rr][cc];
-      const dark = (rr + cc) % 2 === 1, cls = ['sq', dark ? 'dark' : '', last && (sq === last.from || sq === last.to) ? 'last' : '', sq === sel ? 'sel' : '', sq === hintSq ? 'hint' : '', sq === wrongSq ? 'wrong' : ''].filter(Boolean).join(' ');
+      const dark = (rr + cc) % 2 === 1, cls = ['sq', dark ? 'dark' : '', last && (sq === last.from || sq === last.to) ? 'last' : '', sq === sel ? 'sel' : '', sq === hintSq ? 'hint' : '', sq === wrongSq ? 'wrong' : '', MARKS.has(sq) ? 'mark' : ''].filter(Boolean).join(' ');
       const mark = targets.includes(sq) ? (pc ? '<span class="ring"></span>' : '<span class="dot"></span>') : '';
       const crd = (c === 0 ? `<span class="crd r">${8 - rr}</span>` : '') + (r === 7 ? `<span class="crd f">${'abcdefgh'[cc]}</span>` : '');
       sqs += `<button class="${cls}" data-act="sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? pieceSvg(pc.color, pc.type) : ''}</button>`;
@@ -1259,6 +1272,7 @@ GAMES.chess = (() => {
   g.act = (act, b) => {
     if (!pz) return false;
     if (act === 'sq') {
+      if (MARKS.size) { MARKS.clear(); document.querySelectorAll('#stage .sq.mark').forEach(x => x.classList.remove('mark')); }
       if (busy || pz.status !== 'playing' || pz.ply === 0) return true;
       const sq = b.dataset.sq, pc = game.get(sq), me = playerColour();
       if (sel && sel !== sq && game.moves({ square: sel, verbose: true }).some(m => m.to === sq)) { tryMove(sel, sq); return true; }
@@ -3306,6 +3320,7 @@ GAMES.studio = (() => {
     const mv = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
     thinking = false;
     if (mv) last = { from: mv.from, to: mv.to };
+    if (psel && !pre) { const pc = game.get(psel); sel = pc && pc.color === me ? psel : null; psel = null; }   // a piece picked for a premove stays picked, now as a normal move
     persist(); if (!endCheck()) { g.draw(); if (pre) setTimeout(() => { if (my === token || pre) playPremove(); }, 120); }
   }
   function tryMove(from, to, p) {
@@ -3386,7 +3401,7 @@ GAMES.studio = (() => {
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
       const rr = flip ? 7 - r : r, cc = flip ? 7 - c : c, sq = 'abcdefgh'[cc] + (8 - rr), pc = b[rr][cc];
       const lastMv = opts.last || last, hm = opts.hint || hintMv;
-      const cls = ['sq', (rr + cc) % 2 ? 'dark' : '', lastMv && (sq === lastMv.from || sq === lastMv.to) ? 'last' : '', sq === sel && !opts.still ? 'sel' : '', hm && (sq === hm.from || sq === hm.to) ? 'hint' : '', sq === checkSq ? 'check' : '', !opts.still && pre && (sq === pre.from || sq === pre.to) ? 'pre' : '', !opts.still && sq === psel ? 'psel' : ''].filter(Boolean).join(' ');
+      const cls = ['sq', (rr + cc) % 2 ? 'dark' : '', lastMv && (sq === lastMv.from || sq === lastMv.to) ? 'last' : '', sq === sel && !opts.still ? 'sel' : '', hm && (sq === hm.from || sq === hm.to) ? 'hint' : '', sq === checkSq ? 'check' : '', !opts.still && pre && (sq === pre.from || sq === pre.to) ? 'pre' : '', !opts.still && sq === psel ? 'psel' : '', !opts.still && MARKS.has(sq) ? 'mark' : ''].filter(Boolean).join(' ');
       const mark = targets.includes(sq) ? (pc ? '<span class="ring"></span>' : '<span class="dot"></span>') : '';
       const crd = (c === 0 ? `<span class="crd r">${8 - rr}</span>` : '') + (r === 7 ? `<span class="crd f">${'abcdefgh'[cc]}</span>` : '');
       sqs += `<button class="${cls}" data-act="cs-sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? pieceSvg(pc.color, pc.type) : ''}</button>`;
@@ -3480,8 +3495,10 @@ GAMES.studio = (() => {
     if (!game || over) return false;
     if (act === 'cs-pm') { store.studioPremove = !premoveOn(); save(); pre = null; psel = null; g.draw(); return true; }
     if (act === 'cs-sq') {
+      if (MARKS.size) MARKS.clear();
       if (promo) return true;
       if (thinking || game.turn() !== me) { if (premoveOn()) premoveTap(b.dataset.sq); return true; }
+      psel = null;
       const sq = b.dataset.sq, pc = game.get(sq);
       if (sel && sel !== sq && tryMove(sel, sq)) return true;
       sel = pc && pc.color === me && sel !== sq ? sq : null; g.draw(); return true;
