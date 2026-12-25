@@ -3,8 +3,9 @@
 Daily puzzles, maths training and quick brain games, free and offline, on your iPhone and PC.
 
 - **Today’s puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe, Sudoku, Code (crack the colour code) and Nonogram (picture logic).
-- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability, Markets, Kelly (how much to bet on a 60% coin), Estimathon (estimate with a range, scored for tightness, no clock) and Scalper (60-second trading).
-- **Training** (best scores kept): Memory grid, Sequences, Triples, Colour clash, N-back and Minesweeper.
+- **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability, and Estimathon (estimate with a range, scored for tightness, no clock).
+- **Trading**: **Trading floor** (a simulated exchange with four shares and an ETF, live order books, computer market makers and traders, news, volatility pauses, fees and rebates, and an end-of-day report), Scalper (60-second trading), Markets (make a market around a fair value) and Kelly (how much to bet on a 60% coin).
+- **Training** (best scores kept): Memory grid, Sequences, Triples, Colour clash, N-back, Minesweeper, 2048, the **Chess studio** (play nine bots from beginner to full-strength Stockfish, with hints, undo and a move-by-move review; works offline), and the **Puzzle shelf**: 16 logic puzzles from Simon Tatham’s collection (Bridges, Light Up, Tents, Loopy, Galaxies, Net, Unruly, Towers, Keen, Signpost, Range, Untangle, Pearl, Magnets, Dominosa and Singles), each in its own `puzzle-….html` file.
 
 ## Put it online
 
@@ -26,6 +27,8 @@ After that you can delete the Speed Maths app and its repository if you like.
 
 - Chess puzzles: the [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0, public domain), via a selection published by FeXd/puzzle-chess.
 - Map, city locations, and the population and GDP figures in Estimathon (World Bank data): [Natural Earth](https://www.naturalearthdata.com/) (public domain).
-- Words: the ENABLE word list (public domain); common words chosen with the English Speller Database / SCOWL (MIT-like licence) and [wordfreq](https://github.com/rspeer/wordfreq) (data CC BY-SA 4.0).
+- Words: the ENABLE word list (public domain); common words chosen with the English Speller Database / SCOWL (MIT-like licence) and [wordfreq](https://github.com/rspeer/wordfreq) (data CC BY-SA 4.0). Countdown, Word grid and Word ladder use `words.json`: ENABLE, with everyday words picked by wordfreq frequency.
 - [chess.js](https://github.com/jhlywa/chess.js) 0.13.4 (BSD 2-Clause, see `LICENSE-chess.js.txt`).
 - Chess pieces: Noto Sans Symbols 2 (SIL Open Font License, see `OFL.txt`).
+- Chess studio engine: [Stockfish](https://github.com/official-stockfish/Stockfish) 19, lite single-threaded build by [Nathan Rugg’s stockfish.js](https://github.com/nmrugg/stockfish.js) (`stockfish-19-lite-single.js` and `.wasm`), GPL-3.0 (see `LICENSE-stockfish.txt`). Its source code is at those links.
+- Puzzle shelf: [Simon Tatham’s Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/), in Mike Edmunds’ HTML5 version, with jQuery; all MIT licence (see `LICENSE-puzzles.txt`).

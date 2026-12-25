@@ -1,8 +1,8 @@
 // Keeps IQ working offline. App files are checked for updates every time you open it online;
 // fonts and the math renderer are kept after their first download.
-const CACHE = 'iq-v1';
+const CACHE = 'iq-v2';
 const OWN = /^(iq|brain)-/;
-const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './chess.js'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './chess.js', './stockfish-19-lite-single.js', './stockfish-19-lite-single.wasm'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
