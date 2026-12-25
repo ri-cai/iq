@@ -144,22 +144,20 @@ html.in-game .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behav
 .found li.missed { color: var(--muted); }
 
 /* Chess */
-.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(100%, 520px); aspect-ratio: 1; border-radius: 8px; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.sq { position: relative; display: grid; place-items: center; border: 0; padding: 0; background: #EBD9B4; font-family: 'Pieces', serif; font-size: calc(var(--sq, 44px) * .8); line-height: 1; }
-.sq.dark { background: #B58863; }
-.sq.last { box-shadow: inset 0 0 0 100px rgba(214, 186, 50, .45); }
-.sq.sel { box-shadow: inset 0 0 0 100px rgba(59, 91, 219, .45); }
-.sq.hint { box-shadow: inset 0 0 0 4px #2F9E5F, inset 0 0 0 100px rgba(47, 158, 95, .25); }
-.sq.wrong { box-shadow: inset 0 0 0 100px rgba(214, 69, 69, .5); }
-.sq .pc { position: relative; z-index: 1; }
-.sq .pc.w { color: #FFFFFF; -webkit-text-stroke: 1.6px #1B1B1B; paint-order: stroke fill; }
-.sq .pc.b { color: #1B1B1B; }
-.sq .dot { position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(20, 20, 20, .28); }
-.sq .ring { position: absolute; inset: 6%; border-radius: 50%; border: 5px solid rgba(20, 20, 20, .28); }
-.sq .crd { position: absolute; font: 700 11px var(--font); color: rgba(0, 0, 0, .45); }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(100%, 520px); aspect-ratio: 1; border-radius: 4px; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.sq { position: relative; display: grid; place-items: center; border: 0; padding: 0; background: #EBECD0; line-height: 1; }
+.sq.dark { background: #779556; }
+.sq.last, .sq.sel { box-shadow: inset 0 0 0 100px rgba(255, 255, 51, .5); }
+.sq.hint { box-shadow: inset 0 0 0 100px rgba(98, 153, 236, .5); }
+.sq.wrong { box-shadow: inset 0 0 0 100px rgba(235, 97, 80, .8); }
+.pcs { position: relative; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.sq .dot { position: absolute; width: 33%; height: 33%; border-radius: 50%; background: rgba(0, 0, 0, .14); }
+.sq .ring { position: absolute; inset: 0; border-radius: 50%; border: calc(var(--sq, 44px) * .1) solid rgba(0, 0, 0, .14); }
+.sq .crd { position: absolute; font: 700 11px var(--font); color: #779556; }
+.sq.dark .crd { color: #EBECD0; }
 .sq .crd.f { right: 3px; bottom: 1px; } .sq .crd.r { left: 3px; top: 1px; }
 .promo { display: flex; gap: 8px; justify-content: center; }
-.promo button { width: 60px; height: 60px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); font-family: 'Pieces', serif; font-size: 40px; }
+.promo button { width: 60px; height: 60px; padding: 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); }
 .cap { color: var(--muted); font-size: 14px; text-align: center; }
 .cap a { color: inherit; }
 .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -344,14 +342,14 @@ span.cd-l:empty { background: var(--line); }
 .cs-state { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 650; text-align: right; }
 .cs-state.thinking { animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
-.sq.check { box-shadow: inset 0 0 0 100px rgba(214, 69, 69, .55); }
+.sq.check { background-image: radial-gradient(circle, rgba(255, 0, 0, .9) 0%, rgba(231, 0, 0, .5) 38%, rgba(169, 0, 0, 0) 72%); }
 .cs-moves { display: flex; gap: 6px; width: 100%; max-width: 520px; overflow-x: auto; white-space: nowrap; font-size: 14px; scrollbar-width: none; }
 .cs-moves::-webkit-scrollbar { display: none; }
 .cs-n { color: var(--muted); } .cs-m { font-weight: 650; } .cs-m.cur { padding: 0 4px; border-radius: 4px; background: var(--ink); color: var(--bg); }
 .cs-ctl, .cs-nav { width: 100%; max-width: 520px; flex-wrap: nowrap; }
 .cs-ctl .btn, .cs-nav .btn { min-width: 0; flex: 1 1 0; padding: 0 6px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }   /* labels stay centred even in narrow buttons */
-.sq.pre { box-shadow: inset 0 0 0 100px rgba(124, 77, 255, .38); }
-.sq.psel { box-shadow: inset 0 0 0 3px rgba(124, 77, 255, .95); }
+.sq.pre { box-shadow: inset 0 0 0 100px rgba(244, 42, 50, .5); }
+.sq.psel { box-shadow: inset 0 0 0 100px rgba(244, 42, 50, .35); }
 .cs-pm { flex: none; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 750; }
 .cs-pm[aria-pressed="true"] { border-color: #7C4DFF; background: rgba(124, 77, 255, .12); color: #6A3DE8; }
 .cs-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; } .cs-sum b { font-size: 28px; }
@@ -593,68 +591,83 @@ span.cd-l:empty { background: var(--line); }
 }
 .score-note { color: var(--muted); font-weight: 700; }
 
-/* ---------- playing cards, Blackjack and Poker ---------- */
-.pc { position: relative; flex: none; width: 58px; height: 82px; border-radius: 8px; background: #fff; color: #1B1B1B; box-shadow: 0 2px 6px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.08); font-family: Georgia, 'Times New Roman', serif; user-select: none; }
-.pc.red { color: #C62828; }
-.pc-c { position: absolute; top: 4px; left: 5px; display: grid; justify-items: center; font-size: 15px; font-weight: 700; line-height: 1; }
-.pc-c i { font-style: normal; font-size: 13px; }
-.pc-c.b { top: auto; left: auto; bottom: 4px; right: 5px; transform: rotate(180deg); }
-.pc-m { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; }
-.pc.back { background: repeating-linear-gradient(45deg, #7A1F2B 0 6px, #8E2A37 6px 12px); box-shadow: 0 2px 6px rgba(0,0,0,.28), inset 0 0 0 3px #fff; }
-.pc.ghost { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); }
-.pc.sm { width: 40px; height: 57px; border-radius: 6px; }
-.pc.sm .pc-c { font-size: 12px; top: 3px; left: 4px; } .pc.sm .pc-c i { font-size: 11px; } .pc.sm .pc-c.b { display: none; } .pc.sm .pc-m { font-size: 20px; padding-top: 8px; }
-.pc.deal { animation: deal .32s cubic-bezier(.2,.8,.3,1); }
-@keyframes deal { from { transform: translate(60px, -90px) rotate(18deg); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pc.deal { animation: none; } }
-.bj, .pk { display: grid; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; }
-.bj-top { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 15px; color: var(--muted); } .bj-top b { color: var(--ink); }
-.bj-gear { margin-left: auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 650; }
-.felt { display: grid; gap: 10px; padding: 16px 12px; border-radius: 22px; background: radial-gradient(120% 90% at 50% 0%, #2f7a52, #1d5a3a 60%, #164a2f); box-shadow: inset 0 0 0 3px rgba(0,0,0,.15), inset 0 0 40px rgba(0,0,0,.25); color: #fff; min-height: 300px; }
-.bj-dealer, .bj-hand { display: grid; justify-items: center; gap: 6px; }
-.bj-cards { display: flex; justify-content: center; } .bj-cards .pc + .pc { margin-left: -22px; }
-.bj-hands { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.bj-hand { padding: 6px; border-radius: 14px; } .bj-hand.on { box-shadow: 0 0 0 2px #F2C14E; }
-.bj-tag { display: flex; align-items: baseline; gap: 8px; font-size: 14px; } .bj-tag b { font-size: 18px; } .bj-tag span { opacity: .8; }
-.bj-tag em { font-style: normal; font-weight: 750; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.15); } .bj-tag em.good { background: #F2C14E; color: #3a2a00; } .bj-tag em.bad { background: rgba(0,0,0,.3); }
-.bj-msg { margin: 0; min-height: 22px; text-align: center; font-weight: 650; font-size: 15px; }
-.bj-ctl { display: grid; gap: 10px; }
-.bj-row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; } .bj-row .btn { flex: 1; max-width: 200px; }
-.bj-bet { font-size: 16px; } .bj-q { margin: 0; text-align: center; font-weight: 650; }
-.bj-acts { display: grid; grid-template-columns: 1fr 1fr 1.1fr 1fr 1.35fr; gap: 5px; } .bj-acts .btn { padding: 0 2px; min-width: 0; font-size: 14px; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
-.bj-chips { display: flex; justify-content: center; gap: 12px; }
-.chip { width: 56px; height: 56px; border-radius: 50%; border: 4px dashed rgba(255,255,255,.85); color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 3px 8px rgba(0,0,0,.25), inset 0 0 0 3px rgba(0,0,0,.12); }
-.chip.c5 { background: #C62828; } .chip.c25 { background: #2E7D32; } .chip.c100 { background: #1B1B1B; } .chip.c500 { background: #6A1B9A; }
-.chip:disabled { opacity: .35; }
-.bj-coach { margin: 0; text-align: center; font-size: 14px; font-weight: 650; color: var(--muted); } .bj-coach.ok { color: #2E7D32; } .bj-coach.no { color: #C62828; }
-.bj-hint { justify-self: center; border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: 14px; }
-.bj-rules { display: grid; gap: 10px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); } .bj-rules h3 { margin: 0; font-size: 17px; }
-.bj-sw { display: flex; align-items: center; gap: 8px; font-size: 15px; } .bj-sw input { width: 20px; height: 20px; accent-color: #7A1F2B; }
-.pk-table { position: relative; height: 400px; border-radius: 190px / 120px; background: radial-gradient(120% 90% at 50% 40%, #2f7a52, #1d5a3a 60%, #164a2f); box-shadow: inset 0 0 0 10px #5a3a22, inset 0 0 0 13px #3e2716, 0 8px 22px rgba(0,0,0,.25); color: #fff; margin: 4px 2px 0; }
-.pk-seat { position: absolute; display: grid; justify-items: center; gap: 3px; transform: translate(-50%, -50%); transition: opacity .2s; }
-.pk-seat.out { opacity: .5; }
-.pk-seat.s0 { left: 50%; top: 91%; } .pk-seat.s1 { left: 12%; top: 69%; } .pk-seat.s2 { left: 12%; top: 31%; } .pk-seat.s3 { left: 50%; top: 15%; } .pk-seat.s4 { left: 88%; top: 31%; } .pk-seat.s5 { left: 88%; top: 69%; }
-.pk-cards { display: flex; } .pk-cards .pc + .pc { margin-left: -16px; } .pk-cards.folded { opacity: .35; transform: scale(.85); }
-.pk-who { display: flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border-radius: 999px; background: rgba(0,0,0,.45); font-size: 12px; line-height: 1.15; white-space: nowrap; }
-.pk-who b { display: block; font-size: 12px; } .pk-who small { font-size: 12px; opacity: .85; }
-.pk-av { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-weight: 800; font-size: 13px; }
-.pk-seat.turn .pk-who { box-shadow: 0 0 0 2px #F2C14E; } .pk-seat.won .pk-who { background: #F2C14E; color: #3a2a00; }
-.pk-d { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #1B1B1B; font-size: 10px; font-weight: 800; }
-.pk-said { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.9); color: #1B1B1B; }
-.pk-bet { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #F2C14E; color: #3a2a00; }
-.pk-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); display: grid; justify-items: center; gap: 6px; }
-.pk-board { display: flex; gap: 4px; } .pk-board .pc.sm { width: 38px; height: 54px; }
-.pk-pot { margin: 0; font-size: 14px; }
-.pk-msg { margin: 0; min-height: 22px; text-align: center; font-weight: 700; font-size: 15px; } .pk-best { margin: -6px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
-.pk-coach { margin: 0; text-align: center; font-size: 14px; color: var(--muted); } .pk-coach .good { color: #2E7D32; font-weight: 700; } .pk-coach .bad { color: #C62828; font-weight: 700; }
-.pk-ctl { display: grid; gap: 8px; } .pk-acts { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; } .pk-acts .btn { padding: 0 6px; min-width: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
-.pk-sizes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; } .pk-sizes .tag { min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 650; } .pk-sizes .tag[aria-pressed="true"] { border-color: #7A1F2B; background: rgba(122, 31, 43, .1); color: #7A1F2B; } .pk-slider { width: 100%; accent-color: #7A1F2B; }
-.pk-q { margin: 0; text-align: center; color: var(--muted); }
-.pk-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .pk-foot .bj-gear { margin-left: auto; }
-@media (max-width: 380px) { .pc.sm { width: 34px; height: 49px; } .pk-board .pc.sm { width: 34px; height: 49px; } .pk-table { height: 370px; } }
+/* ---------- card games: minimal, four-colour deck ---------- */
+.cg { display: grid; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; }
+.cg .btn.big { min-height: 54px; font-size: 17px; }
+.cg-top { display: flex; align-items: center; gap: 20px; }
+.cg-top div { display: grid; line-height: 1.15; } .cg-top span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; } .cg-top b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.cg-gear { margin-left: auto; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--muted); } .cg-gear svg { width: 21px; height: 21px; }
+.cg-row { display: flex; justify-content: center; gap: 6px; } .cg-row.tight { gap: 5px; }
+.cg-tags { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 26px; }
+.cg-pill { padding: 3px 10px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; } .cg-pill.bad { background: #E5383B; color: #fff; }
+.cg-sub { color: var(--muted); font-size: 14px; font-weight: 600; }
+.cg-res { font-weight: 750; font-size: 14px; } .cg-res.good { color: #23955A; } .cg-res.bad { color: #E5383B; }
+.cg-msg { margin: 0; min-height: 20px; text-align: center; color: var(--muted); font-size: 14px; } .cg-msg.strong { color: var(--ink); font-weight: 700; font-size: 16px; }
+.cg-ctl { display: grid; gap: 10px; }
+.cg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cg-q { margin: 0; text-align: center; color: var(--muted); font-weight: 600; }
+.cg-coach { margin: 0; text-align: center; font-size: 14px; color: var(--muted); } .cg-coach.ok, .cg-coach .ok { color: #23955A; font-weight: 700; } .cg-coach.no, .cg-coach .no { color: #E5383B; font-weight: 700; }
+.cg-links { display: flex; justify-content: center; gap: 24px; min-height: 22px; } .cg-links button { border: 0; padding: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cg-bet { display: flex; align-items: center; justify-content: center; gap: 26px; } .cg-bet div { display: grid; justify-items: center; line-height: 1.1; min-width: 110px; } .cg-bet span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; } .cg-bet b { font-size: 30px; font-variant-numeric: tabular-nums; }
+.cg-step { width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); font-size: 24px; font-weight: 600; color: var(--ink); } .cg-step:disabled { opacity: .35; }
+.cg-quick { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; } .cg-quick button { min-height: 34px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font-size: 14px; font-weight: 650; } .cg-quick button:disabled { opacity: .35; } .cg-quick button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.cg-sheet { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: var(--surface); } .cg-sheet h3 { margin: 0; font-size: 17px; }
+.cg-sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .cg-sw span { display: grid; font-weight: 650; } .cg-sw small { color: var(--muted); font-weight: 500; font-size: 13px; } .cg-sw input { width: 22px; height: 22px; accent-color: var(--ink); flex: none; }
+.cg-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 650; }
+.cg-seg { display: flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; } .cg-seg button { min-width: 44px; min-height: 34px; padding: 0 10px; border: 0; background: none; color: var(--ink); font-weight: 650; } .cg-seg button + button { border-left: 1.5px solid var(--line); } .cg-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.cg-note { margin: 0; font-size: 13px; color: var(--muted); }
+/* cards: white faces, a big rank, and one colour per suit */
+.pcard { --w: 52px; --c: #1C1C1E; position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.4); border-radius: calc(var(--w) * .11); background: #FFFFFF; color: var(--c); box-shadow: 0 1px 1.5px rgba(0, 0, 0, .14), 0 0 0 1px rgba(0, 0, 0, .07); user-select: none; }
+.pcard.s { --c: #1C1C1E; } .pcard.h { --c: #E5383B; } .pcard.d { --c: #2D6CDF; } .pcard.c { --c: #23955A; }
+.pcard .rk { position: absolute; left: 9%; top: 4%; font: 800 calc(var(--w) * .44)/1 var(--font); letter-spacing: -.03em; }
+.pcard.ten .rk { font-size: calc(var(--w) * .38); letter-spacing: -.08em; }
+.pcard .su { position: absolute; left: 10%; top: 38%; width: 24%; fill: var(--c); }
+.pcard .big { position: absolute; right: 7%; bottom: 6%; width: 50%; fill: var(--c); }
+.pcard.back { background: #2F3E66; box-shadow: inset 0 0 0 calc(var(--w) * .05) #FFFFFF, inset 0 0 0 calc(var(--w) * .09) #2F3E66, inset 0 0 0 calc(var(--w) * .1) rgba(255, 255, 255, .3), 0 1px 1.5px rgba(0, 0, 0, .2); }
+.pcard.slot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.pcard.xs { --w: 26px; } .pcard.xs .su { display: none; } .pcard.xs .rk { font-size: calc(var(--w) * .5); } .pcard.xs .big { width: 46%; }
+.pcard.sm { --w: 46px; } .pcard.md { --w: 52px; } .pcard.lg { --w: 66px; }
+.pcard.deal { animation: deal .28s cubic-bezier(.2, .8, .3, 1); }
+@keyframes deal { from { transform: translateY(-22px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pcard.deal { animation: none; } }
+/* blackjack */
+.bj-table { display: grid; gap: 14px; padding: 18px 8px; border-radius: 20px; background: var(--surface); }
+.bj-hand { display: grid; justify-items: center; gap: 8px; padding: 6px; border-radius: 14px; } .bj-hand.on { box-shadow: inset 0 0 0 2px var(--ink); }
+.bj-hand .cg-row .pcard + .pcard { margin-left: -12px; } .bj-hand .cg-row .pcard.slot + .pcard.slot { margin-left: 8px; }
+.bj-hands { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* poker */
+.pk-table { position: relative; height: 296px; border-radius: 22px; background: var(--surface); }
+.pk-seat { position: absolute; display: grid; justify-items: center; gap: 3px; width: 92px; transform: translateX(-50%); font-size: 12px; text-align: center; line-height: 1.2; }
+.pk-name { white-space: nowrap; }
+.pk-seat b { font-size: 13px; } .pk-seat small { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pk-seat.s1 { left: 15%; top: 204px; } .pk-seat.s2 { left: 17%; top: 14px; } .pk-seat.s3 { left: 50%; top: 8px; } .pk-seat.s4 { left: 83%; top: 14px; } .pk-seat.s5 { left: 85%; top: 204px; }
+.pk-seat.out .pk-av, .pk-seat.out b, .pk-seat.out small { opacity: .4; }
+.pk-av { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 1px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 17px; }
+.pk-seat.turn .pk-av { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+.pk-seat.won .pk-av { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px #23955A; }
+.pk-hole { position: absolute; left: 30px; top: -8px; display: flex; } .pk-hole .pcard + .pcard { margin-left: -14px; }
+.pk-d { position: absolute; left: -5px; bottom: -3px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); font: 800 10px/1 var(--font); font-style: normal; }
+.pk-said { margin-top: 2px; padding: 1px 7px; border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 650; font-size: 11px; white-space: nowrap; }
+.pk-bet { padding: 1px 7px; border-radius: 999px; background: #F2C14E; color: #3A2A00; font-weight: 800; font-size: 11px; font-variant-numeric: tabular-nums; }
+.pk-mid { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; }
+.pk-mid .pcard.sm { --w: 42px; }
+.pk-me { display: grid; justify-items: center; gap: 6px; } .pk-me.out .cg-row { opacity: .45; }
+.pk-me .cg-row .pcard + .pcard { margin-left: -10px; }
+.pk-mine { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; } .pk-mine span { color: var(--muted); font-weight: 600; font-size: 14px; } .pk-mine .pk-d { position: static; display: inline-grid; margin-left: 4px; vertical-align: 2px; }
+.pk-acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .pk-acts .btn { padding: 0 4px; min-width: 0; white-space: nowrap; }
+.pk-raise { display: grid; gap: 12px; } .pk-slider { width: 100%; accent-color: var(--ink); }
+@media (max-width: 380px) { .pcard.lg { --w: 58px; } .pk-mid .pcard.sm { --w: 40px; } .pk-table { height: 286px; } .pk-seat.s1, .pk-seat.s5 { top: 196px; } .pk-mid { top: 100px; } .pk-seat { width: 84px; } }
+
+/* Chess.com-style player strips */
+.cs-strip { display: flex; align-items: center; gap: 9px; width: 100%; max-width: 520px; min-height: 40px; }
+.cs-strip .cs-av { width: 34px; height: 34px; border-radius: 4px; font-size: 16px; flex: none; } .cs-av.you { background: #81B64C; color: #fff; }
+.cs-who { display: grid; gap: 1px; line-height: 1.15; min-width: 0; } .cs-who b { font-size: 15px; } .cs-who small { margin-left: 5px; color: var(--muted); font-weight: 600; font-size: 13px; }
+.cs-cap { display: flex; align-items: center; height: 17px; } .cs-cap .pcs { width: 17px; height: 17px; margin-right: -6px; flex: none; } .cs-cap em { margin-left: 10px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); }
+.cs-strip .cs-state { margin-left: auto; }
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><!-- Chess pieces by Cburnett and Rfc1394 (Wikimedia Commons), CC BY-SA 3.0, via cm-chessboard by shaack --><defs><symbol id="pc-wk" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)" stroke="#000000" stroke-width="1.5"><line x1="15" y1="4.96764706" x2="15" y2="0"/> <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588"/> <path d="M17.5714286,7.5 C17.5714286,7.5 16.7142857,5.29411765 15,5.29411765 C13.2857143,5.29411765 12.4285714,7.5 12.4285714,7.5 C11.1428571,10.1470588 15,16.7647059 15,16.7647059 C15,16.7647059 18.8571429,10.1470588 17.5714286,7.5 Z" fill="#FFFFFF"/> <path d="M5.57142857,27.3529412 C10.2857143,30.4411765 18.8571429,30.4411765 23.5714286,27.3529412 L23.5714286,21.1764706 C23.5714286,21.1764706 31.2857143,17.2058824 28.7142857,11.9117647 C25.2857143,6.17647059 17.1428571,8.82352941 15,15.4411765 L15,18.5294118 L15,15.4411765 C12,8.82352941 3.85714286,6.17647059 1.28571429,11.9117647 C-1.28571429,17.2058824 5.57142857,20.7352941 5.57142857,20.7352941 L5.57142857,27.3529412 Z" fill="#FFFFFF"/> <path d="M5.57142857,21.1764706 C10.2857143,18.5294118 18.8571429,18.5294118 23.5714286,21.1764706" fill-opacity="0" fill="#000000"/> <path d="M5.57142857,24.2647059 C10.2857143,21.6176471 18.8571429,21.6176471 23.5714286,24.2647059" fill-opacity="0" fill="#000000" stroke-linecap="square"/> <path d="M5.57142857,27.3529412 C10.2857143,24.7058824 18.8571429,24.7058824 23.5714286,27.3529412" fill-opacity="0" fill="#000000"/></g></symbol><symbol id="pc-wq" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(4.000000, 5.000000)" stroke="#000000" stroke-width="1.5"><path d="M3.45945946,6.2 C3.45945946,7.17833299 2.68503308,7.97142857 1.72972973,7.97142857 C0.774426379,7.97142857 0,7.17833299 0,6.2 C0,5.22166701 0.774426379,4.42857143 1.72972973,4.42857143 C2.68503308,4.42857143 3.45945946,5.22166701 3.45945946,6.2 Z" fill="#FFFFFF"/> <path d="M17.7297297,2.21428571 C17.7297297,3.1926187 16.9553034,3.98571429 16,3.98571429 C15.0446966,3.98571429 14.2702703,3.1926187 14.2702703,2.21428571 C14.2702703,1.23595273 15.0446966,0.442857143 16,0.442857143 C16.9553034,0.442857143 17.7297297,1.23595273 17.7297297,2.21428571 Z" fill="#FFFFFF"/> <path d="M32,6.2 C32,7.17833299 31.2255736,7.97142857 30.2702703,7.97142857 C29.3149669,7.97142857 28.5405405,7.17833299 28.5405405,6.2 C28.5405405,5.22166701 29.3149669,4.42857143 30.2702703,4.42857143 C31.2255736,4.42857143 32,5.22166701 32,6.2 Z" fill="#FFFFFF"/> <path d="M10.3783784,3.1 C10.3783784,4.07833299 9.603952,4.87142857 8.64864865,4.87142857 C7.6933453,4.87142857 6.91891892,4.07833299 6.91891892,3.1 C6.91891892,2.12166701 7.6933453,1.32857143 8.64864865,1.32857143 C9.603952,1.32857143 10.3783784,2.12166701 10.3783784,3.1 Z" fill="#FFFFFF"/> <path d="M25.0810811,3.54285714 C25.0810811,4.52119013 24.3066547,5.31428571 23.3513514,5.31428571 C22.396048,5.31428571 21.6216216,4.52119013 21.6216216,3.54285714 C21.6216216,2.56452416 22.396048,1.77142857 23.3513514,1.77142857 C24.3066547,1.77142857 25.0810811,2.56452416 25.0810811,3.54285714 Z" fill="#FFFFFF"/> <path d="M4.32432432,18.6 C11.6756757,17.2714286 22.4864865,17.2714286 27.6756757,18.6 L29.4054054,7.97142857 L23.3513514,17.7142857 L23.3513514,5.31428571 L18.5945946,17.2714286 L16,3.98571429 L13.4054054,17.2714286 L8.64864865,4.87142857 L8.64864865,17.7142857 L2.59459459,7.97142857 L4.32432432,18.6 Z" fill="#FFFFFF"/> <path d="M4.32432432,18.6 C4.32432432,20.3714286 5.62162162,20.3714286 6.48648649,22.1428571 C7.35135135,23.4714286 7.35135135,23.0285714 6.91891892,25.2428571 C5.62162162,26.1285714 5.62162162,27.4571429 5.62162162,27.4571429 C4.32432432,28.7857143 6.05405405,29.6714286 6.05405405,29.6714286 C11.6756757,30.5571429 20.3243243,30.5571429 25.9459459,29.6714286 C25.9459459,29.6714286 27.2432432,28.7857143 25.9459459,27.4571429 C25.9459459,27.4571429 26.3783784,26.1285714 25.0810811,25.2428571 C24.6486486,23.0285714 24.6486486,23.4714286 25.5135135,22.1428571 C26.3783784,20.3714286 27.6756757,20.3714286 27.6756757,18.6 C20.3243243,17.2714286 11.6756757,17.2714286 4.32432432,18.6 Z" fill="#FFFFFF"/> <path d="M6.48648649,22.1428571 C9.51351351,21.2571429 22.4864865,21.2571429 25.5135135,22.1428571"/> <path d="M6.91891892,25.2428571 C12.1081081,24.3571429 19.8918919,24.3571429 25.0810811,25.2428571"/></g></symbol><symbol id="pc-wb" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 5.000000)" stroke="#000000" stroke-width="1.5"><g fill="#FFFFFF"> <path d="M2.54545455,27.3529412 C5.42181818,26.4970588 11.1236364,27.7323529 14,25.5882353 C16.8763636,27.7323529 22.5781818,26.4970588 25.4545455,27.3529412 C25.4545455,27.3529412 26.8545455,27.8294118 28,29.1176471 C27.4230303,29.9735294 26.6,29.9911765 25.4545455,29.5588235 C22.5781818,28.7029412 16.8763636,29.9647059 14,28.6764706 C11.1236364,29.9647059 5.42181818,28.7029412 2.54545455,29.5588235 C1.39660606,29.9911765 0.574424242,29.9735294 0,29.1176471 C1.14884848,27.4058824 2.54545455,27.3529412 2.54545455,27.3529412 Z"/> <path d="M7.63636364,23.8235294 C9.75757576,26.0294118 18.2424242,26.0294118 20.3636364,23.8235294 C20.7878788,22.5 20.3636364,22.0588235 20.3636364,22.0588235 C20.3636364,19.8529412 18.2424242,18.5294118 18.2424242,18.5294118 C22.9090909,17.2058824 23.3333333,8.38235294 14,4.85294118 C4.66666667,8.38235294 5.09090909,17.2058824 9.75757576,18.5294118 C9.75757576,18.5294118 7.63636364,19.8529412 7.63636364,22.0588235 C7.63636364,22.0588235 7.21212121,22.5 7.63636364,23.8235294 Z"/> <path d="M16.1212121,2.64705882 C16.1212121,3.86533401 15.1715131,4.85294118 14,4.85294118 C12.8284869,4.85294118 11.8787879,3.86533401 11.8787879,2.64705882 C11.8787879,1.42878364 12.8284869,0.441176471 14,0.441176471 C15.1715131,0.441176471 16.1212121,1.42878364 16.1212121,2.64705882 Z"/> </g> <path d="M9.75757576,18.5294118 L18.2424242,18.5294118 M7.63636364,22.0588235 L20.3636364,22.0588235 M14,9.26470588 L14,13.6764706 M11.8787879,11.4705882 L16.1212121,11.4705882"/></g></symbol><symbol id="pc-wn" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 6.000000)" stroke="#000000"><path d="M13.5757576,2.625 C22.4848485,3.5 27.5757576,9.625 27.1515152,28 L7.63636364,28 C7.63636364,20.125 16.1212121,22.3125 14.4242424,9.625" stroke-width="1.5" fill="#FFFFFF"/> <path d="M15.2727273,9.625 C15.5951515,12.17125 10.5636364,16.07375 8.48484848,17.5 C5.93939394,19.25 6.09212121,21.2975 4.24242424,21 C3.35830303,20.1775 5.43878788,18.34 4.24242424,18.375 C3.39393939,18.375 4.40363636,19.45125 3.39393939,20.125 C2.54545455,20.125 -0.00254545455,21 -1.90580876e-06,16.625 C-1.90580876e-06,14.875 5.09090909,6.125 5.09090909,6.125 C5.09090909,6.125 6.69454545,4.4625 6.78787879,3.0625 C6.16848485,2.19275 6.36363636,1.3125 6.36363636,0.4375 C7.21212121,-0.4375 8.90909091,2.625 8.90909091,2.625 L10.6060606,2.625 C10.6060606,2.625 11.2678788,0.882 12.7272727,0 C13.5757576,0 13.5757576,2.625 13.5757576,2.625" stroke-width="1.5" fill="#FFFFFF"/> <path d="M2.96969697,16.1875 C2.96969697,16.4291246 2.77975717,16.625 2.54545455,16.625 C2.31115192,16.625 2.12121212,16.4291246 2.12121212,16.1875 C2.12121212,15.9458754 2.31115192,15.75 2.54545455,15.75 C2.77975717,15.75 2.96969697,15.9458754 2.96969697,16.1875 Z" stroke-width="1.5" fill="#000000"/> <path d="M7.6363543,7.4375 C7.6363543,8.16235779 7.44641868,8.74997112 7.21212121,8.74997112 C6.97782375,8.74997112 6.78788812,8.16235779 6.78788812,7.4375 C6.78788812,6.71264221 6.97782375,6.12502888 7.21212121,6.12502888 C7.44641868,6.12502888 7.6363543,6.71264221 7.6363543,7.4375 L7.6363543,7.4375 Z" stroke-width="1.499967" fill="#000000" transform="translate(7.212121, 7.437500) rotate(30.000728) translate(-7.212121, -7.437500) "/></g></symbol><symbol id="pc-wr" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(9.000000, 8.000000)" stroke="#000000" stroke-width="1.5"><polygon fill="#FFFFFF" points="0 26 22 26 22 23.4 0 23.4"/> <polygon fill="#FFFFFF" points="2.44444444 23.4 2.44444444 19.9333333 19.5555556 19.9333333 19.5555556 23.4"/> <polyline fill="#FFFFFF" points="1.62962963 4.33333333 1.62962963 0 4.88888889 0 4.88888889 1.73333333 8.96296296 1.73333333 8.96296296 0 13.037037 0 13.037037 1.73333333 17.1111111 1.73333333 17.1111111 0 20.3703704 0 20.3703704 4.33333333"/> <polyline fill="#FFFFFF" points="20.3703704 4.33333333 17.9259259 6.93333333 4.07407407 6.93333333 1.62962963 4.33333333"/> <polyline fill="#FFFFFF" points="17.9259259 6.93333333 17.9259259 17.7666667 4.07407407 17.7666667 4.07407407 6.93333333"/> <polyline fill="#FFFFFF" points="17.9259259 17.7666667 19.1481481 19.9333333 2.85185185 19.9333333 4.07407407 17.7666667"/> <line x1="1.62962963" y1="4.33333333" x2="20.3703704" y2="4.33333333"/></g></symbol><symbol id="pc-wp" viewBox="0 0 40 40"><g transform="translate(10.000000, 9.000000)" fill="#FFFFFF" stroke="#000000" stroke-linecap="round" stroke-width="1.5"><path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z"/></g></symbol><symbol id="pc-bk" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)" stroke-width="1.5"><line x1="15" y1="4.96764706" x2="15" y2="0" stroke="#000000"/> <path d="M15,16.7647059 C15,16.7647059 18.8571429,10.1470588 17.5714286,7.5 C17.5714286,7.5 16.7142857,5.29411765 15,5.29411765 C13.2857143,5.29411765 12.4285714,7.5 12.4285714,7.5 C11.1428571,10.1470588 15,16.7647059 15,16.7647059" stroke="#000000" fill="#000000"/> <path d="M5.57142857,27.3529412 C10.2857143,30.4411765 18.8571429,30.4411765 23.5714286,27.3529412 L23.5714286,21.1764706 C23.5714286,21.1764706 31.2857143,17.2058824 28.7142857,11.9117647 C25.2857143,6.17647059 17.1428571,8.82352941 15,15.4411765 L15,18.5294118 L15,15.4411765 C12,8.82352941 3.85714286,6.17647059 1.28571429,11.9117647 C-1.28571429,17.2058824 5.57142857,20.7352941 5.57142857,20.7352941 L5.57142857,27.3529412 Z" stroke="#000000" fill="#000000"/> <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588" stroke="#000000"/> <path d="M23.1428571,20.7352941 C23.1428571,20.7352941 30.4285714,17.2058824 28.3114286,12.2205882 C24.9857143,7.05882353 17.1428571,10.5882353 15,16.3235294 L15.0085714,18.1764706 L15,16.3235294 C12.8571429,10.5882353 4.20514286,7.05882353 1.71171429,12.2205882 C-0.428571429,17.2058824 5.87142857,20.1617647 5.87142857,20.1617647" stroke="#FFFFFF"/> <path d="M5.57142857,21.1764706 C10.2857143,18.5294118 18.8571429,18.5294118 23.5714286,21.1764706 M5.57142857,24.2647059 C10.2857143,21.6176471 18.8571429,21.6176471 23.5714286,24.2647059 M5.57142857,27.3529412 C10.2857143,24.7058824 18.8571429,24.7058824 23.5714286,27.3529412" stroke="#FFFFFF"/></g></symbol><symbol id="pc-bq" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(3.000000, 4.000000)"><g fill="#000000"> <ellipse cx="2.61538462" cy="6.22222222" rx="2.3974359" ry="2.44444444"/> <ellipse cx="9.58974359" cy="3.55555556" rx="2.3974359" ry="2.44444444"/> <ellipse cx="17" cy="2.66666667" rx="2.3974359" ry="2.44444444"/> <ellipse cx="24.4102564" cy="3.55555556" rx="2.3974359" ry="2.44444444"/> <ellipse cx="31.3846154" cy="6.22222222" rx="2.3974359" ry="2.44444444"/> </g> <path d="M5.23076923,18.6666667 C12.6410256,17.3333333 23.5384615,17.3333333 28.7692308,18.6666667 L30.9487179,7.55555556 L24.4102564,17.7777778 L24.1487179,5.24444444 L19.6153846,17.3333333 L17,4.44444444 L14.3846154,17.3333333 L9.85128205,5.24444444 L9.58974359,17.7777778 L3.05128205,7.55555556 L5.23076923,18.6666667 Z" stroke="#000000" stroke-width="1.5" fill="#000000"/> <path d="M5.23076923,18.6666667 C5.23076923,20.4444444 6.53846154,20.4444444 7.41025641,22.2222222 C8.28205128,23.5555556 8.28205128,23.1111111 7.84615385,25.3333333 C6.53846154,26.2222222 6.53846154,27.5555556 6.53846154,27.5555556 C5.23076923,28.8888889 6.97435897,29.7777778 6.97435897,29.7777778 C12.6410256,30.6666667 21.3589744,30.6666667 27.025641,29.7777778 C27.025641,29.7777778 28.3333333,28.8888889 27.025641,27.5555556 C27.025641,27.5555556 27.4615385,26.2222222 26.1538462,25.3333333 C25.7179487,23.1111111 25.7179487,23.5555556 26.5897436,22.2222222 C27.4615385,20.4444444 28.7692308,20.4444444 28.7692308,18.6666667 C21.3589744,17.3333333 12.6410256,17.3333333 5.23076923,18.6666667 Z" stroke="#000000" stroke-width="1.5" fill="#000000"/> <path d="M6.97435897,29.7777778 C13.4672777,32.080866 20.5327223,32.080866 27.025641,29.7777778" stroke="#000000" stroke-width="1.5"/> <path d="M6.97435897,21.3333333 C13.4672777,19.0302452 20.5327223,19.0302452 27.025641,21.3333333" stroke="#FFFFFF" stroke-width="1.5"/> <line x1="8.28205128" y1="23.5555556" x2="25.7179487" y2="23.5555556" stroke="#FFFFFF" stroke-width="1.5"/> <path d="M7.41025641,26.2222222 C13.6372326,28.3241535 20.3627674,28.3241535 26.5897436,26.2222222" stroke="#FFFFFF" stroke-width="1.5"/> <path d="M6.53846154,28.8888889 C13.2948481,31.4031829 20.7051519,31.4031829 27.4615385,28.8888889" stroke="#FFFFFF" stroke-width="1.5"/></g></symbol><symbol id="pc-bb" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 5.000000)" stroke-width="1.5"><g fill="#000000" stroke="#000000"> <path d="M2.54545455,27.3529412 C5.42181818,26.4970588 11.1236364,27.7323529 14,25.5882353 C16.8763636,27.7323529 22.5781818,26.4970588 25.4545455,27.3529412 C25.4545455,27.3529412 26.8545455,27.8294118 28,29.1176471 C27.4230303,29.9735294 26.6,29.9911765 25.4545455,29.5588235 C22.5781818,28.7029412 16.8763636,29.9647059 14,28.6764706 C11.1236364,29.9647059 5.42181818,28.7029412 2.54545455,29.5588235 C1.39660606,29.9911765 0.574424242,29.9735294 0,29.1176471 C1.14884848,27.4058824 2.54545455,27.3529412 2.54545455,27.3529412 Z"/> <path d="M7.63636364,23.8235294 C9.75757576,26.0294118 18.2424242,26.0294118 20.3636364,23.8235294 C20.7878788,22.5 20.3636364,22.0588235 20.3636364,22.0588235 C20.3636364,19.8529412 18.2424242,18.5294118 18.2424242,18.5294118 C22.9090909,17.2058824 23.3333333,8.38235294 14,4.85294118 C4.66666667,8.38235294 5.09090909,17.2058824 9.75757576,18.5294118 C9.75757576,18.5294118 7.63636364,19.8529412 7.63636364,22.0588235 C7.63636364,22.0588235 7.21212121,22.5 7.63636364,23.8235294 Z"/> <path d="M16.1212121,2.64705882 C16.1212121,3.86533401 15.1715131,4.85294118 14,4.85294118 C12.8284869,4.85294118 11.8787879,3.86533401 11.8787879,2.64705882 C11.8787879,1.42878364 12.8284869,0.441176471 14,0.441176471 C15.1715131,0.441176471 16.1212121,1.42878364 16.1212121,2.64705882 Z"/> </g> <path d="M9.75757576,18.5294118 L18.2424242,18.5294118 M7.63636364,22.0588235 L20.3636364,22.0588235 M14,9.26470588 L14,13.6764706 M11.8787879,11.4705882 L16.1212121,11.4705882" stroke="#FFFFFF"/></g></symbol><symbol id="pc-bn" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 6.000000)"><path d="M13.5757576,2.63636364 C22.4848485,3.51515152 27.5757576,9.66666667 27.1515152,28.1212121 L7.63636364,28.1212121 C7.63636364,20.2121212 16.1212121,22.4090909 14.4242424,9.66666667" stroke="#000000" stroke-width="1.5" fill="#000000"/> <path d="M15.2727273,9.66666667 C15.5951515,12.2239394 10.5636364,16.1433333 8.48484848,17.5757576 C5.93939394,19.3333333 6.09212121,21.389697 4.24242424,21.0909091 C3.35830303,20.2648485 5.43878788,18.4193939 4.24242424,18.4545455 C3.39393939,18.4545455 4.40363636,19.5354545 3.39393939,20.2121212 C2.54545455,20.2121212 -0.00254545455,21.0909091 -1.90580876e-06,16.6969697 C-1.90580876e-06,14.9393939 5.09090909,6.15151515 5.09090909,6.15151515 C5.09090909,6.15151515 6.69454545,4.48181818 6.78787879,3.07575758 C6.16848485,2.20224242 6.36363636,1.31818182 6.36363636,0.439393939 C7.21212121,-0.439393939 8.90909091,2.63636364 8.90909091,2.63636364 L10.6060606,2.63636364 C10.6060606,2.63636364 11.2678788,0.885818182 12.7272727,0 C13.5757576,0 13.5757576,2.63636364 13.5757576,2.63636364" stroke="#000000" stroke-width="1.5" fill="#000000"/> <path d="M2.96969697,16.2575758 C2.96969697,16.5002463 2.77975717,16.6969697 2.54545455,16.6969697 C2.31115192,16.6969697 2.12121212,16.5002463 2.12121212,16.2575758 C2.12121212,16.0149052 2.31115192,15.8181818 2.54545455,15.8181818 C2.77975717,15.8181818 2.96969697,16.0149052 2.96969697,16.2575758 Z" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/> <path d="M7.6363543,7.46969697 C7.6363543,8.19769267 7.44641868,8.78784979 7.21212121,8.78784979 C6.97782375,8.78784979 6.78788812,8.19769267 6.78788812,7.46969697 C6.78788812,6.74170127 6.97782375,6.15154415 7.21212121,6.15154415 C7.44641868,6.15154415 7.6363543,6.74170127 7.6363543,7.46969697 L7.6363543,7.46969697 Z" stroke="#FFFFFF" stroke-width="1.499967" fill="#FFFFFF" transform="translate(7.212121, 7.469697) rotate(30.000728) translate(-7.212121, -7.469697) "/> <path d="M15.7393939,2.98787879 L15.3575758,4.26212121 L15.7818182,4.39393939 C18.4545455,5.27272727 20.5757576,6.58212121 22.4848485,10.3257576 C24.3939394,14.0693939 25.2424242,19.3860606 24.8181818,28.1212121 L24.7757576,28.5606061 L26.6848485,28.5606061 L26.7272727,28.1212121 C27.1515152,19.2806061 25.9806061,13.3136364 23.969697,9.36787879 C21.9587879,5.42212121 19.0569697,3.53272727 16.1721212,3.07575758 L15.7393939,2.98787879 Z" fill="#FFFFFF"/></g></symbol><symbol id="pc-br" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(9.000000, 8.000000)"><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="0 26 22 26 22 23.4 0 23.4"/> <polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="2.85185185 19.9333333 4.07407407 17.7666667 17.9259259 17.7666667 19.1481481 19.9333333"/> <polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="2.44444444 23.4 2.44444444 19.9333333 19.5555556 19.9333333 19.5555556 23.4"/> <polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="4.07407407 17.7666667 4.07407407 6.5 17.9259259 6.5 17.9259259 17.7666667"/> <polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="4.07407407 6.5 1.62962963 4.33333333 20.3703704 4.33333333 17.9259259 6.5"/> <polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="1.62962963 4.33333333 1.62962963 0 4.88888889 0 4.88888889 1.73333333 8.96296296 1.73333333 8.96296296 0 13.037037 0 13.037037 1.73333333 17.1111111 1.73333333 17.1111111 0 20.3703704 0 20.3703704 4.33333333"/> <polyline stroke="#FFFFFF" points="2.44444444 22.9666667 19.5555556 22.9666667 19.5555556 22.9666667"/> <line x1="3.25925926" y1="19.5" x2="18.7407407" y2="19.5" stroke="#FFFFFF"/> <line x1="4.07407407" y1="17.7666667" x2="17.9259259" y2="17.7666667" stroke="#FFFFFF"/> <line x1="4.07407407" y1="6.5" x2="17.9259259" y2="6.5" stroke="#FFFFFF"/> <line x1="1.62962963" y1="4.33333333" x2="20.3703704" y2="4.33333333" stroke="#FFFFFF"/></g></symbol><symbol id="pc-bp" viewBox="0 0 40 40"><g transform="translate(10.000000, 8.000000)" fill="#000000" stroke="#000000" stroke-linecap="round" stroke-width="1.5"><path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z"/></g></symbol></defs></svg>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -721,6 +734,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); toast
 
 /* ---------- games ---------- */
 const GAMES = {};
+const pieceSvg = (colour, type) => `<svg class="pcs" viewBox="0 0 40 40" aria-hidden="true"><use href="#pc-${colour}${type}"/></svg>`;
 const DAILY = ['word', 'bee', 'equation', 'chess', 'globe', 'sudoku', 'code', 'nonogram'];
 const MATHS = ['mental', 'advanced', 'probability', 'estimathon', 'countdown', 'g24'];
 const TRADING = ['floor', 'scalper', 'markets', 'kelly'];
@@ -1202,11 +1216,11 @@ GAMES.chess = (() => {
       const dark = (rr + cc) % 2 === 1, cls = ['sq', dark ? 'dark' : '', last && (sq === last.from || sq === last.to) ? 'last' : '', sq === sel ? 'sel' : '', sq === hintSq ? 'hint' : '', sq === wrongSq ? 'wrong' : ''].filter(Boolean).join(' ');
       const mark = targets.includes(sq) ? (pc ? '<span class="ring"></span>' : '<span class="dot"></span>') : '';
       const crd = (c === 0 ? `<span class="crd r">${8 - rr}</span>` : '') + (r === 7 ? `<span class="crd f">${'abcdefgh'[cc]}</span>` : '');
-      sqs += `<button class="${cls}" data-act="sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? `<span class="pc ${pc.color}">${GLYPH[pc.type]}</span>` : ''}</button>`;
+      sqs += `<button class="${cls}" data-act="sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? pieceSvg(pc.color, pc.type) : ''}</button>`;
     }
     const toMove = me === 'w' ? 'White' : 'Black';
     const line = pz.status === 'solved' ? 'Solved!' : pz.status === 'failed' ? 'Here’s the solution' : pz.ply === 0 ? 'Your opponent moves first…' : msg || `${toMove} to play. Find the best move.`;
-    const promoHtml = promo ? `<div class="promo" role="group" aria-label="Promote to">${['q', 'r', 'n', 'b'].map(t => `<button data-act="promo" data-p="${t}" aria-label="${({ q: 'Queen', r: 'Rook', n: 'Knight', b: 'Bishop' })[t]}"><span class="pc ${me}" style="${me === 'w' ? 'color: #fff; -webkit-text-stroke: 1.4px #1B1B1B' : ''}">${GLYPH[t]}</span></button>`).join('')}</div>` : '';
+    const promoHtml = promo ? `<div class="promo" role="group" aria-label="Promote to">${['q', 'r', 'n', 'b'].map(t => `<button data-act="promo" data-p="${t}" aria-label="${({ q: 'Queen', r: 'Rook', n: 'Knight', b: 'Bishop' })[t]}">${pieceSvg(me, t)}</button>`).join('')}</div>` : '';
     const done = pz.status !== 'playing';
     const controls = done
       ? `<div class="result"><h2>${pz.status === 'solved' ? (pz.mistakes || pz.hints ? 'Solved' : 'Solved cleanly') : 'Not this time'}</h2><p>${pz.status === 'solved' ? (pz.mistakes ? plural(pz.mistakes, 'wrong move') : 'No wrong moves') + (pz.hints ? `, ${plural(pz.hints, 'hint')}` : '') : 'Have another go tomorrow, or practise below.'}</p>${practice ? '' : statsHtml('chess')}<div class="btn-row"><button class="btn primary" data-act="next">${practice ? 'Next puzzle' : 'Practice'}</button></div></div>`
@@ -3375,7 +3389,7 @@ GAMES.studio = (() => {
       const cls = ['sq', (rr + cc) % 2 ? 'dark' : '', lastMv && (sq === lastMv.from || sq === lastMv.to) ? 'last' : '', sq === sel && !opts.still ? 'sel' : '', hm && (sq === hm.from || sq === hm.to) ? 'hint' : '', sq === checkSq ? 'check' : '', !opts.still && pre && (sq === pre.from || sq === pre.to) ? 'pre' : '', !opts.still && sq === psel ? 'psel' : ''].filter(Boolean).join(' ');
       const mark = targets.includes(sq) ? (pc ? '<span class="ring"></span>' : '<span class="dot"></span>') : '';
       const crd = (c === 0 ? `<span class="crd r">${8 - rr}</span>` : '') + (r === 7 ? `<span class="crd f">${'abcdefgh'[cc]}</span>` : '');
-      sqs += `<button class="${cls}" data-act="cs-sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? `<span class="pc ${pc.color}">${GLYPH[pc.type]}</span>` : ''}</button>`;
+      sqs += `<button class="${cls}" data-act="cs-sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? pieceSvg(pc.color, pc.type) : ''}</button>`;
     }
     return `<div class="board" role="group" aria-label="Chess board">${sqs}</div>`;
   }
@@ -3385,6 +3399,17 @@ GAMES.studio = (() => {
     return out || '<span class="cs-n">No moves yet</span>';
   }
   const avatar = b => `<span class="cs-av" style="background:${b.colour}">${b.name[0]}</span>`;
+  function material(gm) {   // pieces each side has lost, and who is ahead
+    const start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, val = { p: 1, n: 3, b: 3, r: 5, q: 9 }, have = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
+    gm.board().flat().forEach(c => { if (c && c.type !== 'k') have[c.color][c.type]++; });
+    const lost = col => ['p', 'n', 'b', 'r', 'q'].flatMap(t => Array(Math.max(0, start[t] - have[col][t])).fill(t));
+    const mat = col => Object.keys(val).reduce((a, t) => a + have[col][t] * val[t], 0);
+    return { w: lost('w'), b: lost('b'), diff: mat('w') - mat('b') };
+  }
+  function strip(who, colour, m, right = '') {   // a player bar: avatar, name, rating, captured pieces and lead
+    const other = colour === 'w' ? 'b' : 'w', took = m[other], lead = colour === 'w' ? m.diff : -m.diff;
+    return `<div class="cs-strip">${who.av}<div class="cs-who"><span><b>${esc(who.name)}</b>${who.rating ? `<small>${who.rating}</small>` : ''}</span><span class="cs-cap">${took.map(t => pieceSvg(other, t)).join('')}${lead > 0 ? `<em>+${lead}</em>` : ''}</span></div>${right}</div>`;
+  }
   function fitBoard() { const el = $('#stage .board'); if (!el) return; fitStage(() => { const size = Math.max(200, Math.floor(Math.min(stageWidth(), 520, spareFor(el)))); el.style.width = el.style.height = size + 'px'; el.style.setProperty('--sq', size / 8 + 'px'); }); const mv = $('#cs-moves'); if (mv) mv.scrollLeft = mv.scrollWidth; }
   g.enter = async () => {
     $('#stage').innerHTML = '<p class="msg">Setting up the board…</p>';
@@ -3410,11 +3435,13 @@ GAMES.studio = (() => {
     if (review) return drawReview();
     const turnLine = over ? `${over.res === 'win' ? 'You won' : over.res === 'loss' ? `${bot.name} won` : 'Draw'}: ${over.why.toLowerCase()}`
       : msg || (thinking ? `${bot.name} is thinking…` : game.in_check() ? 'Check! Your move' : 'Your move');
-    const promoHtml = promo ? `<div class="promo" role="group" aria-label="Promote to">${['q', 'r', 'n', 'b'].map(t => `<button data-act="cs-promo" data-p="${t}" aria-label="${({ q: 'Queen', r: 'Rook', n: 'Knight', b: 'Bishop' })[t]}"><span class="pc ${me}" style="${me === 'w' ? 'color: #fff; -webkit-text-stroke: 1.4px #1B1B1B' : ''}">${GLYPH[t]}</span></button>`).join('')}</div>` : '';
+    const promoHtml = promo ? `<div class="promo" role="group" aria-label="Promote to">${['q', 'r', 'n', 'b'].map(t => `<button data-act="cs-promo" data-p="${t}" aria-label="${({ q: 'Queen', r: 'Rook', n: 'Knight', b: 'Bishop' })[t]}">${pieceSvg(me, t)}</button>`).join('')}</div>` : '';
     const ctl = over ? `<div class="btn-row"><button class="btn primary" data-act="cs-review">Review</button><button class="btn" data-act="cs-again">Rematch</button><button class="btn" data-act="cs-new">Other bot</button></div>`
       : `<div class="btn-row cs-ctl"><button class="btn" data-act="cs-undo"${!game.history().length || thinking ? ' disabled' : ''}>Undo</button><button class="btn" data-act="cs-hint"${thinking ? ' disabled' : ''}>Hint</button><button class="btn" data-act="cs-resign">${resignArm > Date.now() ? 'Tap again' : 'Resign'}</button></div>`;
-    $('#stage').innerHTML = `<div class="cs-top">${avatar(bot)}<b>${bot.name}</b><small>${bot.rating || 'max'}</small><span class="cs-state${thinking ? ' thinking' : ''}" role="status">${esc(turnLine)}</span>${over ? '' : `<button class="cs-pm" data-act="cs-pm" aria-pressed="${premoveOn()}" title="Premoves: move while the bot is thinking">Premove</button>`}</div>
-      ${boardHtml(game)}${promoHtml}<div class="cs-moves" id="cs-moves" data-optional="1">${movesHtml(game.history({ verbose: true }))}</div>${ctl}`;
+    const m = material(game), botColour = me === 'w' ? 'b' : 'w';
+    const right = `<span class="cs-state${thinking ? ' thinking' : ''}" role="status">${esc(turnLine)}</span>${over ? '' : `<button class="cs-pm" data-act="cs-pm" aria-pressed="${premoveOn()}" title="Premoves: move while the bot is thinking">Premove</button>`}`;
+    $('#stage').innerHTML = `${strip({ av: avatar(bot), name: bot.name, rating: bot.rating || 'max' }, botColour, m, right)}
+      ${boardHtml(game)}${promoHtml}${strip({ av: '<span class="cs-av you">Y</span>', name: 'You' }, me, m)}<div class="cs-moves" id="cs-moves" data-optional="1">${movesHtml(game.history({ verbose: true }))}</div>${ctl}`;
     if (title) title.textContent = g.name;
     fitBoard();
   };
@@ -5168,13 +5195,25 @@ window.SM = {
 const CARDS = (() => {
   const SUITS = ['♠', '♥', '♦', '♣'], RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   const red = s => s === '♥' || s === '♦';
-  const html = (c, opts = {}) => c.down
-    ? `<div class="pc back${opts.cls ? ' ' + opts.cls : ''}" aria-label="Face-down card"></div>`
-    : `<div class="pc${red(c.s) ? ' red' : ''}${opts.cls ? ' ' + opts.cls : ''}" aria-label="${c.r} of ${{ '♠': 'spades', '♥': 'hearts', '♦': 'diamonds', '♣': 'clubs' }[c.s]}"><span class="pc-c">${c.r}<i>${c.s}</i></span><span class="pc-m">${c.s}</span><span class="pc-c b">${c.r}<i>${c.s}</i></span></div>`;
+  const KEY = { '♠': 's', '♥': 'h', '♦': 'd', '♣': 'c' }, NAME = { '♠': 'spades', '♥': 'hearts', '♦': 'diamonds', '♣': 'clubs' };
+  const PATH = {
+    '♠': 'M12 1.8C9.6 5 3.4 9.1 3.4 13.4c0 2.7 2 4.6 4.5 4.6 1.4 0 2.6-.6 3.3-1.5-.2 2.2-1 3.8-2.6 5.3h6.8c-1.6-1.5-2.4-3.1-2.6-5.3.7.9 1.9 1.5 3.3 1.5 2.5 0 4.5-1.9 4.5-4.6C20.6 9.1 14.4 5 12 1.8z',
+    '♥': 'M12 21.2C7.5 17.6 2.3 13.6 2.3 8.6c0-3.1 2.3-5.4 5.2-5.4 2 0 3.5 1.1 4.5 2.6 1-1.5 2.5-2.6 4.5-2.6 2.9 0 5.2 2.3 5.2 5.4 0 5-5.2 9-9.7 12.6z',
+    '♦': 'M12 1.6l7.6 10.4L12 22.4 4.4 12z',
+    '♣': 'M12 1.9a4.3 4.3 0 0 0-4.2 5.3 4.3 4.3 0 1 0 1.5 8.4c.9 0 1.7-.3 2.3-.7-.2 2.7-1 4.5-2.6 5.9h6c-1.6-1.4-2.4-3.2-2.6-5.9.6.4 1.4.7 2.3.7a4.3 4.3 0 1 0 1.5-8.4A4.3 4.3 0 0 0 12 1.9z',
+  };
+  const suit = (s, cls) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATH[s]}"/></svg>`;
+  const html = (c, opts = {}) => {
+    const size = opts.size || 'md', extra = opts.cls ? ' ' + opts.cls : '';
+    if (c.down) return `<div class="pcard back ${size}${extra}" aria-label="Face-down card"></div>`;
+    return `<div class="pcard ${KEY[c.s]} ${size}${c.r === '10' ? ' ten' : ''}${extra}" aria-label="${c.r} of ${NAME[c.s]}"><b class="rk">${c.r}</b>${suit(c.s, 'su')}${suit(c.s, 'big')}</div>`;
+  };
+  const slot = size => `<div class="pcard slot ${size || 'md'}"></div>`;
   const deck = (n = 1) => { const d = []; for (let k = 0; k < n; k++) for (const s of SUITS) for (const r of RANKS) d.push({ r, s }); return d; };
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  return { SUITS, RANKS, red, html, deck, shuffle };
+  return { SUITS, RANKS, red, html, slot, deck, shuffle };
 })();
+const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
 GAMES.blackjack = (() => {
   const g = { id: 'blackjack', name: 'Blackjack', how: '<p>Get closer to 21 than the dealer without going over. Picture cards count 10 and an ace counts 1 or 11. Two cards making 21 is a blackjack and pays 3 to 2.</p><p><b>Hit</b> takes a card and <b>Stand</b> keeps your total. <b>Double</b> doubles your bet for exactly one more card. <b>Split</b> makes two hands from a pair, and <b>Surrender</b> gives up half your bet. The dealer draws to 17.</p><p>Turn on the <b>Coach</b> to learn basic strategy, the mathematically best play for every hand, and the <b>Count</b> to practise Hi-Lo card counting. Everything works offline.</p>' };
   const CHIPS = [5, 25, 100, 500];
@@ -5290,43 +5329,49 @@ GAMES.blackjack = (() => {
     else if (m === 'R') { h.surrendered = true; h.done = true; }
     persist(); advance();
   }
+  const STEPS = [5, 10, 25, 50, 75, 100, 150, 200, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 10000];
   function handHtml(h, k) {
     const t = total(h.cards), active = s.phase === 'play' && k === s.at && s.hands.length > 1;
-    return `<div class="bj-hand${active ? ' on' : ''}"><div class="bj-cards">${h.cards.map(c => CARDS.html(c, { cls: c.fresh ? 'deal' : '' })).join('')}</div>
-      <div class="bj-tag"><b>${t.soft && t.t <= 21 && h.cards.length > 1 && !isBJ(h) ? 'Soft ' : ''}${t.t}</b><span>£${fmt(h.bet)}${h.doubled ? ' · doubled' : ''}</span>${h.res ? `<em class="${/Win|Black/.test(h.res) ? 'good' : /Push|Surr/.test(h.res) ? '' : 'bad'}">${h.res}</em>` : ''}</div></div>`;
+    const label = isBJ(h) ? 'Blackjack' : `${t.soft && t.t <= 21 && h.cards.length > 1 ? 'Soft ' : ''}${t.t}`;
+    return `<div class="bj-hand${active ? ' on' : ''}"><div class="cg-row">${h.cards.map(c => CARDS.html(c, { size: 'lg', cls: c.fresh ? 'deal' : '' })).join('')}</div>
+      <div class="cg-tags"><span class="cg-pill${t.t > 21 ? ' bad' : ''}">${label}</span><span class="cg-sub">£${fmt(h.bet)}${h.doubled ? ' · doubled' : ''}</span>${h.res ? `<span class="cg-res ${/Win|Black|Even/.test(h.res) ? 'good' : /Push|Surr/.test(h.res) ? '' : 'bad'}">${h.res}</span>` : ''}</div></div>`;
   }
   g.enter = () => { loadCfg(); if (!s) { s = { shoe: [], cut: 0, running: 0 }; newShoe(); flash = ''; newRound(); } g.draw(); };
   g.draw = () => {
     const decksLeft = Math.max(0.25, s.shoe.length / 52), tc = s.running / decksLeft, dt = total(s.dealer);
-    const acc = cfg.stats.decisions ? Math.round(cfg.stats.correct / cfg.stats.decisions * 100) : null;
+    const acc = cfg.stats.decisions ? Math.round(cfg.stats.correct / cfg.stats.decisions * 100) : null, bet = Math.min(cfg.bet || 0, cfg.bank);
     let controls = '';
-    if (s.phase === 'bet' || s.phase === 'done') {
-      const broke = cfg.bank < 5;
-      controls = broke ? `<div class="bj-row"><p class="muted">You’re out of chips.</p><button class="btn primary" data-act="bj-refill">Top up to £1,000</button></div>`
-        : `<div class="bj-chips">${CHIPS.map(v => `<button class="chip c${v}" data-act="bj-chip" data-v="${v}" ${v > cfg.bank ? 'disabled' : ''} aria-label="Add £${v}">${v}</button>`).join('')}</div>
-        <div class="bj-row"><span class="bj-bet">Bet <b>£${fmt(Math.min(cfg.bet, cfg.bank))}</b></span><button class="btn" data-act="bj-clear">Clear</button><button class="btn primary" data-act="bj-deal">Deal</button></div>`;
+    if (s.rules) controls = `<div class="cg-sheet"><h3>Settings</h3>
+        <label class="cg-sw"><span>Coach<small>Shows the basic-strategy play</small></span><input type="checkbox" data-act="bj-coach" ${cfg.coach ? 'checked' : ''}></label>
+        <label class="cg-sw"><span>Card count<small>Hi-Lo running and true count</small></span><input type="checkbox" data-act="bj-count" ${cfg.count ? 'checked' : ''}></label>
+        <div class="cg-field"><span>Decks</span><div class="cg-seg">${[1, 2, 6, 8].map(n => `<button data-act="bj-decks" data-v="${n}" aria-pressed="${cfg.decks === n}">${n}</button>`).join('')}</div></div>
+        <div class="cg-field"><span>Dealer on soft 17</span><div class="cg-seg">${[[false, 'Stands'], [true, 'Hits']].map(([v, l]) => `<button data-act="bj-h17" data-v="${v}" aria-pressed="${cfg.h17 === v}">${l}</button>`).join('')}</div></div>
+        <p class="cg-note">${cfg.stats.hands} hands · ${cfg.stats.won} won · ${cfg.stats.lost} lost · ${cfg.stats.push} pushes · ${cfg.stats.bjs} blackjacks</p>
+        <div class="cg-two"><button class="btn" data-act="bj-reset">Reset bank</button><button class="btn primary" data-act="bj-rules">Done</button></div></div>`;
+    else if (s.phase === 'bet' || s.phase === 'done') {
+      controls = cfg.bank < 5 ? `<p class="cg-q">You’re out of chips.</p><button class="btn primary big" data-act="bj-refill">Top up to £1,000</button>`
+        : `<div class="cg-bet"><button class="cg-step" data-act="bj-step" data-v="-1" aria-label="Lower bet" ${bet <= 5 ? 'disabled' : ''}>−</button><div><span>Bet</span><b>£${fmt(bet)}</b></div><button class="cg-step" data-act="bj-step" data-v="1" aria-label="Raise bet" ${bet >= cfg.bank ? 'disabled' : ''}>+</button></div>
+          <div class="cg-quick">${CHIPS.map(v => `<button data-act="bj-chip" data-v="${v}" ${v > cfg.bank ? 'disabled' : ''}>+${v}</button>`).join('')}<button data-act="bj-clear">Clear</button></div>
+          <button class="btn primary big" data-act="bj-deal" ${bet < 5 ? 'disabled' : ''}>Deal</button>`;
     } else if (s.phase === 'insure') {
       const ev = isBJ(s.hands[0]);
-      controls = `<p class="bj-q">${ev ? 'Dealer shows an ace. Take even money?' : `Insurance? It costs £${fmt(s.hands[0].bet / 2)}.`}</p><div class="bj-row"><button class="btn" data-act="bj-ins" data-v="1" ${!ev && cfg.bank < s.hands[0].bet / 2 ? 'disabled' : ''}>${ev ? 'Even money' : 'Insure'}</button><button class="btn primary" data-act="bj-ins" data-v="0">No thanks</button></div>${cfg.coach ? '<p class="bj-coach">Basic strategy never takes insurance or even money.</p>' : ''}`;
+      controls = `<p class="cg-q">${ev ? 'Dealer shows an ace. Take even money?' : `Insurance? It costs £${fmt(s.hands[0].bet / 2)}.`}</p><div class="cg-two"><button class="btn" data-act="bj-ins" data-v="1" ${!ev && cfg.bank < s.hands[0].bet / 2 ? 'disabled' : ''}>${ev ? 'Even money' : 'Insure'}</button><button class="btn primary" data-act="bj-ins" data-v="0">No thanks</button></div>${cfg.coach ? '<p class="cg-coach">Basic strategy never takes insurance.</p>' : ''}`;
     } else if (s.phase === 'play') {
-      controls = `<div class="bj-acts"><button class="btn" data-act="bj-m" data-v="H">Hit</button><button class="btn" data-act="bj-m" data-v="S">Stand</button><button class="btn" data-act="bj-m" data-v="D" ${canDouble() ? '' : 'disabled'}>Double</button><button class="btn" data-act="bj-m" data-v="P" ${canSplit() ? '' : 'disabled'}>Split</button><button class="btn" data-act="bj-m" data-v="R" ${canSurrender() ? '' : 'disabled'}>Surrender</button></div>${cfg.coach ? '<button class="bj-hint" data-act="bj-hint">What would the coach do?</button>' : ''}`;
-    } else controls = '<p class="bj-q">Dealer’s turn…</p>';
-    $('#stage').innerHTML = `<div class="bj">
-      <div class="bj-top"><span>Bank <b>£${fmt(cfg.bank)}</b></span>${acc !== null && cfg.coach ? `<span>Strategy <b>${acc}%</b></span>` : ''}${cfg.count ? `<span title="Hi-Lo running count, and true count per deck left">Count <b>${s.running > 0 ? '+' : ''}${s.running}</b> · true <b>${tc >= 0 ? '+' : ''}${tc.toFixed(1)}</b></span>` : ''}<button class="bj-gear" data-act="bj-rules" aria-label="Table rules">Rules</button></div>
-      <div class="felt">
-        <div class="bj-dealer"><div class="bj-cards">${s.dealer.map(c => CARDS.html(c, { cls: c.fresh ? 'deal' : '' })).join('') || '<div class="pc ghost"></div><div class="pc ghost"></div>'}</div>${s.dealer.length ? `<div class="bj-tag"><b>${s.dealer.some(c => c.down) ? total([s.dealer[0]]).t : dt.t}</b><span>Dealer</span></div>` : ''}</div>
-        <p class="bj-msg" role="status">${esc(s.result || flash || (s.phase === 'bet' ? `${cfg.h17 ? 'Dealer hits soft 17' : 'Dealer stands on 17'} · ${cfg.decks} deck${cfg.decks > 1 ? 's' : ''} · Blackjack pays 3:2` : ''))}</p>
-        <div class="bj-hands">${s.hands.map(handHtml).join('') || '<div class="bj-hand"><div class="bj-cards"><div class="pc ghost"></div><div class="pc ghost"></div></div></div>'}</div>
+      const more = [canDouble() && ['D', 'Double'], canSplit() && ['P', 'Split']].filter(Boolean);
+      controls = `<div class="cg-two"><button class="btn big" data-act="bj-m" data-v="H">Hit</button><button class="btn primary big" data-act="bj-m" data-v="S">Stand</button></div>${more.length ? `<div class="cg-two">${more.map(([m, l]) => `<button class="btn" data-act="bj-m" data-v="${m}">${l}</button>`).join('')}</div>` : ''}
+        <div class="cg-links">${canSurrender() ? '<button data-act="bj-m" data-v="R">Surrender</button>' : ''}${cfg.coach ? '<button data-act="bj-hint">Hint</button>' : ''}</div>`;
+    } else controls = '<p class="cg-q">Dealer’s turn…</p>';
+    const dealerTotal = s.dealer.length ? (s.dealer.some(c => c.down) ? total([s.dealer[0]]).t : dt.t) : null;
+    const status = s.result || flash || (s.phase === 'bet' ? `${cfg.decks} deck${cfg.decks > 1 ? 's' : ''} · Dealer ${cfg.h17 ? 'hits' : 'stands on'} soft 17 · Blackjack pays 3:2` : '');
+    $('#stage').innerHTML = `<div class="cg">
+      <div class="cg-top"><div><span>Bank</span><b>£${fmt(cfg.bank)}</b></div>${cfg.count ? `<div><span>Count</span><b>${s.running > 0 ? '+' : ''}${s.running} · ${tc >= 0 ? '+' : ''}${tc.toFixed(1)}</b></div>` : ''}${acc !== null && cfg.coach ? `<div><span>Strategy</span><b>${acc}%</b></div>` : ''}<button class="cg-gear" data-act="bj-rules" aria-label="Settings">${GEAR}</button></div>
+      <div class="bj-table">
+        <div class="bj-hand dealer"><div class="cg-row">${s.dealer.length ? s.dealer.map(c => CARDS.html(c, { size: 'lg', cls: c.fresh ? 'deal' : '' })).join('') : CARDS.slot('lg') + CARDS.slot('lg')}</div><div class="cg-tags"><span class="cg-sub">Dealer</span>${dealerTotal !== null ? `<span class="cg-pill">${dealerTotal}</span>` : ''}</div></div>
+        <p class="cg-msg${s.result ? ' strong' : ''}" role="status">${esc(status)}</p>
+        <div class="bj-hands">${s.hands.length ? s.hands.map(handHtml).join('') : `<div class="bj-hand"><div class="cg-row">${CARDS.slot('lg')}${CARDS.slot('lg')}</div><div class="cg-tags"><span class="cg-sub">You</span></div></div>`}</div>
       </div>
-      ${coachMsg ? `<p class="bj-coach ${coachMsg.startsWith('✓') ? 'ok' : 'no'}">${esc(coachMsg)}</p>` : ''}
-      <div class="bj-ctl">${controls}</div>
-      ${s.rules ? `<div class="bj-rules"><h3>Table rules</h3>
-        <div class="seg" role="group" aria-label="Decks">${[1, 2, 6, 8].map(n => `<button data-act="bj-decks" data-v="${n}" aria-pressed="${cfg.decks === n}">${n} deck${n > 1 ? 's' : ''}</button>`).join('')}</div>
-        <div class="seg" role="group" aria-label="Dealer soft 17">${[[false, 'Stands on soft 17'], [true, 'Hits soft 17']].map(([v, l]) => `<button data-act="bj-h17" data-v="${v}" aria-pressed="${cfg.h17 === v}">${l}</button>`).join('')}</div>
-        <label class="bj-sw"><input type="checkbox" data-act="bj-coach" ${cfg.coach ? 'checked' : ''}> Coach: show the basic-strategy play</label>
-        <label class="bj-sw"><input type="checkbox" data-act="bj-count" ${cfg.count ? 'checked' : ''}> Show the Hi-Lo count</label>
-        <p class="muted small">${cfg.stats.hands} hands · ${cfg.stats.won} won · ${cfg.stats.lost} lost · ${cfg.stats.push} pushes · ${cfg.stats.bjs} blackjacks · best bank £${fmt(cfg.stats.best || 0)}</p>
-        <div class="bj-row"><button class="btn" data-act="bj-reset">Reset bank and stats</button><button class="btn primary" data-act="bj-rules">Done</button></div></div>` : ''}
+      ${coachMsg && !s.rules ? `<p class="cg-coach ${coachMsg.startsWith('✓') ? 'ok' : 'no'}">${esc(coachMsg)}</p>` : ''}
+      <div class="cg-ctl">${controls}</div>
     </div>`;
     [...s.dealer, ...s.hands.flatMap(h => h.cards)].forEach(c => { delete c.fresh; });
     flash = s.phase === 'bet' ? flash : '';
@@ -5337,12 +5382,13 @@ GAMES.blackjack = (() => {
     return false;
   };
   g.act = (a, b) => {
-    if (a === 'bj-chip') { const v = +b.dataset.v; if (s.phase === 'done') { newRound(); cfg.bet = 0; } cfg.bet = Math.min(cfg.bank, (cfg.bet || 0) + v); persist(); g.draw(); return true; }
+    if (a === 'bj-chip') { const v = +b.dataset.v; if (s.phase === 'done') newRound(); cfg.bet = Math.min(cfg.bank, (cfg.bet || 0) + v); persist(); g.draw(); return true; }
+    if (a === 'bj-step') { if (s.phase === 'done') newRound(); const up = b.dataset.v === '1', cur = cfg.bet || 0; cfg.bet = up ? Math.min(cfg.bank, STEPS.find(x => x > cur) || cur) : Math.max(5, [...STEPS].reverse().find(x => x < cur) || 5); persist(); g.draw(); return true; }
     if (a === 'bj-clear') { cfg.bet = 0; if (s.phase === 'done') newRound(); persist(); g.draw(); return true; }
     if (a === 'bj-deal') { if (s.phase === 'done') newRound(); if ((cfg.bet || 0) < 5) { flash = 'Pick a bet first'; g.draw(); return true; } deal(); return true; }
     if (a === 'bj-ins') { if (b.dataset.v === '1') { const h = s.hands[0]; if (isBJ(h)) { cfg.bank += h.bet * 2; h.res = 'Even money'; cfg.stats.won++; cfg.stats.hands++; reveal(s.dealer[1]); s.result = `Even money: you won £${fmt(h.bet)}`; s.phase = 'done'; persist(); g.draw(); return true; } s.insured = h.bet / 2; cfg.bank -= s.insured; } afterInsurance(); return true; }
     if (a === 'bj-m') { act(b.dataset.v); return true; }
-    if (a === 'bj-hint') { const h = hand(); coachMsg = `Coach: ${NAMES[basic(h, s.dealer[0], canDouble(), canSplit(), canSurrender())]}`; g.draw(); return true; }
+    if (a === 'bj-hint') { const h = hand(); coachMsg = `Coach says: ${NAMES[basic(h, s.dealer[0], canDouble(), canSplit(), canSurrender())]}`; g.draw(); return true; }
     if (a === 'bj-refill') { cfg.bank = 1000; cfg.bet = 25; newRound(); persist(); g.draw(); return true; }
     if (a === 'bj-rules') { s.rules = !s.rules; g.draw(); return true; }
     if (a === 'bj-decks') { cfg.decks = +b.dataset.v; newShoe(); newRound(); persist(); g.draw(); return true; }
@@ -5525,58 +5571,71 @@ GAMES.poker = (() => {
     coach = { eq, odds, opps, call }; if (current === g) g.draw();
   }
   const fmt = n => n.toLocaleString('en-GB');
+  let raising = false, sheet = false;
   function seatHtml(p, i) {
     const turn = h && h.turn === i && h.phase !== 'over' && h.phase !== 'broke', btn = cfg.button === i;
-    const cards = !p.inHand ? '' : p.folded ? '<div class="pk-cards folded"><div class="pc back sm"></div><div class="pc back sm"></div></div>'
-      : `<div class="pk-cards">${p.hole.map(c => (i === 0 || p.show ? CARDS.html(c, { cls: 'sm' }) : '<div class="pc back sm"></div>')).join('')}</div>`;
-    return `<div class="pk-seat s${i}${turn ? ' turn' : ''}${p.folded ? ' out' : ''}${p.won ? ' won' : ''}">
-      ${cards}<div class="pk-who"><span class="pk-av" style="background:${COLOURS[i]}">${p.name[0]}</span><span><b>${p.name}</b><small>${fmt(p.stack)}</small></span>${btn ? '<span class="pk-d" title="Dealer button">D</span>' : ''}</div>
-      ${p.said ? `<span class="pk-said">${esc(p.said)}</span>` : ''}${p.bet ? `<span class="pk-bet">${fmt(p.bet)}</span>` : ''}</div>`;
+    const cards = !p.inHand || p.folded ? '' : `<div class="pk-hole">${p.hole.map(c => CARDS.html(p.show ? c : { ...c, down: true }, { size: 'xs' })).join('')}</div>`;
+    return `<div class="pk-seat s${i}${turn ? ' turn' : ''}${p.folded || !p.inHand ? ' out' : ''}${p.won ? ' won' : ''}">
+      <div class="pk-av" style="--c:${COLOURS[i]}">${p.name[0]}${btn ? '<i class="pk-d">D</i>' : ''}${cards}</div>
+      <span class="pk-name"><b>${p.name}</b> <small>${fmt(p.stack)}</small></span>${p.bet ? `<span class="pk-bet">${fmt(p.bet)}</span>` : p.said ? `<span class="pk-said">${esc(p.said)}</span>` : ''}</div>`;
   }
   g.enter = () => { loadCfg(); if (!P) { P = SEATS.map((s0, i) => ({ name: s0.name, stack: cfg.stacks[i] ?? START, inHand: false, hole: [], bet: 0, total: 0 })); } if (!h) startHand(); else g.draw(); };
   g.leave = () => { clearTimeout(timer); };
   g.draw = () => {
     if (!h) return;
     const me = P[0], myTurn = h.turn === 0 && h.phase !== 'over' && h.phase !== 'broke', call = h.bet - me.bet;
+    if (!myTurn) raising = false;
     const best = me.hole.length && me.inHand && !me.folded ? describe(eval7([...me.hole, ...h.board])) : '';
     let controls = '';
-    if (h.phase === 'broke') controls = `<p class="pk-q">You’re out of chips.</p><button class="btn primary" data-act="pk-rebuy">Buy back in for ${fmt(START)}</button>`;
+    if (sheet) controls = `<div class="cg-sheet"><h3>Settings</h3>
+        <label class="cg-sw"><span>Coach<small>Shows your chance to win against the price of calling</small></span><input type="checkbox" data-act="pk-coach" ${cfg.coach ? 'checked' : ''}></label>
+        <p class="cg-note">${fmt(cfg.stats.hands)} hands · ${fmt(cfg.stats.won)} won · biggest pot ${fmt(cfg.stats.biggest)} · ${fmt(cfg.stats.rebuys)} rebuys</p>
+        <div class="cg-two"><button class="btn" data-act="pk-reset">Reset table</button><button class="btn primary" data-act="pk-sheet">Done</button></div></div>`;
+    else if (h.phase === 'broke') controls = `<p class="cg-q">You’re out of chips.</p><button class="btn primary big" data-act="pk-rebuy">Buy back in for ${fmt(START)}</button>`;
     else if (h.phase === 'over') controls = `<button class="btn primary big" data-act="pk-next">Next hand</button>`;
-    else if (myTurn) {
+    else if (myTurn && raising) {
       const maxTo = me.stack + me.bet, minTo = Math.min(maxTo, h.bet + h.minRaise), potSize = pot();
       const presets = [['Min', minTo], ['½ pot', h.bet + Math.round(potSize / 2)], ['Pot', h.bet + call + potSize], ['All in', maxTo]].map(([l, v]) => [l, Math.max(minTo, Math.min(maxTo, Math.round(v / 10) * 10 || v))]);
       raiseTo = Math.max(minTo, Math.min(maxTo, raiseTo || minTo));
-      controls = `<div class="pk-acts"><button class="btn" data-act="pk-fold">Fold</button><button class="btn" data-act="pk-call">${call ? (call >= me.stack ? `All in ${fmt(me.stack)}` : `Call ${fmt(call)}`) : 'Check'}</button>${maxTo > h.bet ? `<button class="btn primary" data-act="pk-raise">${h.bet ? 'Raise to' : 'Bet'} ${fmt(raiseTo)}</button>` : ''}</div>
-        ${maxTo > h.bet ? `<div class="pk-sizes">${presets.map(([l, v]) => `<button class="tag" data-act="pk-size" data-v="${v}" aria-pressed="${raiseTo === v}">${l}</button>`).join('')}</div><input class="pk-slider" type="range" min="${minTo}" max="${maxTo}" step="10" value="${raiseTo}" data-act="pk-slide" aria-label="Raise amount">` : ''}`;
-    } else controls = `<p class="pk-q">${esc(P[h.turn] ? `${P[h.turn].name} is thinking…` : '')}</p>`;
-    const coachLine = cfg.coach && myTurn && coach ? `<p class="pk-coach">Your chance to win ≈ <b>${Math.round(coach.eq * 100)}%</b> against ${coach.opps} player${coach.opps > 1 ? 's' : ''}${coach.call ? ` · calling ${fmt(coach.call)} needs <b>${Math.round(coach.odds * 100)}%</b>, so it’s ${coach.eq > coach.odds ? '<span class="good">worth calling</span>' : '<span class="bad">not worth calling</span>'}` : ''}</p>` : '';
-    $('#stage').innerHTML = `<div class="pk">
-      <div class="pk-table">
-        ${P.map(seatHtml).join('')}
-        <div class="pk-mid"><div class="pk-board">${[0, 1, 2, 3, 4].map(k => (h.board[k] ? CARDS.html(h.board[k], { cls: 'sm' }) : '<div class="pc ghost sm"></div>')).join('')}</div>
-          <p class="pk-pot">${h.phase === 'over' || h.phase === 'broke' ? '' : `Pot <b>${fmt(pot())}</b>`}</p></div>
+      controls = `<div class="pk-raise"><div class="cg-quick">${presets.map(([l, v]) => `<button data-act="pk-size" data-v="${v}" aria-pressed="${raiseTo === v}">${l}</button>`).join('')}</div>
+        <input class="pk-slider" type="range" min="${minTo}" max="${maxTo}" step="10" value="${raiseTo}" data-act="pk-slide" aria-label="Raise amount">
+        <div class="cg-two"><button class="btn" data-act="pk-cancel">Back</button><button class="btn primary" data-act="pk-raise">${raiseTo >= maxTo ? 'All in' : h.bet ? 'Raise to' : 'Bet'} ${fmt(raiseTo)}</button></div></div>`;
+    } else if (myTurn) {
+      const maxTo = me.stack + me.bet;
+      controls = `<div class="pk-acts"><button class="btn big" data-act="pk-fold">Fold</button><button class="btn big" data-act="pk-call">${call ? (call >= me.stack ? 'All in' : `Call ${fmt(call)}`) : 'Check'}</button>${maxTo > h.bet ? `<button class="btn primary big" data-act="pk-open">${h.bet ? 'Raise' : 'Bet'}</button>` : ''}</div>`;
+    } else controls = `<p class="cg-q">${esc(P[h.turn] ? `${P[h.turn].name} is thinking…` : '')}</p>`;
+    const coachLine = cfg.coach && myTurn && coach && !sheet ? `<p class="cg-coach">Win chance <b>${Math.round(coach.eq * 100)}%</b>${coach.call ? ` · calling needs <b>${Math.round(coach.odds * 100)}%</b> · <span class="${coach.eq > coach.odds ? 'ok' : 'no'}">${coach.eq > coach.odds ? 'call is profitable' : 'call loses money'}</span>` : ''}</p>` : '';
+    $('#stage').innerHTML = `<div class="cg pk">
+      <div class="cg-top"><div><span>Chips</span><b>${fmt(me.stack)}</b></div><div><span>Blinds</span><b>${SB}/${BB}</b></div><button class="cg-gear" data-act="pk-sheet" aria-label="Settings">${GEAR}</button></div>
+      <div class="pk-table">${P.slice(1).map((pl, k) => seatHtml(pl, k + 1)).join('')}
+        <div class="pk-mid"><div class="cg-row tight">${[0, 1, 2, 3, 4].map(k => (h.board[k] ? CARDS.html(h.board[k], { size: 'sm' }) : CARDS.slot('sm'))).join('')}</div>
+          ${h.phase === 'over' || h.phase === 'broke' ? '' : `<span class="cg-pill">Pot ${fmt(pot())}</span>`}</div></div>
+      <div class="pk-me${myTurn ? ' turn' : ''}${me.folded ? ' out' : ''}">
+        <div class="cg-row">${me.hole.length && me.inHand ? me.hole.map(c => CARDS.html(c, { size: 'lg' })).join('') : CARDS.slot('lg') + CARDS.slot('lg')}</div>
+        <div class="pk-mine"><b>You${cfg.button === 0 ? ' <i class="pk-d">D</i>' : ''}</b><span>${esc(best || '')}</span>${me.bet ? `<span class="pk-bet">${fmt(me.bet)}</span>` : ''}${me.said && !myTurn ? `<span class="pk-said">${esc(me.said)}</span>` : ''}</div>
       </div>
-      <p class="pk-msg" role="status">${esc(h.msg || (best ? `You have: ${best}` : ''))}</p>
-      ${h.phase !== 'over' && best && h.msg ? `<p class="pk-best">You have: ${esc(best)}</p>` : ''}
+      <p class="cg-msg${h.phase === 'over' ? ' strong' : ''}" role="status">${esc(h.msg || '')}</p>
       ${coachLine}
-      <div class="pk-ctl">${controls}</div>
-      <div class="pk-foot"><label class="bj-sw"><input type="checkbox" data-act="pk-coach" ${cfg.coach ? 'checked' : ''}> Coach</label><span class="muted small">Hands ${fmt(cfg.stats.hands)} · won ${fmt(cfg.stats.won)} · biggest pot ${fmt(cfg.stats.biggest)}</span><button class="bj-gear" data-act="pk-reset">Reset</button></div>
+      <div class="cg-ctl">${controls}</div>
     </div>`;
   };
   g.act = (a, b) => {
-    if (a === 'pk-next') { startHand(); return true; }
+    if (a === 'pk-next') { raising = false; startHand(); return true; }
     if (a === 'pk-rebuy') { P[0].stack = START; cfg.stats.rebuys++; startHand(); return true; }
+    if (a === 'pk-sheet') { sheet = !sheet; g.draw(); return true; }
     if (a === 'pk-coach') { cfg.coach = b.checked; persist(); g.draw(); if (cfg.coach) setTimeout(computeCoach, 30); return true; }
-    if (a === 'pk-reset') { if (b.dataset.arm) { delete store.poker; loadCfg(); P = null; h = null; g.enter(); } else { b.dataset.arm = '1'; b.textContent = 'Tap again to reset'; } return true; }
-    if (h.turn !== 0 || h.phase === 'over' || h.phase === 'broke') return false;
-    if (a === 'pk-fold') { act(0, 'fold'); return true; }
-    if (a === 'pk-call') { act(0, h.bet - P[0].bet ? 'call' : 'check'); return true; }
-    if (a === 'pk-raise') { act(0, 'raise', raiseTo); return true; }
+    if (a === 'pk-reset') { if (b.dataset.arm) { delete store.poker; loadCfg(); P = null; h = null; sheet = false; g.enter(); } else { b.dataset.arm = '1'; b.textContent = 'Tap again to reset'; } return true; }
+    if (!h || h.turn !== 0 || h.phase === 'over' || h.phase === 'broke') return false;
+    if (a === 'pk-fold') { raising = false; act(0, 'fold'); return true; }
+    if (a === 'pk-call') { raising = false; act(0, h.bet - P[0].bet ? 'call' : 'check'); return true; }
+    if (a === 'pk-open') { raising = true; raiseTo = 0; g.draw(); return true; }
+    if (a === 'pk-cancel') { raising = false; g.draw(); return true; }
+    if (a === 'pk-raise') { raising = false; act(0, 'raise', raiseTo); return true; }
     if (a === 'pk-size') { raiseTo = +b.dataset.v; g.draw(); return true; }
-    if (a === 'pk-slide') { raiseTo = +b.value; const btn = $('#stage [data-act="pk-raise"]'); if (btn) btn.textContent = `${h.bet ? 'Raise to' : 'Bet'} ${fmt(raiseTo)}`; return true; }
+    if (a === 'pk-slide') { raiseTo = +b.value; const btn = $('#stage [data-act="pk-raise"]'); if (btn) btn.textContent = `${raiseTo >= P[0].stack + P[0].bet ? 'All in' : h.bet ? 'Raise to' : 'Bet'} ${fmt(raiseTo)}`; $('#stage .pk-raise .cg-quick').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.v === raiseTo))); return true; }
     return false;
   };
-  g.key = k => { if (!h) return false; if (h.phase === 'over' && (k === 'Enter' || k === ' ')) { startHand(); return true; } if (h.turn === 0 && h.phase !== 'over') { if (k === 'f') { act(0, 'fold'); return true; } if (k === 'c') { act(0, h.bet - P[0].bet ? 'call' : 'check'); return true; } if (k === 'r') { act(0, 'raise', raiseTo); return true; } } return false; };
+  g.key = k => { if (!h) return false; if (h.phase === 'over' && (k === 'Enter' || k === ' ')) { startHand(); return true; } if (h.turn === 0 && h.phase !== 'over') { if (k === 'f') { raising = false; act(0, 'fold'); return true; } if (k === 'c') { raising = false; act(0, h.bet - P[0].bet ? 'call' : 'check'); return true; } if (k === 'r') { raising = true; raiseTo = 0; g.draw(); return true; } } return false; };
   g._eval = eval7; g._describe = describe; g._equity = equity; g._state = () => ({ P, h, cfg }); g._act = act; g._start = startHand;
   return g;
 })();

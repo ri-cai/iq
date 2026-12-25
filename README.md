@@ -25,6 +25,8 @@ After that you can delete the Speed Maths app and its repository if you like.
 
 ## Credits
 
+- Chess pieces: the classic set by Cburnett and Rfc1394 (Wikimedia Commons), CC BY-SA 3.0, from cm-chessboard by shaack.
+
 - Chess puzzles: the [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0, public domain), via a selection published by FeXd/puzzle-chess.
 - Map, city locations, and the population and GDP figures in Estimathon (World Bank data): [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - Words: the ENABLE word list (public domain); common words chosen with the English Speller Database / SCOWL (MIT-like licence) and [wordfreq](https://github.com/rspeer/wordfreq) (data CC BY-SA 4.0). Countdown, Word grid and Word ladder use `words.json`: ENABLE, with everyday words picked by wordfreq frequency.
