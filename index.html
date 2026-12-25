@@ -30,10 +30,7 @@
   --c-estimathon: #2E4A42; --c-scalper: #2E4A42;
   --c-g2048: #C87A2E; --c-shelf: #5B4A8B; --c-floor: #1F3A5F; --c-studio: #6B4E2E;
   --c-countdown: #1E5AA8; --c-g24: #B5452B; --c-wordgrid: #2F7D6D; --c-ladder: #7A5C2E;
-  /* home tiles: Today’s puzzles (warm) */ --t-word: #B7600B; --t-bee: #E3A514; --t-equation: #D9480F; --t-chess: #C2410C; --t-globe: #DC2626; --t-sudoku: #B91C1C; --t-code: #DB2777; --t-nonogram: #BE185D;
-  /* home tiles: Maths (blue) */ --t-mental: #1E40AF; --t-advanced: #1D4ED8; --t-probability: #2563EB; --t-estimathon: #0369A1; --t-countdown: #0E7490; --t-g24: #4338CA;
-  /* home tiles: Trading (green) */ --t-floor: #166534; --t-scalper: #15803D; --t-markets: #047857; --t-kelly: #0F766E;
-  /* home tiles: Training (purple) */ --t-memory: #5B21B6; --t-sequences: #6D28D9; --t-triples: #7C3AED; --t-clash: #4C1D95; --t-nback: #8B5CF6; --t-mines: #6B21A8; --t-g2048: #7E22CE; --t-wordgrid: #9333EA; --t-ladder: #86198F; --t-shelf: #A21CAF; --t-studio: #701A75;
+  /* home tiles: Maths share the olive, Trading shares navy; puzzles and training keep their own colours */ --t-mental: #2E4A42; --t-advanced: #2E4A42; --t-probability: #2E4A42; --t-estimathon: #2E4A42; --t-countdown: #2E4A42; --t-g24: #2E4A42; --t-floor: #1F3A5F; --t-scalper: #1F3A5F; --t-markets: #1F3A5F; --t-kelly: #1F3A5F;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -351,7 +348,12 @@ span.cd-l:empty { background: var(--line); }
 .cs-moves { display: flex; gap: 6px; width: 100%; max-width: 520px; overflow-x: auto; white-space: nowrap; font-size: 14px; scrollbar-width: none; }
 .cs-moves::-webkit-scrollbar { display: none; }
 .cs-n { color: var(--muted); } .cs-m { font-weight: 650; } .cs-m.cur { padding: 0 4px; border-radius: 4px; background: var(--ink); color: var(--bg); }
-.cs-ctl .btn, .cs-nav .btn { min-width: 0; flex: 1; }
+.cs-ctl, .cs-nav { width: 100%; max-width: 520px; flex-wrap: nowrap; }
+.cs-ctl .btn, .cs-nav .btn { min-width: 0; flex: 1 1 0; padding: 0 6px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }   /* labels stay centred even in narrow buttons */
+.sq.pre { box-shadow: inset 0 0 0 100px rgba(124, 77, 255, .38); }
+.sq.psel { box-shadow: inset 0 0 0 3px rgba(124, 77, 255, .95); }
+.cs-pm { flex: none; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 750; }
+.cs-pm[aria-pressed="true"] { border-color: #7C4DFF; background: rgba(124, 77, 255, .12); color: #6A3DE8; }
 .cs-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; } .cs-sum b { font-size: 28px; }
 .cs-k { padding: 2px 8px; border-radius: 999px; border: 0; font-size: 13px; font-weight: 700; background: var(--surface); }
 .cs-k.inaccuracy { color: #B7791F; background: rgba(240, 180, 40, .16); } .cs-k.mistake { color: #C05621; background: rgba(230, 120, 40, .16); } .cs-k.blunder { color: #C53030; background: rgba(220, 60, 60, .16); }
@@ -681,10 +683,10 @@ const ICONS = {
   floor: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="34" height="28" rx="3"/><path d="M10 28l6-7 5 4 8-10 6 6"/><path d="M5 15h34" opacity=".6"/></svg>',
   studio: '<svg viewBox="0 0 44 44"><text x="22" y="34" text-anchor="middle" font-family="Pieces, serif" font-size="32" fill="#fff">♞</text></svg>',
   countdown: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="22" cy="23" r="15"/><path d="M22 23V12M22 23l7 4"/><path d="M18 4h8" /></svg>',
-  g24: '<svg viewBox="0 0 44 44"><g transform="translate(20 42)"><g transform="rotate(-33)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#4338CA" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1B1B1B">♣</text></g><g transform="rotate(-11)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#4338CA" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#D7263D">♦</text></g><g transform="rotate(11)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#4338CA" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1B1B1B">♠</text></g><g transform="rotate(33)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#4338CA" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#D7263D">♥</text></g></g><circle cx="35" cy="9" r="8.5" fill="#FFD166"/><text x="35" y="12.3" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#4338CA">24</text></svg>',
+  g24: '<svg viewBox="0 0 44 44"><g transform="translate(20 42)"><g transform="rotate(-33)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#2E4A42" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1B1B1B">♣</text></g><g transform="rotate(-11)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#2E4A42" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#D7263D">♦</text></g><g transform="rotate(11)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#2E4A42" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1B1B1B">♠</text></g><g transform="rotate(33)"><rect x="-6.5" y="-31" width="13" height="19" rx="2.6" fill="#fff" stroke="#2E4A42" stroke-width=".8"/><text x="0" y="-18.2" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#D7263D">♥</text></g></g><circle cx="35" cy="9" r="8.5" fill="#FFD166"/><text x="35" y="12.3" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#2E4A42">24</text></svg>',
   wordgrid: '<svg viewBox="0 0 44 44"><g font-family="sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#fff"><rect x="4" y="4" width="16" height="16" rx="3" fill="#fff" opacity=".25"/><rect x="24" y="4" width="16" height="16" rx="3" fill="#fff" opacity=".25"/><rect x="4" y="24" width="16" height="16" rx="3" fill="#fff" opacity=".25"/><rect x="24" y="24" width="16" height="16" rx="3" fill="#fff" opacity=".25"/><text x="12" y="16">W</text><text x="32" y="16">O</text><text x="12" y="36">D</text><text x="32" y="36">R</text></g></svg>',
   ladder: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M13 4v36M31 4v36M13 11h18M13 20h18M13 29h18M13 38h18"/></svg>',
-  g2048: '<svg viewBox="0 0 44 44"><rect x="4" y="4" width="17" height="17" rx="4" fill="#fff"/><rect x="23" y="4" width="17" height="17" rx="4" fill="#fff" opacity=".55"/><rect x="4" y="23" width="17" height="17" rx="4" fill="#fff" opacity=".55"/><rect x="23" y="23" width="17" height="17" rx="4" fill="#fff"/><text x="12.5" y="16.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="10" fill="#7E22CE">2</text><text x="31.5" y="35.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="10" fill="#7E22CE">4</text></svg>',
+  g2048: '<svg viewBox="0 0 44 44"><rect x="4" y="4" width="17" height="17" rx="4" fill="#fff"/><rect x="23" y="4" width="17" height="17" rx="4" fill="#fff" opacity=".55"/><rect x="4" y="23" width="17" height="17" rx="4" fill="#fff" opacity=".55"/><rect x="23" y="23" width="17" height="17" rx="4" fill="#fff"/><text x="12.5" y="16.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="10" fill="#C87A2E">2</text><text x="31.5" y="35.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="10" fill="#C87A2E">4</text></svg>',
   shelf: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 38h36M4 24h36"/><rect x="7" y="8" width="7" height="16" rx="1.5" fill="#fff" stroke="none"/><rect x="16" y="11" width="6" height="13" rx="1.5" fill="#fff" stroke="none" opacity=".7"/><rect x="25" y="9" width="6" height="15" rx="1.5" fill="#fff" stroke="none"/><path d="M33 24l4-13"/><rect x="8" y="28" width="9" height="10" rx="1.5" fill="#fff" stroke="none" opacity=".7"/><rect x="20" y="30" width="7" height="8" rx="1.5" fill="#fff" stroke="none"/></svg>',
   estimathon: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 30h32M10 24v12M34 24v12"/><path d="M22 6l4 8-4 8-4-8z" fill="#fff" stroke="none"/></svg>',
   scalper: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30l8-8 6 6 9-12 6 7 7-9"/><circle cx="18" cy="28" r="3" fill="#8CE99A" stroke="none"/><circle cx="33" cy="23" r="3" fill="#FF8787" stroke="none"/></svg>',
@@ -2017,9 +2019,9 @@ GAMES.nback = (() => {
 
 /* ---------- Minesweeper ---------- */
 GAMES.mines = (() => {
-  const g = { id: 'mines', name: 'Minesweeper', how: '<p>Clear every square that isn’t a mine. A number tells you how many mines touch that square, including diagonally. Your first tap is always safe.</p><p>Flag a mine by switching to ⚑ (or press and hold a square). Tap a number once all its mines are flagged to clear the squares around it.</p>' };
+  const g = { id: 'mines', name: 'Minesweeper', how: '<p>Clear every square that isn’t a mine. A number tells you how many mines touch that square, including diagonally. Your first tap is always safe.</p><p>Flag a mine by switching to ⚑, pressing and holding a square, or right-clicking it on a computer. Tap a number once all its mines are flagged to clear the squares around it.</p>' };
   const LEVELS = [['easy', 'Easy', 9, 9, 10], ['medium', 'Medium', 12, 12, 24], ['hard', 'Hard', 14, 14, 40]];
-  let s = null, level = 'easy', flagMode = false, timer = 0, press = null;
+  let s = null, level = 'easy', flagMode = false, timer = 0, press = null, lastPointer = '';
   const L = () => LEVELS.find(l => l[0] === level);
   const bestKey = () => 'mines-' + level;
   g.status = () => { const b = LEVELS.map(l => store.best['mines-' + l[0]]).filter(Boolean); return { text: store.best['mines-easy'] ? `Best ${fmtTime(store.best['mines-easy'])} on Easy` : b.length ? 'Played' : 'Play' }; };
@@ -2087,10 +2089,16 @@ GAMES.mines = (() => {
   };
   function wirePress() {   // press and hold to flag
     const board = $('#stage .mboard'); if (!board || s.over) return;
-    board.addEventListener('pointerdown', e => { const b = e.target.closest('.mc'); if (!b) return; press = { i: +b.dataset.i, t: setTimeout(() => { const c = s.cells[press.i]; if (!c.open) { c.flag = !c.flag; press.used = true; if (navigator.vibrate) navigator.vibrate(15); g.draw(); } }, 420) }; });
+    board.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (e.pointerType === 'mouse' && e.button !== 0) return; const b = e.target.closest('.mc'); if (!b) return; press = { i: +b.dataset.i, t: setTimeout(() => { const c = s.cells[press.i]; if (!c.open) { c.flag = !c.flag; press.used = true; if (navigator.vibrate) navigator.vibrate(15); g.draw(); } }, 420) }; });
     const cancel = () => { if (press) clearTimeout(press.t); };
     board.addEventListener('pointerup', cancel); board.addEventListener('pointerleave', cancel); board.addEventListener('pointercancel', cancel);
-    board.addEventListener('contextmenu', e => e.preventDefault());
+    board.addEventListener('contextmenu', e => {   // right-click on a computer flags a square
+      e.preventDefault();
+      if (lastPointer !== 'mouse' || !s || s.over) return;
+      const b = e.target.closest('.mc'); if (!b) return;
+      const c = s.cells[+b.dataset.i]; if (c.open) return;
+      c.flag = !c.flag; g.draw();
+    });
   }
   g.act = (act, b) => {
     if (act === 'mc') { if (press && press.used) { press = null; return true; } press = null; tap(+b.dataset.i); return true; }
@@ -3144,6 +3152,8 @@ GAMES.studio = (() => {
   ];
   const botOf = id => BOTS.find(b => b.id === id) || BOTS[2];
   let game = null, me = 'w', bot = null, sel = null, last = null, promo = null, thinking = false, token = 0, hintMv = null, over = null, msg = '', resignArm = 0, choice = 'w', review = null, view = -1, picked = null;
+  let pre = null, psel = null;   // a premove: made while the bot is thinking, played the moment it's legal
+  const premoveOn = () => store.studioPremove !== false;
   const stats = () => store.studioStats || (store.studioStats = {});
   const rec = id => stats()[id] || { w: 0, d: 0, l: 0 };
   g.status = () => { const beaten = BOTS.filter(b => rec(b.id).w > 0).pop(); return { text: beaten ? `Beat ${beaten.name}` : 'Play' }; };
@@ -3184,7 +3194,7 @@ GAMES.studio = (() => {
   function persist() { if (game && !over) store.studioGame = { bot: bot.id, me, moves: game.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || '')) }; else delete store.studioGame; save(); }
   function newGame(id, col) {
     bot = botOf(id); me = col === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : col;
-    game = new Chess(); sel = null; last = null; promo = null; over = null; msg = ''; hintMv = null; review = null; view = -1; thinking = false; token++;
+    game = new Chess(); sel = null; last = null; promo = null; over = null; msg = ''; hintMv = null; review = null; view = -1; thinking = false; token++; pre = null; psel = null;
     ENGINE.newGame(); persist(); g.draw();
     if (game.turn() !== me) botMove();
   }
@@ -3199,7 +3209,7 @@ GAMES.studio = (() => {
     finish(res, why); return true;
   }
   function finish(res, why) {
-    over = { res, why }; thinking = false; token++;
+    over = { res, why }; thinking = false; token++; pre = null; psel = null;
     const r = rec(bot.id); r[res === 'win' ? 'w' : res === 'loss' ? 'l' : 'd']++; stats()[bot.id] = r;
     persist(); g.draw();
   }
@@ -3217,7 +3227,7 @@ GAMES.studio = (() => {
     const mv = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
     thinking = false;
     if (mv) last = { from: mv.from, to: mv.to };
-    persist(); if (!endCheck()) g.draw();
+    persist(); if (!endCheck()) { g.draw(); if (pre) setTimeout(() => { if (my === token || pre) playPremove(); }, 120); }
   }
   function tryMove(from, to, p) {
     const legal = game.moves({ square: from, verbose: true }).filter(m => m.to === to);
@@ -3230,7 +3240,7 @@ GAMES.studio = (() => {
   }
   function undo() {
     if (!game || over || !game.history().length) return;
-    token++; thinking = false;
+    token++; thinking = false; pre = null; psel = null;
     game.undo(); if (game.turn() !== me) game.undo();
     if (game.turn() !== me) { botMove(); }
     const h = game.history({ verbose: true }), lm = h[h.length - 1]; last = lm ? { from: lm.from, to: lm.to } : null;
@@ -3242,6 +3252,24 @@ GAMES.studio = (() => {
     try { const { move } = await ENGINE.search(fen, { movetime: 700 }); if (game.fen() === fen) { hintMv = { from: move.slice(0, 2), to: move.slice(2, 4) }; msg = ''; } }
     catch (e) { msg = 'The chess engine couldn’t start.'; }
     g.draw();
+  }
+  function premoveTargets(from) {
+    const f = game.fen().split(' '); f[1] = me; f[3] = '-';
+    const t = new Chess(); if (!t.load(f.join(' '))) return [];
+    return t.moves({ square: from, verbose: true }).map(m => m.to);
+  }
+  function premoveTap(sq) {
+    if (pre && (sq === pre.from || sq === pre.to)) { pre = null; psel = null; g.draw(); return; }   // tap it again to cancel
+    const pc = game.get(sq);
+    if (psel && psel !== sq && premoveTargets(psel).includes(sq)) { pre = { from: psel, to: sq }; psel = null; g.draw(); return; }
+    psel = pc && pc.color === me && psel !== sq ? sq : null; if (psel) pre = null; g.draw();
+  }
+  function playPremove() {
+    if (!pre || over || game.turn() !== me) return;
+    const p = pre; pre = null;
+    const legal = game.moves({ square: p.from, verbose: true }).filter(m => m.to === p.to);
+    if (!legal.length) { msg = 'Premove cancelled: no longer legal'; g.draw(); setTimeout(() => { if (msg.startsWith('Premove')) { msg = ''; if (current === g) g.draw(); } }, 1800); return; }
+    tryMove(p.from, p.to, legal.some(m => m.promotion) ? 'q' : undefined);
   }
   /* ---------- review: Stockfish checks every move ---------- */
   const winPct = cp => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * Math.max(-1500, Math.min(1500, cp)))) - 1);
@@ -3272,14 +3300,14 @@ GAMES.studio = (() => {
   }
   /* ---------- drawing ---------- */
   function boardHtml(gm, opts = {}) {
-    const flip = me === 'b', b = gm.board(), targets = !opts.still && sel ? gm.moves({ square: sel, verbose: true }).map(m => m.to) : [];
+    const flip = me === 'b', b = gm.board(), targets = opts.still ? [] : sel ? gm.moves({ square: sel, verbose: true }).map(m => m.to) : psel ? premoveTargets(psel) : [];
     let checkSq = null;
     if (gm.in_check()) for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const pc = b[r][c]; if (pc && pc.type === 'k' && pc.color === gm.turn()) checkSq = 'abcdefgh'[c] + (8 - r); }
     let sqs = '';
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
       const rr = flip ? 7 - r : r, cc = flip ? 7 - c : c, sq = 'abcdefgh'[cc] + (8 - rr), pc = b[rr][cc];
       const lastMv = opts.last || last, hm = opts.hint || hintMv;
-      const cls = ['sq', (rr + cc) % 2 ? 'dark' : '', lastMv && (sq === lastMv.from || sq === lastMv.to) ? 'last' : '', sq === sel && !opts.still ? 'sel' : '', hm && (sq === hm.from || sq === hm.to) ? 'hint' : '', sq === checkSq ? 'check' : ''].filter(Boolean).join(' ');
+      const cls = ['sq', (rr + cc) % 2 ? 'dark' : '', lastMv && (sq === lastMv.from || sq === lastMv.to) ? 'last' : '', sq === sel && !opts.still ? 'sel' : '', hm && (sq === hm.from || sq === hm.to) ? 'hint' : '', sq === checkSq ? 'check' : '', !opts.still && pre && (sq === pre.from || sq === pre.to) ? 'pre' : '', !opts.still && sq === psel ? 'psel' : ''].filter(Boolean).join(' ');
       const mark = targets.includes(sq) ? (pc ? '<span class="ring"></span>' : '<span class="dot"></span>') : '';
       const crd = (c === 0 ? `<span class="crd r">${8 - rr}</span>` : '') + (r === 7 ? `<span class="crd f">${'abcdefgh'[cc]}</span>` : '');
       sqs += `<button class="${cls}" data-act="cs-sq" data-sq="${sq}" aria-label="${sq}${pc ? ' ' + (pc.color === 'w' ? 'white' : 'black') + ' ' + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[pc.type]) : ''}">${crd}${mark}${pc ? `<span class="pc ${pc.color}">${GLYPH[pc.type]}</span>` : ''}</button>`;
@@ -3320,7 +3348,7 @@ GAMES.studio = (() => {
     const promoHtml = promo ? `<div class="promo" role="group" aria-label="Promote to">${['q', 'r', 'n', 'b'].map(t => `<button data-act="cs-promo" data-p="${t}" aria-label="${({ q: 'Queen', r: 'Rook', n: 'Knight', b: 'Bishop' })[t]}"><span class="pc ${me}" style="${me === 'w' ? 'color: #fff; -webkit-text-stroke: 1.4px #1B1B1B' : ''}">${GLYPH[t]}</span></button>`).join('')}</div>` : '';
     const ctl = over ? `<div class="btn-row"><button class="btn primary" data-act="cs-review">Review</button><button class="btn" data-act="cs-again">Rematch</button><button class="btn" data-act="cs-new">Other bot</button></div>`
       : `<div class="btn-row cs-ctl"><button class="btn" data-act="cs-undo"${!game.history().length || thinking ? ' disabled' : ''}>Undo</button><button class="btn" data-act="cs-hint"${thinking ? ' disabled' : ''}>Hint</button><button class="btn" data-act="cs-resign">${resignArm > Date.now() ? 'Tap again' : 'Resign'}</button></div>`;
-    $('#stage').innerHTML = `<div class="cs-top">${avatar(bot)}<b>${bot.name}</b><small>${bot.rating || 'max'}</small><span class="cs-state${thinking ? ' thinking' : ''}" role="status">${esc(turnLine)}</span></div>
+    $('#stage').innerHTML = `<div class="cs-top">${avatar(bot)}<b>${bot.name}</b><small>${bot.rating || 'max'}</small><span class="cs-state${thinking ? ' thinking' : ''}" role="status">${esc(turnLine)}</span>${over ? '' : `<button class="cs-pm" data-act="cs-pm" aria-pressed="${premoveOn()}" title="Premoves: move while the bot is thinking">Premove</button>`}</div>
       ${boardHtml(game)}${promoHtml}<div class="cs-moves" id="cs-moves" data-optional="1">${movesHtml(game.history({ verbose: true }))}</div>${ctl}`;
     if (title) title.textContent = g.name;
     fitBoard();
@@ -3358,8 +3386,10 @@ GAMES.studio = (() => {
     if (act === 'cs-nav') { const d = +b.dataset.d; view = Math.max(0, Math.min(review.moves.length, (view < 0 ? review.moves.length : view) + d)); g.draw(); return true; }
     if (act === 'cs-goto') { view = +b.dataset.k; g.draw(); return true; }
     if (!game || over) return false;
+    if (act === 'cs-pm') { store.studioPremove = !premoveOn(); save(); pre = null; psel = null; g.draw(); return true; }
     if (act === 'cs-sq') {
-      if (thinking || game.turn() !== me || promo) return true;
+      if (promo) return true;
+      if (thinking || game.turn() !== me) { if (premoveOn()) premoveTap(b.dataset.sq); return true; }
       const sq = b.dataset.sq, pc = game.get(sq);
       if (sel && sel !== sq && tryMove(sel, sq)) return true;
       sel = pc && pc.color === me && sel !== sq ? sq : null; g.draw(); return true;
@@ -4489,7 +4519,7 @@ function scoreQuote(bid, ask, fair, sd) {
 
 
 /* ---------- saved settings and scores ---------- */
-const MODES = [['mental', 'Mental'], ['advanced', 'Advanced'], ['prob', 'Probability'], ['mm', 'Markets']];
+const MODES = [['mental', 'Mental'], ['advanced', 'Advanced'], ['prob', 'Probability'], ['mm', 'Market Making']];
 const OPS = [['add', 'Addition'], ['sub', 'Subtraction'], ['mul', 'Multiplication'], ['div', 'Division']];
 const MENTAL_DEFAULTS = { add: true, sub: true, mul: true, div: true, a1: 2, a2: 100, b1: 2, b2: 100, m1: 2, m2: 12, n1: 2, n2: 100, secs: 120 };
 const TIMES = [30, 60, 120, 300];
@@ -4680,7 +4710,7 @@ function marketHtml() {
   } else {
     body = `<div class="feedback" role="status"><b>It came to ${fmtNum(m.final)}</b></div><button class="next" data-act="mm-next">${mmg.round < mmg.rounds ? 'Next round' : 'See how you did'}</button>`;
   }
-  return `<section class="practice" aria-label="Markets">
+  return `<section class="practice" aria-label="Market Making">
     <div class="top"><span class="tally">Round ${mmg.round} of ${mmg.rounds}</span><span class="score"><span aria-hidden="true">Score</span><b>${mmg.score < 0 ? '−' + Math.abs(mmg.score) : mmg.score}</b><button class="quit" data-act="mm-quit" aria-label="End the game">End</button></span></div>
     <div class="pboard"><p class="pq">${esc(m.title)}</p><div class="chips">${chips}</div>${body}</div>
   </section>`;
@@ -4688,7 +4718,7 @@ function marketHtml() {
 function mmResultsHtml() {
   const r = lastResult;
   return `<section class="results">
-    <p class="over">Markets closed</p>
+    <p class="over">Market closed</p>
     <p class="final">${r.score < 0 ? '−' + Math.abs(r.score) : r.score}<small>points</small></p>
     ${r.newBest ? '<div class="newbest">New best!</div>' : ''}
     <div class="stats"><div><b>${r.best}</b><span>best</span></div><div><b>${r.quotes ? Math.round(100 * r.inside / r.quotes) + '%' : '–'}</b><span>of quotes around fair value</span></div><div><b>${r.inside ? fmtNum(r.widths / r.inside) : '–'}</b><span>average width when right</span></div></div>
@@ -5064,7 +5094,7 @@ window.SM = {
   ['mental', 'mental', 'Mental maths', '<p>How many sums can you answer before time runs out? Type each answer; a right one moves on by itself, so there’s no Enter.</p><p>Choose the operations, number ranges and time in Settings. Best scores only compare games played on the same settings.</p>'],
   ['advanced', 'advanced', 'Advanced maths', '<p>Fractions, decimals and percentages against the clock. Fractions don’t need to be in lowest terms.</p><p>On a phone, type / with the . key.</p>'],
   ['probability', 'prob', 'Probability', '<p>Counting and probability puzzles to do in your head, made fresh each time from 50 kinds of question. Answer with a whole number or a fraction, then see the working.</p><p>On a phone, type / with the . key.</p>'],
-  ['markets', 'mm', 'Markets', '<p>Quote a bid and an ask on something random, like the sum of four dice, then update your market as each part is revealed.</p><p>If fair value is inside your market you score up to 10, more for tighter markets. If it isn’t, a sharp trader takes the other side and you lose points.</p>'],
+  ['markets', 'mm', 'Market Making', '<p>Quote a bid and an ask on something random, like the sum of four dice, then update your market as each part is revealed.</p><p>If fair value is inside your market you score up to 10, more for tighter markets. If it isn’t, a sharp trader takes the other side and you lose points.</p>'],
 ].forEach(([id, mode, name, how]) => {
   GAMES[id] = { id, name, how, status: () => SM.status(mode), enter: () => SM.mount(mode, $('#stage')), draw: () => {}, leave: () => SM.unmount(), key: () => false, act: () => false };
 });

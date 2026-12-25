@@ -4,8 +4,8 @@ Daily puzzles, maths training and quick brain games, free and offline, on your i
 
 - **Today’s puzzles** (a new one each day, the same all day, with streaks and unlimited practice): Word, Bee, Equation, Chess, Globe, Sudoku, Code (crack the colour code) and Nonogram (picture logic).
 - **Maths** (from Speed Maths, with the same settings and scores): Mental maths, Advanced maths, Probability, and Estimathon (estimate with a range, scored for tightness, no clock).
-- **Trading**: **Trading floor** (a simulated exchange with four shares and an ETF, live order books, computer market makers and traders, news, volatility pauses, fees and rebates, and an end-of-day report), Scalper (60-second trading), Markets (make a market around a fair value) and Kelly (how much to bet on a 60% coin).
-- **Training** (best scores kept): Memory grid, Sequences, Triples, Colour clash, N-back, Minesweeper, 2048, the **Chess studio** (play nine bots from beginner to full-strength Stockfish, with hints, undo and a move-by-move review; works offline), and the **Puzzle shelf**: 16 logic puzzles from Simon Tatham’s collection (Bridges, Light Up, Tents, Loopy, Galaxies, Net, Unruly, Towers, Keen, Signpost, Range, Untangle, Pearl, Magnets, Dominosa and Singles), each in its own `puzzle-….html` file.
+- **Trading**: **Trading floor** (a simulated exchange with four shares and an ETF, live order books, computer market makers and traders, news, volatility pauses, fees and rebates, and an end-of-day report), Scalper (60-second trading), Market Making (make a market around a fair value) and Kelly (how much to bet on a 60% coin).
+- **Training** (best scores kept): Memory grid, Sequences, Triples, Colour clash, N-back, Minesweeper (right-click flags on a computer), 2048, the **Chess studio** (play nine bots from beginner to full-strength Stockfish, with hints, undo and a move-by-move review; works offline), and the **Puzzle shelf**: 16 logic puzzles from Simon Tatham’s collection (Bridges, Light Up, Tents, Loopy, Galaxies, Net, Unruly, Towers, Keen, Signpost, Range, Untangle, Pearl, Magnets, Dominosa and Singles), each in its own `puzzle-….html` file.
 
 ## Put it online
 
