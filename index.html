@@ -3210,15 +3210,21 @@ const ENGINE = (() => {
     return ready;
   }
   // One search at a time. Score is in centipawns for the side to move; mates are ±(100000 − moves).
-  function search(fen, { elo = 0, movetime = 0, depth = 0 } = {}) {
+  // With multipv > 1 it also returns the engine's top moves as lines: [{ move, score }], best first.
+  function search(fen, { elo = 0, movetime = 0, depth = 0, multipv = 1 } = {}) {
     const job = busy.then(() => boot()).then(() => new Promise(res => {
-      let score = 0;
+      let score = 0; const lines = {};
       cur = line => {
         if (line.startsWith('info') && line.includes(' score ') && !/ (lower|upper)bound/.test(line)) {
           const m = line.match(/ score (cp|mate) (-?\d+)/);
-          if (m) score = m[1] === 'cp' ? +m[2] : (+m[2] > 0 ? 100000 - +m[2] : -100000 - +m[2]);
-        } else if (line.startsWith('bestmove')) { cur = null; res({ move: line.split(' ')[1], score }); }
+          if (m) {
+            const v = m[1] === 'cp' ? +m[2] : (+m[2] > 0 ? 100000 - +m[2] : -100000 - +m[2]), k = +(line.match(/ multipv (\d+)/) || [0, 1])[1];
+            if (k === 1) score = v;
+            if (line.includes(' pv ')) lines[k] = { move: line.split(' pv ')[1].split(' ')[0], score: v };
+          }
+        } else if (line.startsWith('bestmove')) { cur = null; res({ move: line.split(' ')[1], score, lines: Object.keys(lines).sort((a, b) => a - b).map(k => lines[k]) }); }
       };
+      w.postMessage('setoption name MultiPV value ' + multipv);
       w.postMessage('setoption name UCI_LimitStrength value ' + (elo ? 'true' : 'false'));
       if (elo) w.postMessage('setoption name UCI_Elo value ' + elo);
       w.postMessage('position fen ' + fen);
@@ -3233,9 +3239,11 @@ GAMES.studio = (() => {
   const g = { id: 'studio', name: 'Chess studio', how: '<p>Play a full game against a bot. They range from Pip, who has just learned the moves, to Stockfish at full strength. Everything runs on this device, so it works without internet.</p><p>Tap a piece, then where it goes. <b>Hint</b> shows Stockfish’s choice, <b>Undo</b> takes back your last move, and an unfinished game is saved if you leave.</p><p>After the game, <b>Review</b> has Stockfish check every move: your accuracy, your inaccuracies, mistakes and blunders, and the better move each time.</p>' };
   const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
   const BOTS = [
-    { id: 'pip', name: 'Pip', rating: 400, line: 'Has just learned how the pieces move.', colour: '#6CA0DC' },
-    { id: 'bea', name: 'Bea', rating: 700, line: 'Grabs anything that isn’t defended. Sometimes even if it is.', colour: '#E8A33D' },
-    { id: 'cal', name: 'Cal', rating: 1000, line: 'Looks one move ahead before grabbing.', colour: '#4DAA7C' },
+    // Pip, Bea and Cal: the engine's top moves, picked with human-like randomness and the odd careless move.
+    // Measured in thousands of games against Stockfish's calibrated 1350 level (Dot), then Cal, then Bea.
+    { id: 'pip', name: 'Pip', rating: 400, human: { depth: 1, k: 12, temp: 210, blunder: 0.27 }, line: 'Knows the rules, but leaves pieces hanging and misses threats.', colour: '#6CA0DC' },
+    { id: 'bea', name: 'Bea', rating: 700, human: { depth: 1, k: 10, temp: 150, blunder: 0.15 }, line: 'Spots free pieces, but leaves plenty of her own en prise.', colour: '#E8A33D' },
+    { id: 'cal', name: 'Cal', rating: 1000, human: { depth: 2, k: 8, temp: 130, blunder: 0.11 }, line: 'Looks a move ahead and dodges simple traps; misses deeper tactics.', colour: '#4DAA7C' },
     { id: 'dot', name: 'Dot', rating: 1350, elo: 1350, time: 250, line: 'A solid club player.', colour: '#C0587E' },
     { id: 'ezra', name: 'Ezra', rating: 1600, elo: 1600, time: 350, line: 'Knows the openings and punishes loose pieces.', colour: '#7E6BC4' },
     { id: 'faye', name: 'Faye', rating: 1900, elo: 1900, time: 450, line: 'Strong tactics, patient endgames.', colour: '#3C8DAD' },
@@ -3250,7 +3258,23 @@ GAMES.studio = (() => {
   const stats = () => store.studioStats || (store.studioStats = {});
   const rec = id => stats()[id] || { w: 0, d: 0, l: 0 };
   g.status = () => { const beaten = BOTS.filter(b => rec(b.id).w > 0).pop(); return { text: beaten ? `Beat ${beaten.name}` : 'Play' }; };
-  /* ---------- the weaker bots, written by hand ---------- */
+  /* ---------- the beginner bots ---------- */
+  // Picks among the engine's top moves: the better the move, the likelier (temp in centipawns sets how fussy).
+  // Now and then (blunder) it plays a careless move instead: any legal move, with captures a bit likelier.
+  const PV = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  function pickHuman(lines, legal, h) {
+    const uci = m => m.from + m.to + (m.promotion || '');
+    if (Math.random() < h.blunder || !lines.length) {
+      const wt = legal.map(m => (m.captured ? 1 + PV[m.captured] : 1)); let r = Math.random() * wt.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < legal.length; i++) { r -= wt[i]; if (r <= 0) return uci(legal[i]); }
+      return uci(legal[legal.length - 1]);
+    }
+    const best = Math.max(...lines.map(l => l.score)), wt = lines.map(l => Math.exp(Math.max(-50, (Math.max(-3000, l.score) - best) / h.temp)));
+    let r = Math.random() * wt.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < lines.length; i++) { r -= wt[i]; if (r <= 0) return lines[i].move; }
+    return lines[0].move;
+  }
+  /* ---------- fallback when the engine can't load (offline before its first download) ---------- */
   const VAL = { p: 100, n: 300, b: 320, r: 500, q: 900, k: 0 };
   const CENTRE = { d4: 12, e4: 12, d5: 12, e5: 12, c3: 5, d3: 5, e3: 5, f3: 5, c6: 5, d6: 5, e6: 5, f6: 5, c4: 6, f4: 6, c5: 6, f5: 6 };
   function score(gm, col) {
@@ -3311,7 +3335,10 @@ GAMES.studio = (() => {
     thinking = true; hintMv = null; const my = ++token, fen = game.fen(), t0 = Date.now(); g.draw();
     let uci = null;
     try {
-      if (!bot.time) { await new Promise(r => setTimeout(r, 30)); const m = handBot(new Chess(fen), bot.id); uci = m.from + m.to + (m.promotion || ''); }
+      if (bot.human) {
+        try { const r = await ENGINE.search(fen, { depth: bot.human.depth, multipv: bot.human.k }); uci = pickHuman(r.lines, new Chess(fen).moves({ verbose: true }), bot.human); }
+        catch (e) { const m = handBot(new Chess(fen), bot.id); uci = m.from + m.to + (m.promotion || ''); }   // no engine yet: a simpler stand-in
+      }
       else uci = (await ENGINE.search(fen, { elo: bot.elo || 0, movetime: bot.time })).move;
     } catch (e) { if (my === token) { thinking = false; msg = 'The chess engine couldn’t start. Check your connection the first time, then try again.'; g.draw(); } return; }
     const wait = Math.max(0, (bot.time ? 350 : 600) - (Date.now() - t0));
