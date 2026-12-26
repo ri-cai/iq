@@ -38,6 +38,9 @@ After that you can delete the Speed Maths app and its repository if you like.
 ### How the chess bots' ratings were set
 Dot (1350) up to Hex (2600) use Stockfish's own calibrated strength setting. Stockfish can't play below 1320,
 so Pip (400), Bea (700) and Cal (1000) pick among the engine's top moves with human-like randomness and the odd careless move.
-Their settings were tuned by playing thousands of games with this app's own engine: Cal against Dot
-(scored 12.9%, about 1020), Bea against Cal (14.0% over 884 games, about 700) and Pip against Bea (13.9% over 782 games, about 390).
+Their settings were tuned by playing thousands of games with this app's own engine:
+- Cal against Dot: 14.9% over 151 games, so about 1050 (likely between 950 and 1120).
+- Bea against Cal: 14.0% over 884 games, about 315 below Cal, so about 730.
+- Pip against Bea: 13.9% over 782 games, about 315 below Bea, so about 415.
+Gus and Hex were also checked: their moves were no worse at the app's short thinking time than at five times longer.
 Ratings are on Stockfish's scale, so treat them as a guide rather than exact chess.com numbers.
