@@ -34,3 +34,10 @@ After that you can delete the Speed Maths app and its repository if you like.
 - Chess pieces: Noto Sans Symbols 2 (SIL Open Font License, see `OFL.txt`).
 - Chess studio engine: [Stockfish](https://github.com/official-stockfish/Stockfish) 19, lite single-threaded build by [Nathan Rugg’s stockfish.js](https://github.com/nmrugg/stockfish.js) (`stockfish-19-lite-single.js` and `.wasm`), GPL-3.0 (see `LICENSE-stockfish.txt`). Its source code is at those links.
 - Puzzle shelf: [Simon Tatham’s Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/), in Mike Edmunds’ HTML5 version, with jQuery; all MIT licence (see `LICENSE-puzzles.txt`).
+
+### How the chess bots' ratings were set
+Dot (1350) up to Hex (2600) use Stockfish's own calibrated strength setting. Stockfish can't play below 1320,
+so Pip (400), Bea (700) and Cal (1000) pick among the engine's top moves with human-like randomness and the odd careless move.
+Their settings were tuned by playing thousands of games with this app's own engine: Cal against Dot
+(scored 12.9%, about 1020), Bea against Cal (14.0% over 884 games, about 700) and Pip against Bea (13.9% over 782 games, about 390).
+Ratings are on Stockfish's scale, so treat them as a guide rather than exact chess.com numbers.
