@@ -566,6 +566,7 @@ span.cd-l:empty { background: var(--line); }
 .sm .answer.done { display: inline-block; min-width: 4ch; padding: 0 10px 2px; border-bottom: 3px solid var(--ink); color: var(--accent); font-weight: 750; font-size: clamp(32px, 9vw, 48px); text-align: center; }
 .sm .pans { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .sm .phint { margin: 0; color: var(--muted); font-size: 15px; }
+.sm .dothint { margin: 6px 0 0; color: var(--muted); font-size: 13px; text-align: center; } .sm .dothint[hidden] { display: none; } .sm .dothint b, .sm .phint b { font-size: 1.2em; }
 .sm .reveal { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 16px; font-weight: 700; }
 .sm .feedback { padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--good); }
 .sm .feedback.miss { border-left-color: var(--bad); }
@@ -5009,6 +5010,51 @@ const FAMILIES = [
     if (v === 'diffMonths') { const n = rint(2, 3), e = fmul(frac(12), fsubF(frac(1), frac(11 ** n, 12 ** n))); if (e.d > 1000) return this.make(); return { p: { v, n }, q: `${n} people each have a birthday in a random month. On average, how many different months are covered?`, ans: e, work: `Each month is covered with probability 1 − (11/12)^${n}; times 12: ${fstr(e)}.` }; }
     const n = rint(2, 3), e = fmul(frac(7), fsubF(frac(1), frac(6 ** n, 7 ** n))); return { p: { v, n }, q: `${n} people each name a random day of the week. On average, how many different days are named?`, ans: e, work: `Each day is named with probability 1 − (6/7)^${n}; times 7: ${fstr(e)}.` };
   } },
+  // ---------- more intuition problems ----------
+  { id: 'cSameColour', cat: 'cards', make() {
+    const v = pick(['cards', 'socks2col']);
+    if (v === 'cards') return { p: { v }, q: 'Cards are dealt one at a time from a shuffled standard pack until two cards of the same colour have appeared. What is the expected number of cards dealt?', ans: frac(128, 51), work: 'You need 2 cards if the first two match (25/51), otherwise 3, because the third must match one of them. 2 × 25/51 + 3 × 26/51 = 128/51.' };
+    const n = rint(3, 12); return { p: { v, n }, q: `A drawer has ${n} black and ${n} white socks, all loose. You take socks out in the dark one at a time. What is the expected number you take before you have two of the same colour?`, ans: fadd(fmul(frac(2), frac(n - 1, 2 * n - 1)), fmul(frac(3), frac(n, 2 * n - 1))), work: `Two socks match with probability ${n - 1}/${2 * n - 1}; otherwise the third always makes a pair. 2 × ${n - 1}/${2 * n - 1} + 3 × ${n}/${2 * n - 1} = ${fstr(fadd(fmul(frac(2), frac(n - 1, 2 * n - 1)), fmul(frac(3), frac(n, 2 * n - 1))))}.` };
+  } },
+  { id: 'bSocks3', cat: 'draws', make() {
+    const n = rint(3, 12);
+    return { p: { n }, q: `A drawer holds ${n} different pairs of socks, all mixed up. You take out three socks at random. What is the probability that at least two of them make a matching pair?`, ans: frac(3, 2 * n - 1), work: `No pair: the second avoids the first’s partner (${2 * n - 2}/${2 * n - 1}) and the third avoids both partners (${2 * n - 4}/${2 * n - 2}), giving ${2 * n - 4}/${2 * n - 1}. So a pair has probability 3/${2 * n - 1}.` };
+  } },
+  { id: 'qSantaPair', cat: 'cond', make() {
+    const n = rint(3, 12), [A, B] = two();
+    return { p: { n }, q: `${n} friends draw names from a hat for presents (they might draw their own). What is the probability that ${A} draws ${B}’s name and ${B} draws ${A}’s name?`, ans: frac(1, n * (n - 1)), work: `${A} draws ${B} with probability 1/${n}; then ${B} draws ${A} from the remaining ${n - 1} names: 1/${n} × 1/${n - 1} = 1/${n * (n - 1)}.` };
+  } },
+  { id: 'zLineUp', cat: 'classic', make() {
+    const n = rint(4, 30), v = pick(['front', 'beforeShortest', 'firstOfK']);
+    if (v === 'front') return { p: { n, v }, q: `${n} people of different heights line up in a random order. What is the probability that the tallest person is at the front?`, ans: frac(1, n), work: `The tallest is equally likely to be in any of the ${n} places: 1/${n}.` };
+    if (v === 'beforeShortest') return { p: { n, v }, q: `${n} people of different heights line up in a random order. What is the probability that the tallest is somewhere in front of the shortest?`, ans: frac(1, 2), work: 'Only the order of those two matters, and both orders are equally likely: 1/2, whatever the number of people.' };
+    const k = rint(2, Math.min(6, n)); return { p: { n, k, v }, q: `${n} runners finish a race in a random order. What is the probability that, of ${k} particular friends among them, a particular one (${pick(NAMES)}) finishes ahead of the other ${k - 1}?`, ans: frac(1, k), work: `Among those ${k}, each is equally likely to be first: 1/${k}. The other runners don’t matter.` };
+  } },
+  { id: 'qOlderBoy', cat: 'cond', make() {
+    const v = pick(['older', 'atLeast', 'named']);
+    if (v === 'older') return { p: { v }, q: 'A family has two children, and the older one is a boy. What is the probability that both are boys?', ans: frac(1, 2), work: 'The older child is settled, so it comes down to the younger one: 1/2. (Compare “at least one is a boy”, which gives 1/3.)' };
+    if (v === 'atLeast') return { p: { v }, q: 'A family has two children, and at least one is a girl. What is the probability that both are girls?', ans: frac(1, 3), work: 'Of GG, GB, BG (BB is ruled out), only GG works: 1/3.' };
+    return { p: { v }, q: 'A family has two children. You meet one of them at random and it is a boy. What is the probability that the other is also a boy?', ans: frac(1, 2), work: 'Meeting a random child is like learning about one particular child, so the other is a boy with probability 1/2.' };
+  } },
+  { id: 'qRoundPair', cat: 'cond', make() {
+    const n = rint(4, 15), v = pick(['round', 'row']), [A, B] = two();
+    return v === 'round' ? { p: { n, v }, q: `${n} people sit at random around a round table. What is the probability that ${A} and ${B} sit next to each other?`, ans: frac(2, n - 1), work: `Wherever ${A} sits, ${B} is equally likely to be in any of the other ${n - 1} seats, and 2 of them are next to ${A}: 2/${n - 1}.` } : { p: { n, v }, q: `${n} people sit in a row of ${n} seats at random. What is the probability that ${A} and ${B} sit next to each other?`, ans: frac(2, n), work: `${n - 1} neighbouring seat pairs × 2 orders, out of ${n} × ${n - 1} placements: 2/${n}.` };
+  } },
+  { id: 'eLiftStops', cat: 'ev', make() {
+    const k = pick([2, 3, 4, 5, 10]), n = k === 10 ? 2 : rint(2, 3), e = fmul(frac(k), fsubF(frac(1), frac((k - 1) ** n, k ** n)));
+    return { p: { k, n }, q: `${n} people get into a lift on the ground floor, and each presses a button for one of ${k} floors at random. On average, how many different floors does the lift stop at?`, ans: e, work: `Each floor gets a stop with probability 1 − (${k - 1}/${k})^${n}; add over the ${k} floors: ${fstr(e)}.` };
+  } },
+  { id: 'eFlipsMatch', cat: 'ev', make() {
+    const v = pick(['twoSame', 'bothFaces', 'firstTail']);
+    if (v === 'twoSame') return { p: { v }, q: 'A fair coin is tossed until two tosses in a row are the same. What is the expected number of tosses?', ans: frac(3), work: 'After the first toss, each new toss matches the one before with probability 1/2, so on average 2 more tosses: 1 + 2 = 3.' };
+    if (v === 'bothFaces') return { p: { v }, q: 'A fair coin is tossed until both a head and a tail have appeared. What is the expected number of tosses?', ans: frac(3), work: 'The first toss is one face; then you wait for the other face, which takes 2 tosses on average: 1 + 2 = 3.' };
+    return { p: { v }, q: 'A fair coin is tossed until the first tail. On average, how many heads come before it?', ans: frac(1), work: 'The number of tosses up to the first tail averages 2, and one of those is the tail itself, so 1 head on average.' };
+  } },
+  { id: 'dSumProduct', cat: 'dice', make() {
+    const v = pick(['sumBigger', 'productBigger', 'equal']), cnt = f => { let c = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (f(a, b)) c++; return c; };
+    const c = { sumBigger: cnt((a, b) => a + b > a * b), productBigger: cnt((a, b) => a * b > a + b), equal: cnt((a, b) => a * b === a + b) }[v];
+    return { p: { v }, q: `Two fair dice are rolled. What is the probability that ${{ sumBigger: 'their sum is bigger than their product', productBigger: 'their product is bigger than their sum', equal: 'their sum equals their product' }[v]}?`, ans: frac(c, 36), work: { sumBigger: 'The sum beats the product only when a 1 is rolled: 11 of the 36 outcomes.', productBigger: 'With no 1 rolled the product wins, except (2, 2) where they are equal: 25 − 1 = 24 of 36.', equal: 'Only (2, 2): 2 + 2 = 2 × 2. So 1/36.' }[v] };
+  } },
 ];
 /* ---------- many more question families: answers are counted exactly wherever possible ---------- */
 const fsum = a => a.reduce((x, y) => x + y, 0);
@@ -5563,16 +5609,22 @@ function makeMental(last) {
 }
 
 /* ---------- answers ---------- */
-// The phone's number pad has a "." but no "/", so in fraction answers "." types "/".
+// The phone's number pad has a "." but no "/": one dot is a decimal point, two dots in a row make a fraction line (2..3 = 2/3).
 function cleanTyped(raw, kind) {
   let v = String(raw);
   if (kind === 'int') return v.replace(/\D/g, '').slice(0, 9);
-  const sep = kind === 'frac' ? '/' : '.';
-  v = kind === 'frac' ? v.replace(/[.,]/g, '/') : v.replace(/,/g, '.');
-  v = v.replace(kind === 'frac' ? /[^\d/]/g : /[^\d.]/g, '');
-  const i = v.indexOf(sep);
-  if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).split(sep).join('');
+  v = v.replace(/,/g, '.').replace(/\.\./g, '/').replace(/[^\d./]/g, '');
+  const s = v.indexOf('/');
+  if (s >= 0) v = v.slice(0, s).replace(/\./g, '') + '/' + v.slice(s + 1).replace(/[./]/g, '');   // a fraction: whole numbers either side
+  else { const d = v.indexOf('.'); if (d >= 0) v = v.slice(0, d + 1) + v.slice(d + 1).replace(/\./g, ''); }
   return v.slice(0, 12);
+}
+// An answer typed as a whole number, a decimal or a fraction, compared exactly with the fraction f.
+function numEquals(v, f) {
+  let m = /^(\d+)\/(\d+)$/.exec(v); if (m) { const b = +m[2]; return b > 0 && +m[1] * f.d === f.n * b; }
+  m = /^(\d*)\.(\d+)$/.exec(v) || /^(\d+)$/.exec(v); if (!m) return false;
+  const digits = m[2] || '', a = Number((m[1] || '0') + digits), b = 10 ** digits.length;
+  return Number.isSafeInteger(a) && a * f.d === f.n * b;
 }
 function fracEquals(v, f) {
   const m = /^(\d+)(?:\/(\d+))?$/.exec(v);
@@ -5614,7 +5666,7 @@ function homeHtml() {
     settings = OPS.map(([k, name]) => toggleRow(name, s[k], 'toggle', k, subs[k])).join('') + timeRow(s.secs, 'secs');
   } else if (mode === 'advanced') {
     const s = S().advanced;
-    lede = `Fractions, decimals and percentages, as many as you can in ${secsWords(s.secs)}. Fractions don’t need to be in lowest terms. On a phone, type / with the . key.`;
+    lede = `Fractions, decimals and percentages, as many as you can in ${secsWords(s.secs)}. Fractions don’t need to be in lowest terms. Type <b>.</b> for a decimal point and <b>..</b> for a fraction line (2..3 = 2/3).`;
     extra = scoresHtml(mode);
     settings = ADV_TYPES.map(([k, name]) => toggleRow(name, s[k], 'atoggle', k, '')).join('')
       + toggleRow('Thirds, sevenths and others', s.recur, 'atoggle', 'recur', 'Fractions that never end, with answers rounded as the question says')
@@ -5648,6 +5700,7 @@ function gameHtml() {
       <div class="problem" id="problem" aria-live="polite">${esc(p.text)}</div>
       <p class="ask" id="ask"${p.ask ? '' : ' hidden'}>${esc(p.ask)}</p>
       <div class="answer-wrap answer-row"><input class="answer" id="answer" type="text" inputmode="${inputMode(p.kind)}"${p.kind === 'int' ? ' pattern="[0-9]*"' : ''} maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="${esc(game.typed)}"><span class="suffix" id="suffix"${p.kind === 'pct' ? '' : ' hidden'}>%</span><span class="tick" id="tick" aria-hidden="true">✓</span></div>
+      <p class="dothint" id="dothint"${p.kind === 'frac' || p.kind === 'dec' ? '' : ' hidden'}>Type <b>.</b> for a decimal point, <b>..</b> for a fraction line (2..3 = 2/3)</p>
       <p class="hint" id="hint" hidden>Tap anywhere to bring the keyboard back</p>
     </div>
   </section>${game.paused ? '<div class="paused"><button data-act="resume">Paused. Tap to carry on</button></div>' : ''}`;
@@ -5663,7 +5716,7 @@ function practiceHtml() {
         ? `<input class="answer small" id="answer" type="text" inputmode="decimal" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="${esc(prac.typed)}">`
         : `<span class="answer done${prac.state === 'right' ? '' : prac.typed ? ' was' : ' blank'}" aria-label="${prac.state === 'right' ? 'Your answer' : prac.typed ? 'Your answer, which was not right' : 'No answer given'}">${esc(prac.state === 'right' ? prac.typed : prac.typed || '–')}</span>`}</div>
       ${asking
-        ? `<p class="phint">Answer with a whole number or a fraction (on a phone, type / with the . key). A right answer is marked as you type; press return to check a wrong one.</p><button class="reveal" data-act="reveal">Show answer</button><p class="hint" id="hint" hidden>Tap anywhere to bring the keyboard back</p>`
+        ? `<p class="phint">Answer with a whole number, a decimal or a fraction. Type <b>.</b> for a decimal point and <b>..</b> for a fraction line (2..3 = 2/3). A right answer is marked as you type; press return to check a wrong one.</p><button class="reveal" data-act="reveal">Show answer</button><p class="hint" id="hint" hidden>Tap anywhere to bring the keyboard back</p>`
         : `<div class="feedback${prac.state === 'right' ? '' : ' miss'}" role="status"><b>${prac.state === 'right' ? 'Right!' : (prac.typed ? 'Not quite. ' : '') + 'The answer is ' + esc(fstr(p.ans))}</b><p>${esc(p.work)}</p></div><button class="next" data-act="pnext">Next question</button>`}
     </div>
   </section>`;
@@ -5823,6 +5876,7 @@ function showProblem() {
   fitProblem();
   if (ask) { ask.textContent = p.ask; ask.hidden = !p.ask; }
   if (suf) suf.hidden = p.kind !== 'pct';
+  const dh = document.getElementById('dothint'); if (dh) dh.hidden = !(p.kind === 'frac' || p.kind === 'dec');
   if (inp && inp.getAttribute('inputmode') !== inputMode(p.kind)) inp.setAttribute('inputmode', inputMode(p.kind));
 }
 function typedTimed(raw) {
@@ -5887,7 +5941,7 @@ function typedPractice(raw) {
   const inp = answerBox(), v = cleanTyped(raw, 'frac');
   prac.typed = v;
   if (inp && inp.value !== v) inp.value = v;
-  if (v && fracEquals(v, prac.puzzle.ans)) {
+  if (v && numEquals(v, prac.puzzle.ans)) {
     prac.state = 'right'; prac.right++; prac.seen++; prac.streak++;
     store.probStats.right++; store.probStats.seen++; save();
     render();
