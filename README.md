@@ -52,3 +52,5 @@ Their settings were tuned by playing thousands of games with this app's own engi
 - Pip against Bea: 13.9% over 782 games, about 315 below Bea, so about 415.
 Gus and Hex were also checked: their moves were no worse at the app's short thinking time than at five times longer.
 Ratings are on Stockfish's scale, so treat them as a guide rather than exact chess.com numbers.
+
+The probability trainer has 201 question families across its ten topics, each a different problem. 15 of them present core ideas (binomial counts, "at least one", waiting for a first success, sampling without replacement, birthday-style matches, collecting every type, nobody getting their own, base-rate errors, fair random walks, races between events, drawing straws, arriving at a random time, keeping the better of two, Monty Hall and linearity of expectation) in many different everyday situations, so the skill is spotting what kind of problem it is. Every family was checked against enumeration or simulation. The app avoids any question type you have had in roughly your last 40 questions, and remembers past questions between visits.

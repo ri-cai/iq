@@ -561,6 +561,8 @@ span.cd-l:empty { background: var(--line); }
 .sm .pboard { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 2px 20px; }
 .sm .pq { margin: 0; font-size: clamp(19px, 5vw, 23px); font-weight: 550; line-height: 1.4; }
 .sm .answer.small { width: 6.5ch; font-size: clamp(32px, 9vw, 48px); }
+.sm .answer.done.was { color: var(--muted, #8a8f98); text-decoration: line-through; text-decoration-thickness: 3px; }
+.sm .answer.done.blank { color: var(--muted, #8a8f98); }
 .sm .answer.done { display: inline-block; min-width: 4ch; padding: 0 10px 2px; border-bottom: 3px solid var(--ink); color: var(--accent); font-weight: 750; font-size: clamp(32px, 9vw, 48px); text-align: center; }
 .sm .pans { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .sm .phint { margin: 0; color: var(--muted); font-size: 15px; }
@@ -4139,6 +4141,7 @@ const PUZZLE_CATS = [['dice', 'Dice and coins'], ['cards', 'Cards'], ['draws', '
 const FRAC_WORDS = { '1/1': 'all', '1/2': 'half', '3/4': '3 in 4', '4/5': '4 in 5', '9/10': '9 in 10', '1/4': '1 in 4', '1/5': '1 in 5', '1/10': '1 in 10', '1/20': '1 in 20', '1/50': '1 in 50', '1/100': '1 in 100' };
 const fw = ([a, b]) => FRAC_WORDS[a + '/' + b];
 
+
 const FAMILIES = [
   // ---------- dice and coins ----------
   { id: 'diceSum', cat: 'dice', make() {
@@ -4264,7 +4267,7 @@ const FAMILIES = [
   { id: 'sweets', cat: 'count', make() {
     const n = rint(4, 9), v = pick(['any', 'atLeast1']), [a] = two();
     if (v === 'any') return { p: { v, n }, q: `${a} shares ${n} identical sweets between 3 children. Some children can get none. In how many ways can this be done?`, ans: frac(choose(n + 2, 2)),
-      work: `Stars and bars: ${n} sweets and 2 dividers, C(${n + 2}, 2) = ${choose(n + 2, 2)}.` };
+      work: `Line up the ${n} sweets and 2 dividers: ${n + 2} symbols. Choosing which 2 are dividers fixes every share, so C(${n + 2}, 2) = ${choose(n + 2, 2)}. Choosing 2 of the ${n + 1} gaps would give only C(${n + 1}, 2) = ${choose(n + 1, 2)}: it misses the ${n + 1} ways both dividers share a gap, where a child gets none.` };
     return { p: { v, n }, q: `${a} shares ${n} identical sweets between 3 children so that each child gets at least one. In how many ways can this be done?`, ans: frac(choose(n - 1, 2)),
       work: `Choose 2 of the ${n - 1} gaps between the sweets: C(${n - 1}, 2) = ${choose(n - 1, 2)}.` };
   } },
@@ -4580,6 +4583,431 @@ const FAMILIES = [
         work: `Sunny then sunny: (1 − ${as})² = ${fstr(frac((a1 - a0) ** 2, a1 * a1))}; or rainy then sunny: ${as} × ${bs} = ${fstr(frac(a0 * b0, a1 * b1))}. Together: ${fstr(ans)}.` }; }
     return { p: { v, a: [a0, a1], b: [b0, b1] }, q: `${intro} When a rainy spell starts, how many days does it last on average, counting the first?`, ans: frac(b1, b0),
       work: `Each rainy day ends the spell with probability ${bs}, so it lasts 1 ÷ ${bs} = ${fstr(frac(b1, b0))} days on average.` };
+  } },
+  // ======================= more question types (each a different problem) =======================
+  // ---------- dice and coins ----------
+  { id: 'dOrderRolls', cat: 'dice', make() {
+    const v = pick(['up3', 'nondec3', 'up2']);
+    if (v === 'up3') return { p: { v }, q: 'Three fair dice are rolled one after another. What is the probability that each number is bigger than the one before?', ans: frac(20, 216), work: 'Any 3 different numbers can be arranged in exactly one increasing order: C(6, 3) = 20 of the 216 outcomes, so 20/216 = 5/54.' };
+    if (v === 'nondec3') return { p: { v }, q: 'Three fair dice are rolled one after another. What is the probability that no number is smaller than the one before?', ans: frac(56, 216), work: 'Choosing 3 numbers from 6 with repeats allowed, there is one non-decreasing order for each choice: C(8, 3) = 56. So 56/216 = 7/27.' };
+    return { p: { v }, q: 'Two fair dice are rolled one after the other. What is the probability that the second is bigger than the first?', ans: frac(15, 36), work: 'They are equal with probability 6/36; otherwise either is bigger, half the time each: (1 − 1/6)/2 = 5/12.' };
+  } },
+  { id: 'dParity', cat: 'dice', make() {
+    const n = rint(2, 5), v = pick(['prodEven', 'sumEven', 'prodThree', 'prodOdd']);
+    if (v === 'prodEven') return { p: { n, v }, q: `${n} fair dice are rolled and the numbers are multiplied. What is the probability that the product is even?`, ans: fsubF(frac(1), frac(1, 2 ** n)), work: `The product is odd only if every die is odd: (1/2)^${n}. So 1 − 1/${2 ** n} = ${fstr(fsubF(frac(1), frac(1, 2 ** n)))}.` };
+    if (v === 'prodOdd') return { p: { n, v }, q: `${n} fair dice are rolled and the numbers are multiplied. What is the probability that the product is odd?`, ans: frac(1, 2 ** n), work: `Every die must be odd: (1/2)^${n} = 1/${2 ** n}.` };
+    if (v === 'sumEven') return { p: { n, v }, q: `${n} fair dice are rolled. What is the probability that the total is even?`, ans: frac(1, 2), work: 'Whatever the other dice show, the last die makes the total even with probability exactly 1/2 (three of its six faces do).' };
+    const a = frac(3 ** n - 2 ** n, 3 ** n); return { p: { n, v }, q: `${n} fair dice are rolled and the numbers are multiplied. What is the probability that the product is a multiple of 3?`, ans: a, work: `It fails only if no die shows 3 or 6: (2/3)^${n}. So 1 − ${2 ** n}/${3 ** n} = ${fstr(a)}.` };
+  } },
+  { id: 'dRace', cat: 'dice', make() {
+    const v = pick(['sixOdd', 'oneSix', 'sevenSix', 'evenFive', 'doubleSeven']);
+    const T = { sixOdd: ['A fair die is rolled again and again. What is the probability that a 6 comes up before any odd number?', frac(1, 4), 'Only rolls of 6 or an odd number matter: 1 + 3 = 4 equally likely faces, and 1 of them is a 6.'], oneSix: ['A fair die is rolled again and again. What is the probability that a 1 comes up before a 6?', frac(1, 2), 'Ignore every other face: 1 and 6 are equally likely to come first.'], sevenSix: ['Two fair dice are rolled again and again. What is the probability that a total of 7 comes up before a total of 6?', frac(6, 11), 'A 7 has 6 ways and a 6 has 5 ways; only those rolls matter: 6/(6 + 5) = 6/11.'], evenFive: ['A fair die is rolled again and again. What is the probability that an even number comes up before a 5?', frac(3, 4), 'Only the 3 even faces and the 5 matter: 3/4.'], doubleSeven: ['Two fair dice are rolled again and again. What is the probability that a double comes up before a total of 7?', frac(1, 2), 'Doubles have 6 ways and a total of 7 has 6 ways, so they are equally likely to come first.'] }[v];
+    return { p: { v }, q: T[0], ans: T[1], work: T[2] };
+  } },
+  { id: 'dEvenWait', cat: 'dice', make() {
+    const [what, p] = pick([['a fair coin is tossed until the first head', frac(1, 2)], ['a fair die is rolled until the first 6', frac(1, 6)], ['a fair die is rolled until the first even number', frac(1, 2)], ['a fair die is rolled until the first 1 or 2', frac(1, 3)], ['a spinner with 4 equal sections is spun until it lands on red (one section)', frac(1, 4)]]);
+    const q1 = fsubF(frac(1), p), a = fdiv(q1, fadd(frac(1), q1));
+    return { p: { what }, q: `Suppose ${what}. What is the probability that it takes an even number of tries?`, ans: a, work: `Each pair of failures-then-chances repeats, so P(even) = q/(1 + q) with q = ${fstr(q1)}: ${fstr(a)}.` };
+  } },
+  { id: 'dEqualHT', cat: 'dice', make() {
+    const n = rint(1, 4), a = frac(choose(2 * n, n), 4 ** n);
+    return { p: { n }, q: `A fair coin is tossed ${2 * n} times. What is the probability of exactly as many heads as tails?`, ans: a, work: `C(${2 * n}, ${n}) = ${choose(2 * n, n)} of the ${4 ** n} outcomes: ${fstr(a)}.` };
+  } },
+  { id: 'dOneMoreCoin', cat: 'dice', make() {
+    const n = rint(2, 9), [A, B] = two();
+    return { p: { n }, q: `${A} tosses ${n + 1} fair coins and ${B} tosses ${n}. What is the probability that ${A} gets more heads than ${B}?`, ans: frac(1, 2), work: `Compare ${n} coins each: either ${A} is ahead, ${B} is ahead or they tie. ${A}'s extra coin decides a tie, and by symmetry the answer is exactly 1/2.` };
+  } },
+  { id: 'dTotals', cat: 'dice', make() {
+    const v = pick(['m3', 'm4', 'm5', 'prime', 'square', 'between']);
+    const cnt = f => { let c = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (f(a + b)) c++; return c; };
+    const [desc, f] = { m3: ['a multiple of 3', s => s % 3 === 0], m4: ['a multiple of 4', s => s % 4 === 0], m5: ['a multiple of 5', s => s % 5 === 0], prime: ['a prime number', s => [2, 3, 5, 7, 11].includes(s)], square: ['a square number', s => [4, 9].includes(s)], between: ['between 5 and 9 (inclusive)', s => s >= 5 && s <= 9] }[v], c = cnt(f);
+    return { p: { v }, q: `Two fair dice are rolled. What is the probability that the total is ${desc}?`, ans: frac(c, 36), work: `Count the pairs: ${c} of the 36 outcomes, so ${fstr(frac(c, 36))}.` };
+  } },
+  // ---------- cards ----------
+  { id: 'cAlternate', cat: 'cards', make() {
+    return { p: {}, q: 'Three cards are dealt from a shuffled standard pack. What is the probability that the colours alternate (red-black-red or black-red-black)?', ans: frac(13, 51), work: 'Red-black-red: 26/52 × 26/51 × 25/50 = 13/102. Black-red-black is the same, so 26/102 = 13/51.' };
+  } },
+  { id: 'cAceKing', cat: 'cards', make() {
+    const v = pick(['ordered', 'either', 'firstTwoSame']);
+    if (v === 'ordered') return { p: { v }, q: 'Two cards are dealt from a shuffled standard pack. What is the probability that the first is an ace and the second is a king?', ans: frac(4 * 4, 52 * 51), work: '4/52 × 4/51 = 16/2652 = 4/663.' };
+    if (v === 'either') return { p: { v }, q: 'Two cards are dealt from a shuffled standard pack. What is the probability of getting one ace and one king, in either order?', ans: frac(2 * 16, 52 * 51), work: 'Ace then king or king then ace: 2 × (4/52 × 4/51) = 8/663.' };
+    return { p: { v }, q: 'Two cards are dealt from a shuffled standard pack. What is the probability that they are the same suit?', ans: frac(12, 51), work: 'Whatever the first card is, 12 of the remaining 51 match its suit: 12/51 = 4/17.' };
+  } },
+  { id: 'cTopBottom', cat: 'cards', make() {
+    const v = pick(['aces', 'redBlack', 'sameSuit', 'sameRank']);
+    const T = { aces: ['both aces', frac(12, 2652), 'Top: 4/52, bottom: 3/51. 12/2652 = 1/221.'], redBlack: ['red on top and black on the bottom', frac(26 * 26, 52 * 51), '26/52 × 26/51 = 13/51.'], sameSuit: ['the same suit', frac(12, 51), 'Fix the top card; 12 of the other 51 cards share its suit: 12/51 = 4/17.'], sameRank: ['the same rank', frac(3, 51), 'Fix the top card; 3 of the other 51 share its rank: 3/51 = 1/17.'] }[v];
+    return { p: { v }, q: `A standard pack is shuffled. What is the probability that the top card and the bottom card are ${T[0]}?`, ans: T[1], work: T[2] };
+  } },
+  { id: 'cHigher', cat: 'cards', make() {
+    const v = pick(['higher', 'same', 'notLower']);
+    const a = { higher: frac(8, 17), same: frac(1, 17), notLower: frac(9, 17) }[v];
+    return { p: { v }, q: `Two cards are dealt from a shuffled standard pack (aces count high). What is the probability that the second card ${{ higher: 'has a higher rank than the first', same: 'has the same rank as the first', notLower: 'is not lower in rank than the first' }[v]}?`, ans: a, work: 'Same rank: 3/51 = 1/17. Otherwise higher and lower are equally likely: (1 − 1/17)/2 = 8/17 each.' };
+  } },
+  { id: 'cSuits3', cat: 'cards', make() {
+    const v = pick(['allDiff', 'twoSame']);
+    return v === 'allDiff' ? { p: { v }, q: 'Three cards are dealt from a shuffled standard pack. What is the probability that they are all different suits?', ans: frac(39 * 26, 51 * 50), work: 'The second must avoid the first suit: 39/51; the third must avoid both: 26/50. 39/51 × 26/50 = 169/425.' } : { p: { v }, q: 'Three cards are dealt from a shuffled standard pack. What is the probability that exactly two of them share a suit?', ans: fsubF(fsubF(frac(1), frac(39 * 26, 51 * 50)), frac(12 * 11, 51 * 50)), work: 'All different: 169/425. All the same: 12/51 × 11/50 = 22/425. The rest: 1 − 169/425 − 22/425 = 234/425.' };
+  } },
+  { id: 'cPositions', cat: 'cards', make() {
+    const v = pick(['topK', 'together', 'expHeart', 'expBlack']);
+    if (v === 'topK') { const k = pick([4, 13, 26, 39, 10]); return { p: { v, k }, q: `A standard pack is shuffled. What is the probability that the ace of spades is somewhere in the top ${k} cards?`, ans: frac(k, 52), work: `It is equally likely to be in any of the 52 places: ${k}/52 = ${fstr(frac(k, 52))}.` }; }
+    if (v === 'together') return { p: { v }, q: 'A standard pack is shuffled. What is the probability that the ace of spades and the king of spades end up next to each other?', ans: frac(1, 26), work: 'There are 51 pairs of neighbouring positions and 2 orders for the two cards, out of 52 × 51 equally likely placements: 102/2652 = 1/26.' };
+    if (v === 'expHeart') return { p: { v }, q: 'Cards are turned over one at a time from a shuffled standard pack. What is the expected position of the first heart?', ans: frac(53, 14), work: 'The 13 hearts split the 39 others into 14 gaps of 39/14 on average, so the first heart is at 39/14 + 1 = 53/14.' };
+    return { p: { v }, q: 'Cards are turned over one at a time from a shuffled standard pack. On average, how many red cards come before the first black one?', ans: frac(26, 27), work: 'Each red card comes before all 26 blacks with probability 1/27; 26 × 1/27 = 26/27.' };
+  } },
+  // ---------- drawing from a bag ----------
+  { id: 'bDiffColours', cat: 'draws', make() {
+    const r = rint(2, 5), g = rint(2, 5), b = rint(1, 4), n = r + g + b, same = choose(r, 2) + choose(g, 2) + choose(b, 2), v = pick(['diff', 'same']);
+    const a = v === 'diff' ? frac(choose(n, 2) - same, choose(n, 2)) : frac(same, choose(n, 2));
+    return { p: { r, g, b, v }, q: `A bag holds ${r} red, ${g} green and ${b} blue counters. Two are taken out without replacement. What is the probability that they are ${v === 'diff' ? 'different colours' : 'the same colour'}?`, ans: a, work: `Same colour: C(${r},2) + C(${g},2) + C(${b},2) = ${same} of the C(${n},2) = ${choose(n, 2)} pairs. ${v === 'diff' ? `Different: 1 − ${same}/${choose(n, 2)}` : ''} = ${fstr(a)}.` };
+  } },
+  { id: 'bPickBag', cat: 'draws', make() {
+    const r1 = rint(1, 5), b1 = rint(1, 5), r2 = rint(1, 6), b2 = rint(1, 6), a = fadd(fmul(frac(1, 2), frac(r1, r1 + b1)), fmul(frac(1, 2), frac(r2, r2 + b2)));
+    return { p: { r1, b1, r2, b2 }, q: `Bag A has ${r1} red and ${b1} blue marbles; bag B has ${r2} red and ${b2} blue. A fair coin decides which bag to use, then one marble is drawn. What is the probability that it is red?`, ans: a, work: `Average the two bags: ½ × ${r1}/${r1 + b1} + ½ × ${r2}/${r2 + b2} = ${fstr(a)}. (Not the same as pooling all the marbles.)` };
+  } },
+  { id: 'bNumbered', cat: 'draws', make() {
+    const n = rint(5, 12), v = pick(['sumEven', 'consec', 'prodOdd', 'bothBig']), N = choose(n, 2), odd = Math.ceil(n / 2), even = Math.floor(n / 2);
+    if (v === 'sumEven') { const a = frac(choose(odd, 2) + choose(even, 2), N); return { p: { n, v }, q: `Balls numbered 1 to ${n} are in a bag. Two are drawn without replacement. What is the probability that their sum is even?`, ans: a, work: `Both odd or both even: C(${odd},2) + C(${even},2) = ${choose(odd, 2) + choose(even, 2)} of ${N}: ${fstr(a)}.` }; }
+    if (v === 'consec') return { p: { n, v }, q: `Balls numbered 1 to ${n} are in a bag. Two are drawn. What is the probability that they are consecutive numbers?`, ans: frac(n - 1, N), work: `${n - 1} consecutive pairs out of C(${n},2) = ${N}: ${fstr(frac(n - 1, N))} (which is 2/${n}).` };
+    if (v === 'prodOdd') return { p: { n, v }, q: `Balls numbered 1 to ${n} are in a bag. Two are drawn. What is the probability that their product is odd?`, ans: frac(choose(odd, 2), N), work: `Both must be odd: C(${odd},2) = ${choose(odd, 2)} of ${N}: ${fstr(frac(choose(odd, 2), N))}.` };
+    const k = rint(2, n - 2); return { p: { n, v, k }, q: `Balls numbered 1 to ${n} are in a bag. Two are drawn. What is the probability that both numbers are bigger than ${k}?`, ans: frac(choose(n - k, 2), N), work: `C(${n - k},2) = ${choose(n - k, 2)} of ${N}: ${fstr(frac(choose(n - k, 2), N))}.` };
+  } },
+  { id: 'bThreeColours3', cat: 'draws', make() {
+    const r = rint(3, 6), g = rint(3, 6), b = rint(3, 5), n = r + g + b, v = pick(['allSame', 'allDiff']);
+    const a = v === 'allSame' ? frac(choose(r, 3) + choose(g, 3) + choose(b, 3), choose(n, 3)) : frac(r * g * b, choose(n, 3));
+    return { p: { r, g, b, v }, q: `A box has ${r} red, ${g} green and ${b} blue pens. Three are taken out without replacement. What is the probability that they are ${v === 'allSame' ? 'all the same colour' : 'all different colours'}?`, ans: a, work: v === 'allSame' ? `C(${r},3) + C(${g},3) + C(${b},3) = ${choose(r, 3) + choose(g, 3) + choose(b, 3)} of C(${n},3) = ${choose(n, 3)}: ${fstr(a)}.` : `${r} × ${g} × ${b} = ${r * g * b} of C(${n},3) = ${choose(n, 3)}: ${fstr(a)}.` };
+  } },
+  { id: 'bIgnoreGreen', cat: 'draws', make() {
+    const r = rint(1, 6), b = rint(1, 6), g = rint(2, 9);
+    return { p: { r, b, g }, q: `A bag holds ${r} red, ${b} blue and ${g} green balls. Balls are drawn with replacement until a red or blue one appears. What is the probability that it is red?`, ans: frac(r, r + b), work: `Green draws change nothing; only red versus blue matters: ${r}/${r + b}.` };
+  } },
+  { id: 'bBothReds', cat: 'draws', make() {
+    const n = rint(4, 12);
+    return { p: { n }, q: `A bag has ${n} balls, exactly 2 of them red. They are drawn one at a time without replacement. On average, how many draws does it take to get both red balls out?`, ans: frac(2 * (n + 1), 3), work: `The later red ball's position is the larger of two random places; on average it is 2(${n} + 1)/3 = ${fstr(frac(2 * (n + 1), 3))}.` };
+  } },
+  // ---------- counting ----------
+  { id: 'kTournament', cat: 'count', make() {
+    const n = rint(4, 16), v = pick(['once', 'twice', 'knockout', 'groups']);
+    if (v === 'once') return { p: { n, v }, q: `In a league, each of ${n} teams plays every other team once. How many matches are played?`, ans: frac(choose(n, 2)), work: `One match per pair: C(${n}, 2) = ${choose(n, 2)}.` };
+    if (v === 'twice') return { p: { n, v }, q: `In a league, each of ${n} teams plays every other team twice (home and away). How many matches are played?`, ans: frac(n * (n - 1)), work: `Each team hosts every other team once: ${n} × ${n - 1} = ${n * (n - 1)}.` };
+    if (v === 'knockout') { const m = rint(5, 64); return { p: { m, v }, q: `${m} players enter a knockout tournament (losers are out; byes are allowed). How many matches are needed to find the winner?`, ans: frac(m - 1), work: `Every match knocks out exactly one player, and ${m - 1} players must be knocked out: ${m - 1} matches.` }; }
+    const g = pick([2, 3, 4]), s = pick([3, 4, 5]); return { p: { g, s, v }, q: `${g * s} teams are split into ${g} groups of ${s}, and each team plays every other team in its group once. How many matches is that?`, ans: frac(g * choose(s, 2)), work: `${g} groups × C(${s}, 2) = ${g} × ${choose(s, 2)} = ${g * choose(s, 2)}.` };
+  } },
+  { id: 'kRegions', cat: 'count', make() {
+    const n = rint(2, 9), v = pick(['lines', 'points', 'circles']);
+    if (v === 'lines') return { p: { n, v }, q: `${n} straight lines are drawn on a page so that no two are parallel and no three meet at a point. Into how many regions do they split the page?`, ans: frac((n * (n + 1)) / 2 + 1), work: `Each new line crosses all the earlier ones and adds one more region than its number: 1 + 1 + 2 + … + ${n} = ${(n * (n + 1)) / 2 + 1}.` };
+    if (v === 'points') return { p: { n, v }, q: `${n} straight lines are drawn so that no two are parallel and no three meet at a point. How many crossing points are there?`, ans: frac(choose(n, 2)), work: `Every pair of lines crosses once: C(${n}, 2) = ${choose(n, 2)}.` };
+    return { p: { n, v }, q: `${n} circles are drawn on a page. What is the largest number of regions they can split the page into (counting the outside)?`, ans: frac(n * n - n + 2), work: `Each new circle can cross each earlier one twice, adding 2(k − 1) regions: n² − n + 2 = ${n * n - n + 2}.` };
+  } },
+  { id: 'kChordTrap', cat: 'count', make() {
+    const n = rint(2, 7), R = [0, 1, 2, 4, 8, 16, 31, 57][n];
+    return { p: { n }, q: `${n} points are placed on a circle and every pair is joined by a straight line, with no three lines meeting at one point inside. Into how many regions is the circle divided?`, ans: frac(R), work: `1, 2, 4, 8, 16 looks like doubling, but it breaks: the count is 1 + C(n, 2) + C(n, 4), which for n = ${n} gives ${R}.` };
+  } },
+  { id: 'kDivisors', cat: 'count', make() {
+    const [a, b, c] = [rint(0, 4), rint(0, 3), rint(0, 2)], N = 2 ** a * 3 ** b * 5 ** c; if (N < 12) return this.make(); const d = (a + 1) * (b + 1) * (c + 1), v = pick(['count', 'pairs']);
+    if (v === 'count') return { p: { N, v }, q: `How many positive whole numbers divide exactly into ${N}?`, ans: frac(d), work: `${N} = ${[a && `2^${a}`, b && `3^${b}`, c && `5^${c}`].filter(Boolean).join(' × ')}. Choose each power independently: ${[a, b, c].filter(x => x).map(x => x + 1).join(' × ')} = ${d}.` };
+    const pr = Math.ceil(d / 2); return { p: { N, v }, q: `In how many ways can ${N} be written as a product of two whole numbers, if order doesn't matter (so 2 × 3 is the same as 3 × 2)?`, ans: frac(pr), work: `${N} has ${d} divisors, which pair up${Number.isInteger(Math.sqrt(N)) ? ', with the square root paired with itself' : ''}: ${pr} ways.` };
+  } },
+  { id: 'kCoinWays', cat: 'count', make() {
+    const [target, coins] = pick([[50, [10, 20]], [50, [5, 10, 20]], [100, [20, 50]], [100, [10, 20, 50]], [30, [5, 10]], [60, [10, 20, 50]], [40, [5, 10, 20]], [100, [50, 20, 10, 5]]]);
+    let c = 0; const rec = (i, left) => { if (left === 0) { c++; return; } if (i === coins.length) return; for (let k = 0; k * coins[i] <= left; k++) rec(i + 1, left - k * coins[i]); }; rec(0, target);
+    return { p: { target, coins }, q: `In how many ways can you make ${target}p using only ${coins.map(x => x + 'p').join(', ').replace(/, ([^,]*)$/, ' and $1')} coins (order doesn't matter)?`, ans: frac(c), work: `Fix how many of the biggest coin you use, then count the ways to make the rest. Adding up the cases gives ${c}.` };
+  } },
+  { id: 'kSquaresGrid', cat: 'count', make() {
+    const n = rint(2, 8), v = pick(['squares', 'unitPerimeter']);
+    if (v === 'squares') { let s = 0; for (let k = 1; k <= n; k++) s += k * k; return { p: { n, v }, q: `How many squares of any size are there in an ${n} by ${n} grid of small squares?`, ans: frac(s), work: `There are (${n} − k + 1)² squares of side k: ${[...Array(n)].map((_, i) => (n - i) ** 2).join(' + ')} = ${s}.` }; }
+    return { p: { n, v }, q: `An ${n} by ${n} square is made of unit squares. How many unit squares touch the outside edge?`, ans: frac(n === 1 ? 1 : 4 * n - 4), work: `All ${n * n} minus the inner ${n - 2} by ${n - 2} block: ${n * n} − ${(n - 2) ** 2} = ${4 * n - 4}.` };
+  } },
+  { id: 'kPassword', cat: 'count', make() {
+    const k = rint(2, 3), v = pick(['digit', 'letterStart']);
+    if (v === 'digit') return { p: { k, v }, q: `A ${k}-character code uses capital letters (26) and digits (10), with repeats allowed. How many codes contain at least one digit?`, ans: frac(36 ** k - 26 ** k), work: `All codes 36^${k} = ${36 ** k}, minus the all-letter ones 26^${k} = ${26 ** k}: ${36 ** k - 26 ** k}.` };
+    return { p: { k, v }, q: `A ${k}-character code must start with a capital letter (26) and then use digits (10), repeats allowed. How many codes are possible?`, ans: frac(26 * 10 ** (k - 1)), work: `26 × 10^${k - 1} = ${26 * 10 ** (k - 1)}.` };
+  } },
+  { id: 'kCouples', cat: 'count', make() {
+    const n = rint(2, 9);
+    return { p: { n }, q: `${n} couples meet, and everyone shakes hands with everyone except their own partner. How many handshakes are there?`, ans: frac(choose(2 * n, 2) - n), work: `All pairs of ${2 * n} people, C(${2 * n}, 2) = ${choose(2 * n, 2)}, minus the ${n} couples: ${choose(2 * n, 2) - n}.` };
+  } },
+  { id: 'kPaintedCube', cat: 'count', make() {
+    const n = rint(3, 6), k = rint(0, 3), cnt = [(n - 2) ** 3, 6 * (n - 2) ** 2, 12 * (n - 2), 8][k];
+    return { p: { n, k }, q: `A ${n} × ${n} × ${n} cube is painted on the outside and cut into ${n ** 3} small cubes. How many small cubes have exactly ${k} painted face${k === 1 ? '' : 's'}?`, ans: frac(cnt), work: [`The hidden inner block: (${n} − 2)³ = ${cnt}.`, `The middle of each face: 6 × (${n} − 2)² = ${cnt}.`, `Along the edges, not corners: 12 × (${n} − 2) = ${cnt}.`, 'The 8 corners.'][k] };
+  } },
+  // ---------- expected value ----------
+  { id: 'eRuns', cat: 'ev', make() {
+    const n = rint(3, 20);
+    return { p: { n }, q: `A fair coin is tossed ${n} times. A run is a block of the same result (HHTHH has 3 runs). What is the expected number of runs?`, ans: frac(n + 1, 2), work: `Runs = 1 + the number of changes. Each of the ${n - 1} neighbouring pairs changes with probability 1/2: 1 + ${n - 1}/2 = ${fstr(frac(n + 1, 2))}.` };
+  } },
+  { id: 'eEmptyBoxes', cat: 'ev', make() {
+    const m = pick([2, 3, 4, 5, 10]), n = m === 10 ? 2 : rint(2, 3), a = frac(m * (m - 1) ** n, m ** n), [balls, boxes] = pick([['balls', 'boxes'], ['letters', 'pigeonholes'], ['guests', 'tables'], ['birds', 'trees'], ['orders', 'traders']]);
+    return { p: { m, n }, q: `${n} ${balls} are each put into one of ${m} ${boxes} at random. What is the expected number of empty ${boxes}?`, ans: a, work: `Each of the ${m} is empty with probability (${m - 1}/${m})^${n}; add them up (linearity): ${m} × ${fstr(frac((m - 1) ** n, m ** n))} = ${fstr(a)}.` };
+  } },
+  { id: 'eDistinctFaces', cat: 'ev', make() {
+    const k = rint(2, 3), a = frac(6 * (6 ** k - 5 ** k), 6 ** k);
+    return { p: { k }, q: `A fair die is rolled ${k} times. What is the expected number of different numbers that come up?`, ans: a, work: `Each face appears with probability 1 − (5/6)^${k}; times 6 faces: ${fstr(a)}.` };
+  } },
+  { id: 'eDieThen', cat: 'ev', make() {
+    const v = pick(['coins', 'dice', 'sixes']);
+    const T = { coins: ['A fair die is rolled, and then that many fair coins are tossed. What is the expected number of heads?', frac(7, 4), 'On average 7/2 coins, each giving 1/2 a head: 7/4.'], dice: ['A fair die is rolled, and then that many fair dice are rolled and added up. What is the expected total?', frac(49, 4), 'On average 7/2 dice, each averaging 7/2: 49/4.'], sixes: ['A fair die is rolled, and then that many more dice are rolled. What is the expected number of sixes among the extra dice?', frac(7, 12), 'On average 7/2 extra dice, each a six with probability 1/6: 7/12.'] }[v];
+    return { p: { v }, q: T[0], ans: T[1], work: T[2] };
+  } },
+  { id: 'ePartCoupon', cat: 'ev', make() {
+    const k = rint(2, 5); let s = frac(0); for (let i = 0; i < k; i++) s = fadd(s, frac(6, 6 - i));
+    return { p: { k }, q: `A fair die is rolled until ${k} different numbers have come up. What is the expected number of rolls?`, ans: s, work: `After i different numbers, each roll is new with probability (6 − i)/6, so it takes 6/(6 − i) rolls on average: ${[...Array(k)].map((_, i) => `6/${6 - i}`).join(' + ')} = ${fstr(s)}.` };
+  } },
+  { id: 'eBestOf', cat: 'ev', make() {
+    const v = pick(['bo3', 'bo5', 'bo3p']);
+    if (v === 'bo3') return { p: { v }, q: 'Two equally good players play a best-of-3 match. What is the expected number of games played?', ans: frac(5, 2), work: 'It ends after 2 games if the first two have the same winner (1/2), otherwise after 3: 2 × 1/2 + 3 × 1/2 = 5/2.' };
+    if (v === 'bo5') return { p: { v }, q: 'Two equally good players play a best-of-5 match. What is the expected number of games played?', ans: frac(33, 8), work: 'P(3 games) = 2/8, P(4) = 3/8, P(5) = 3/8: 3(2/8) + 4(3/8) + 5(3/8) = 33/8.' };
+    return { p: { v }, q: 'In a best-of-3 match, player A wins each game with probability 2/3. What is the expected number of games played?', ans: frac(22, 9), work: 'Two games if the same player wins both: (2/3)² + (1/3)² = 5/9; otherwise 3. 2(5/9) + 3(4/9) = 22/9.' };
+  } },
+  { id: 'eNeighbours', cat: 'ev', make() {
+    const b = rint(2, 8), g = rint(2, 8), a = frac(2 * b * g, b + g);
+    return { p: { b, g }, q: `${b} boys and ${g} girls line up in a random order. What is the expected number of places where a boy and a girl stand next to each other?`, ans: a, work: `Each of the ${b + g - 1} neighbouring pairs is mixed with probability 2 × ${b} × ${g}/(${b + g} × ${b + g - 1}); multiply: 2 × ${b} × ${g}/${b + g} = ${fstr(a)}.` };
+  } },
+  // ---------- conditional probability ----------
+  { id: 'qTuesdayBoy', cat: 'cond', make() {
+    const [what, d] = pick([['born on a Tuesday', 7], ['born in January', 12], ['born on a Sunday', 7]]);
+    return { p: { d }, q: `A family has two children. You learn that at least one is a boy ${what}. What is the probability that both are boys? (Assume boys and girls are equally likely and each ${d === 7 ? 'day' : 'month'} is equally likely.)`, ans: frac(2 * d - 1, 4 * d - 1), work: `Count equally likely (child, ${d === 7 ? 'day' : 'month'}) pairs: ${4 * d - 1} families have such a boy, and ${2 * d - 1} of them have two boys: ${2 * d - 1}/${4 * d - 1}.` };
+  } },
+  { id: 'qAces', cat: 'cond', make() {
+    const v = pick(['atLeastOne', 'spade']);
+    return v === 'atLeastOne' ? { p: { v }, q: 'Two cards are dealt from a shuffled pack. You are told at least one of them is an ace. What is the probability that both are aces?', ans: frac(1, 33), work: 'Both aces: C(4,2) = 6 hands. At least one ace: C(52,2) − C(48,2) = 1326 − 1128 = 198. 6/198 = 1/33.' } : { p: { v }, q: 'Two cards are dealt from a shuffled pack. You are told one of them is the ace of spades. What is the probability that both are aces?', ans: frac(1, 17), work: 'The other card is any of the remaining 51, and 3 are aces: 3/51 = 1/17. (Knowing which ace changes the answer from 1/33.)' };
+  } },
+  { id: 'qPrisoners', cat: 'cond', make() {
+    const [A, B, C] = (() => { const x = two(); let c = pick(NAMES); while (x.includes(c)) c = pick(NAMES); return [...x, c]; })(), v = pick(['self', 'other']);
+    return { p: { v }, q: `One of three prisoners, ${A}, ${B} and ${C}, will be freed at random. The guard, who knows which, truthfully tells ${A} that ${B} will not be freed (if both ${B} and ${C} stay, he names either at random). What is the probability that ${v === 'self' ? A : C} is the one freed?`, ans: v === 'self' ? frac(1, 3) : frac(2, 3), work: `The guard can always name someone other than ${A}, so ${A}'s chance stays 1/3; the remaining 2/3 moves to ${C}.` };
+  } },
+  { id: 'qFirstGivenSecond', cat: 'cond', make() {
+    const r = rint(2, 7), b = rint(2, 7), n = r + b;
+    return { p: { r, b }, q: `A bag has ${r} red and ${b} blue balls. Two are drawn without replacement, and the second one is red. What is the probability that the first was red too?`, ans: frac(r - 1, n - 1), work: `By symmetry the order doesn't matter: it's like being told the first is red and asking about the second: ${r - 1}/${n - 1}.` };
+  } },
+  { id: 'qBiasedCoin', cat: 'cond', make() {
+    const [pn, pd] = pick([[3, 4], [2, 3], [4, 5]]), k = rint(1, 3), num = (pn / pd) ** k * 0.5, den = num + 0.5 ** k * 0.5, a = frac(pn ** k * 2 ** k, pn ** k * 2 ** k + pd ** k);
+    return { p: { pn, pd, k }, q: `One coin is fair and the other lands heads with probability ${pn}/${pd}. You pick one at random and toss it ${k === 1 ? 'once' : k + ' times'}: ${k === 1 ? 'it lands heads' : 'every toss is heads'}. What is the probability that you picked the biased coin?`, ans: a, work: `Compare how likely the result is: (${pn}/${pd})^${k} against (1/2)^${k}, so P = ${pn ** k * 2 ** k}/(${pn ** k * 2 ** k} + ${pd ** k}) = ${fstr(a)}.` };
+  } },
+  { id: 'qTwoTests', cat: 'cond', make() {
+    const [prev, fp] = pick([[10, 10], [5, 10], [20, 10], [10, 5]]), N = 1000, sick = (N * prev) / 100, well = N - sick, fpos = (well * fp * fp) / 10000;
+    const a = frac(sick, sick + fpos); if (!Number.isInteger(fpos)) return this.make();
+    return { p: { prev, fp }, q: `${prev}% of people have a condition. A test always spots it, but wrongly says "positive" for ${fp}% of healthy people. Someone tests positive twice (the tests are independent). What is the probability they have the condition?`, ans: a, work: `Out of 1,000: ${sick} ill (both positive) and ${well} healthy, of whom ${well} × ${fp / 100} × ${fp / 100} = ${fpos} get two false positives. ${sick}/(${sick} + ${fpos}) = ${fstr(a)}.` };
+  } },
+  // ---------- random points and sticks ----------
+  { id: 'gDartboard', cat: 'geom', make() {
+    const R = pick([10, 12, 15, 20]), a = rint(1, R - 4), b = rint(a + 1, R - 1), v = pick(['ring', 'bull', 'outer']);
+    if (v === 'ring') return { p: { R, a, b, v }, q: `A dart lands at a random point on a circular board of radius ${R} cm. What is the probability that it lands between ${a} cm and ${b} cm from the centre?`, ans: frac(b * b - a * a, R * R), work: `Areas are π × radius², and π cancels: (${b}² − ${a}²)/${R}² = ${fstr(frac(b * b - a * a, R * R))}.` };
+    if (v === 'bull') return { p: { R, a, v }, q: `A dart lands at a random point on a circular board of radius ${R} cm. What is the probability that it is within ${a} cm of the centre?`, ans: frac(a * a, R * R), work: `(${a}/${R})² = ${fstr(frac(a * a, R * R))}: halving the radius quarters the area.` };
+    return { p: { R, b, v }, q: `A dart lands at a random point on a circular board of radius ${R} cm. What is the probability that it is more than ${b} cm from the centre?`, ans: frac(R * R - b * b, R * R), work: `1 − (${b}/${R})² = ${fstr(frac(R * R - b * b, R * R))}.` };
+  } },
+  { id: 'gPaintedPick', cat: 'geom', make() {
+    const n = rint(3, 5), k = rint(0, 3), cnt = [(n - 2) ** 3, 6 * (n - 2) ** 2, 12 * (n - 2), 8][k];
+    return { p: { n, k }, q: `A ${n} × ${n} × ${n} cube is painted on the outside and cut into ${n ** 3} small cubes. One small cube is picked at random. What is the probability that it has exactly ${k} painted face${k === 1 ? '' : 's'}?`, ans: frac(cnt, n ** 3), work: `${cnt} of the ${n ** 3} small cubes have exactly ${k}: ${fstr(frac(cnt, n ** 3))}.` };
+  } },
+  { id: 'gXvsY', cat: 'geom', make() {
+    const v = pick(['kY', 'plus']), k = rint(2, 5), a = pick([frac(1, 2), frac(1, 3), frac(1, 4), frac(2, 3)]);
+    if (v === 'kY') return { p: { k, v }, q: `X and Y are random numbers, each uniform between 0 and 1. What is the probability that X is more than ${k} times Y?`, ans: frac(1, 2 * k), work: `In the unit square, X > ${k}Y is a triangle with base 1 and height 1/${k}: area 1/${2 * k}.` };
+    const c = fsubF(frac(1), a), ans = fmul(fmul(c, c), frac(1, 2)); return { p: { a, v }, q: `X and Y are random numbers, each uniform between 0 and 1. What is the probability that X is bigger than Y + ${fstr(a)}?`, ans, work: `The region is a triangle with legs 1 − ${fstr(a)} = ${fstr(c)}: area ${fstr(c)}²/2 = ${fstr(ans)}.` };
+  } },
+  { id: 'gSquareEdges', cat: 'geom', make() {
+    const a = pick([frac(1, 2), frac(1, 3), frac(1, 4), frac(1, 5), frac(2, 5)]), v = pick(['either', 'both']), c = fsubF(frac(1), a);
+    return v === 'either' ? { p: { a, v }, q: `A point is chosen at random in a unit square, with coordinates (x, y). What is the probability that x < ${fstr(a)} or y < ${fstr(a)}?`, ans: fsubF(frac(1), fmul(c, c)), work: `The complement is x and y both at least ${fstr(a)}: (${fstr(c)})². So 1 − ${fstr(fmul(c, c))} = ${fstr(fsubF(frac(1), fmul(c, c)))}.` } : { p: { a, v }, q: `A point is chosen at random in a unit square, with coordinates (x, y). What is the probability that both x and y are less than ${fstr(a)}?`, ans: fmul(a, a), work: `(${fstr(a)})² = ${fstr(fmul(a, a))}.` };
+  } },
+  { id: 'gChord', cat: 'geom', make() {
+    const v = pick(['radius', 'triangle', 'square']);
+    const T = { radius: ['longer than the radius', frac(2, 3), 'The chord beats the radius when the arc between the points is more than 60°: (180 − 60)/180 = 2/3.'], triangle: ['longer than a side of an equilateral triangle drawn inside the circle', frac(1, 3), 'That needs the arc to exceed 120°: (180 − 120)/180 = 1/3.'], square: ['longer than a side of a square drawn inside the circle', frac(1, 2), 'That needs the arc to exceed 90°: (180 − 90)/180 = 1/2.'] }[v];
+    return { p: { v }, q: `Two points are chosen independently and uniformly at random on a circle. What is the probability that the straight line joining them is ${T[0]}?`, ans: T[1], work: T[2] };
+  } },
+  // ---------- Markov chains and random walks ----------
+  { id: 'mReflect', cat: 'markov', make() {
+    const n = rint(2, 9);
+    return { p: { n }, q: `A token starts at 0 on a number line. Each step it moves +1 or −1 with equal chance, except at 0, where it always moves to 1. What is the expected number of steps to first reach ${n}?`, ans: frac(n * n), work: `Going from k to k + 1 takes 2k + 1 steps on average, so the total is 1 + 3 + 5 + … = ${n}² = ${n * n}.` };
+  } },
+  { id: 'mRunningTotal', cat: 'markov', make() {
+    const k = rint(1, 3), P = [frac(1), frac(1, 6), frac(7, 36), frac(49, 216)];
+    return { p: { k }, q: `A fair die is rolled again and again, adding up the scores. What is the probability that the running total is exactly ${k} at some point?`, ans: P[k], work: `Let p(n) be the chance of ever hitting n: p(n) = (p(n − 1) + … + p(n − 6))/6 with p(0) = 1. That gives 1/6, 7/36, 49/216, so p(${k}) = ${fstr(P[k])}.` };
+  } },
+  { id: 'mMatch', cat: 'markov', make() {
+    const [pn, pd] = pick([[1, 2], [2, 3], [3, 4], [3, 5]]), p = frac(pn, pd), q = fsubF(frac(1), p), v = pick(['bo3', 'bo5']);
+    const a = v === 'bo3' ? fmul(fmul(p, p), fadd(frac(1), fmul(frac(2), q))) : fmul(fmul(fmul(p, p), p), fadd(fadd(frac(1), fmul(frac(3), q)), fmul(frac(6), fmul(q, q))));
+    if (a.d > 1000) return this.make();
+    return { p: { pn, pd, v }, q: `Player A wins each game with probability ${fstr(p)}. What is the probability that A wins a best-of-${v === 'bo3' ? 3 : 5} match?`, ans: a, work: v === 'bo3' ? `A must win 2 games before losing 2: p²(1 + 2q) = ${fstr(a)}.` : `A must win 3 before losing 3: p³(1 + 3q + 6q²) = ${fstr(a)}.` };
+  } },
+  // ---------- distributions ----------
+  { id: 'xMode', cat: 'dist', make() {
+    const n = rint(3, 12), m = Math.floor((n + 1) / 2), two = n % 2 === 1;
+    return { p: { n }, q: `A fair coin is tossed ${n} times. What is the most likely number of heads${two ? ' (if there are two, give the larger)' : ''}?`, ans: frac(two ? m : n / 2), work: two ? `With ${n} tosses, ${m - 1} and ${m} heads are equally likely and more likely than anything else: the larger is ${m}.` : `The middle value ${n / 2} is the most likely.` };
+  } },
+  { id: 'xMemoryless', cat: 'dist', make() {
+    const [what, k, mean] = pick([['A fair die has been rolled 10 times without a 6', 10, 6], ['A fair coin has come up tails 7 times in a row', 7, 2], ['A spinner with 5 equal sections has missed red (one section) 4 times', 4, 5], ['A fair die has gone 20 rolls without a 1', 20, 6]]);
+    return { p: { what }, q: `${what}. What is the expected number of further tries until it finally happens?`, ans: frac(mean), work: `The tries are independent, so the past doesn't matter: still ${mean} on average.` };
+  } },
+  { id: 'xVariance', cat: 'dist', make() {
+    const v = pick(['diceSum', 'coins', 'dieN', 'diff']), n = rint(2, 6);
+    if (v === 'diceSum') return { p: { v, n }, q: `What is the variance of the total of ${n} fair dice?`, ans: frac(35 * n, 12), work: `One die has variance 35/12, and independent variances add: ${n} × 35/12 = ${fstr(frac(35 * n, 12))}.` };
+    if (v === 'coins') { const m = rint(4, 40); return { p: { v, m }, q: `A fair coin is tossed ${m} times. What is the variance of the number of heads?`, ans: frac(m, 4), work: `np(1 − p) = ${m} × 1/2 × 1/2 = ${fstr(frac(m, 4))}.` }; }
+    if (v === 'dieN') { const s = pick([4, 8, 10, 12, 20]); return { p: { v, s }, q: `What is the variance of the score on a fair ${s}-sided die (1 to ${s})?`, ans: frac(s * s - 1, 12), work: `(n² − 1)/12 = (${s * s} − 1)/12 = ${fstr(frac(s * s - 1, 12))}.` }; }
+    return { p: { v }, q: 'Two fair dice are rolled. What is the variance of the difference (first minus second)?', ans: frac(35, 6), work: 'Variances add even for a difference of independent scores: 35/12 + 35/12 = 35/6.' };
+  } },
+  { id: 'xAtLeastTwo', cat: 'dist', make() {
+    const v = pick(['sixes4', 'heads5', 'heads6', 'sixes3']);
+    const T = { sixes4: ['at least 2 sixes in 4 rolls of a fair die', frac(171, 1296), '1 − P(0) − P(1) = 1 − 625/1296 − 500/1296 = 171/1296 = 19/144.'], heads5: ['at least 2 heads in 5 tosses of a fair coin', frac(26, 32), '1 − 1/32 − 5/32 = 26/32 = 13/16.'], heads6: ['at least 2 heads in 6 tosses of a fair coin', frac(57, 64), '1 − 1/64 − 6/64 = 57/64.'], sixes3: ['at least 2 sixes in 3 rolls of a fair die', frac(16, 216), '3 × (1/6)²(5/6) + (1/6)³ = 15/216 + 1/216 = 16/216 = 2/27.'] }[v];
+    return { p: { v }, q: `What is the probability of ${T[0]}?`, ans: T[1], work: T[2] };
+  } },
+  // ---------- classic interview puzzles ----------
+  { id: 'zBallot', cat: 'classic', make() {
+    const b = rint(1, 8), a = b + rint(1, 8), [A, B] = two();
+    return { p: { a, b }, q: `In an election, ${A} gets ${a} votes and ${B} gets ${b}. The votes are counted in a random order. What is the probability that ${A} is strictly ahead throughout the whole count?`, ans: frac(a - b, a + b), work: `The ballot theorem: (a − b)/(a + b) = (${a} − ${b})/${a + b} = ${fstr(frac(a - b, a + b))}.` };
+  } },
+  { id: 'zRoulette', cat: 'classic', make() {
+    const v = pick(['noSpin', 'spin', 'best']);
+    const base = 'A six-chamber revolver has 2 bullets in adjacent chambers. The cylinder is spun and the trigger pulled on an empty chamber.';
+    if (v === 'noSpin') return { p: { v }, q: `${base} If the trigger is pulled again without spinning, what is the probability that it is empty?`, ans: frac(3, 4), work: 'There are 4 empty chambers, and only one of them is followed by a bullet: 3/4.' };
+    if (v === 'spin') return { p: { v }, q: `${base} If the cylinder is spun again first, what is the probability that the next chamber is empty?`, ans: frac(2, 3), work: 'After a spin, 4 of the 6 chambers are empty: 2/3.' };
+    return { p: { v }, q: `${base} You can choose to spin again or not before the next pull. What is the best chance of an empty chamber?`, ans: frac(3, 4), work: 'Not spinning gives 3/4, which beats spinning (2/3).' };
+  } },
+  { id: 'zAnts', cat: 'classic', make() {
+    const n = rint(3, 8), shape = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' }[n];
+    return { p: { n }, q: `${n} ants sit at the corners of a ${shape}. Each picks one of its two neighbouring corners at random and walks along the edge. What is the probability that no two ants meet?`, ans: frac(2, 2 ** n), work: `Only "all clockwise" or "all anticlockwise" avoid a meeting: 2 of the 2^${n} = ${2 ** n} choices.` };
+  } },
+  { id: 'zSpaghetti', cat: 'classic', make() {
+    const n = rint(1, 4); let s = frac(0); for (let k = 1; k <= n; k++) s = fadd(s, frac(1, 2 * k - 1));
+    return { p: { n }, q: `A bowl has ${n} strand${n > 1 ? 's' : ''} of spaghetti. You repeatedly pick two loose ends at random and tie them together until no loose ends are left. What is the expected number of loops?`, ans: s, work: `With k strands left, the chance the two ends are on the same strand is 1/(2k − 1), so the expected number of loops is ${[...Array(n)].map((_, i) => `1/${2 * (n - i) - 1}`).reverse().join(' + ')} = ${fstr(s)}.` };
+  } },
+  { id: 'zChocolate', cat: 'classic', make() {
+    const m = rint(2, 9), n = rint(2, 9);
+    return { p: { m, n }, q: `A chocolate bar is a ${m} by ${n} grid of squares. Each break splits one piece into two along a line. What is the fewest breaks needed to get all ${m * n} squares apart?`, ans: frac(m * n - 1), work: `Every break increases the number of pieces by exactly one, so it always takes ${m * n} − 1 = ${m * n - 1} breaks, however you do it.` };
+  } },
+  { id: 'zMarbles', cat: 'classic', make() {
+    const r = rint(2, 9), b = rint(2, 9);
+    return { p: { r, b }, q: `A jar has ${r} red and ${b} blue marbles. Repeatedly take out two: if they are the same colour, put back a blue; if different, put back a red. When one marble is left, what is the probability that it is red?`, ans: frac(r % 2), work: `The number of reds changes by 0 or −2 each time, so its parity never changes. ${r} is ${r % 2 ? 'odd, so the last marble must be red' : 'even, so the last marble can never be red'}: ${r % 2}.` };
+  } },
+  { id: 'zDuel', cat: 'classic', make() {
+    const [pn, pd] = pick([[1, 2], [1, 3], [2, 3], [1, 4]]), [qn, qd] = pick([[1, 2], [1, 3], [2, 3], [1, 4]]), p = frac(pn, pd), q = frac(qn, qd), miss = fmul(fsubF(frac(1), p), fsubF(frac(1), q)), a = fdiv(p, fsubF(frac(1), miss)), [A, B] = two();
+    return { p: { pn, pd, qn, qd }, q: `${A} and ${B} take turns throwing at a target, ${A} first. ${A} hits with probability ${fstr(p)}, ${B} with ${fstr(q)}. The first to hit wins. What is the probability that ${A} wins?`, ans: a, work: `${A} wins on the first throw (${fstr(p)}) or after a round of two misses (${fstr(miss)}) the game restarts: P = ${fstr(p)}/(1 − ${fstr(miss)}) = ${fstr(a)}.` };
+  } },
+  { id: 'zChickens', cat: 'classic', make() {
+    const n = 4 * rint(3, 25);
+    return { p: { n }, q: `${n} chickens stand in a circle. Each one pecks the chicken on its left or right at random. What is the expected number of chickens that are not pecked?`, ans: frac(n, 4), work: `A chicken escapes if both neighbours peck away from it: 1/2 × 1/2 = 1/4. ${n} × 1/4 = ${n / 4}.` };
+  } },
+  { id: 'zPoison', cat: 'classic', make() {
+    const n = rint(5, 1000), r = Math.ceil(Math.log2(n));
+    return { p: { n }, q: `One of ${n} bottles is poisoned. Testers can each sip from any bottles, and you find out the next day which testers were affected. What is the fewest testers needed to find the poisoned bottle in one round?`, ans: frac(r), work: `Give each bottle a binary number; tester k drinks from bottles whose k-th digit is 1. With r testers you can tell apart 2^r bottles, and 2^${r} = ${2 ** r} ≥ ${n} > 2^${r - 1}.` };
+  } },
+  { id: 'zLilies', cat: 'classic', make() {
+    const d = rint(10, 60), k = pick([2, 4, 8]);
+    return { p: { d, k }, q: `A patch of lily pads doubles in size every day and covers the whole pond on day ${d}. On which day did it cover 1/${k} of the pond?`, ans: frac(d - Math.log2(k)), work: `Going back one day halves it, so 1/${k} is ${Math.log2(k)} day${k > 2 ? 's' : ''} earlier: day ${d - Math.log2(k)}.` };
+  } },
+  // ======================= the same structures in many different situations: spot what kind of problem it is =======================
+  { id: 'sBinom', cat: 'dist', make() {
+    const [pn, pd] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [4, 5]]), p = frac(pn, pd), q = fsubF(frac(1), p), n = rint(2, pd <= 2 ? 8 : pd === 3 ? 6 : 4), k = rint(1, n - 1), P = fstr(p);
+    const S = pick([
+      [`A striker scores each penalty with probability ${P}, independently. She takes ${n} penalties. What is the probability she scores exactly ${k}?`, 'penalties'],
+      [`Each seed in a packet sprouts with probability ${P}, independently. ${n} seeds are planted. What is the probability that exactly ${k} sprout?`, 'seeds'],
+      [`A trader's trades each make money with probability ${P}, independently. Out of ${n} trades, what is the probability that exactly ${k} make money?`, 'trades'],
+      [`A machine makes a faulty part with probability ${P}. In a batch of ${n} parts, what is the probability that exactly ${k} are faulty?`, 'parts'],
+      [`On each day, independently, it rains with probability ${P}. Over ${n} days, what is the probability it rains on exactly ${k} of them?`, 'days'],
+      [`A basketball player makes each free throw with probability ${P}. She takes ${n}. What is the probability she makes exactly ${k}?`, 'throws'],
+      [`Each of ${n} invited friends says yes with probability ${P}, independently. What is the probability that exactly ${k} come?`, 'friends'],
+      [`Each email in an inbox is spam with probability ${P}, independently. Of the next ${n} emails, what is the probability that exactly ${k} are spam?`, 'emails'],
+      [`A goalkeeper saves each shot with probability ${P}. She faces ${n} shots. What is the probability she saves exactly ${k}?`, 'shots'],
+      [`Each bulb in a box works with probability ${P}, independently. You test ${n} bulbs. What is the probability that exactly ${k} work?`, 'bulbs'],
+      [`A quiz has ${n} questions, and you know each answer with probability ${P}, independently. What is the probability you know exactly ${k}?`, 'questions'],
+    ]);
+    const a = fmul(frac(choose(n, k)), fmul(frac(pn ** k, pd ** k), frac((pd - pn) ** (n - k), pd ** (n - k))));
+    return { p: { pn, pd, n, k, s: S[1] }, q: S[0], ans: a, work: `This is a binomial count: ${n} independent tries, each succeeding with probability ${P}. C(${n}, ${k}) × (${P})^${k} × (${fstr(q)})^${n - k} = ${fstr(a)}.` };
+  } },
+  { id: 'sAtLeastOne', cat: 'dice', make() {
+    const [pn, pd] = pick([[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 3], [1, 10]]), n = rint(2, pd <= 2 ? 8 : pd <= 4 ? 4 : 3), q = frac((pd - pn) ** n, pd ** n), a = fsubF(frac(1), q), P = fstr(frac(pn, pd));
+    const S = pick([
+      `You buy ${n} scratchcards, and each wins with probability ${P}, independently. What is the probability that at least one wins?`,
+      `A website is down with probability ${P} on any given day, independently. What is the probability it is down at least once in ${n} days?`,
+      `Each of ${n} smoke alarms goes off by mistake with probability ${P} this year, independently. What is the probability at least one does?`,
+      `A fisher catches a fish on each cast with probability ${P}. What is the probability of catching at least one fish in ${n} casts?`,
+      `Each of ${n} flights is delayed with probability ${P}, independently. What is the probability that at least one is delayed?`,
+      `A password guess is right with probability ${P} each try. What is the probability of getting in within ${n} tries?`,
+      `Each of ${n} buses is late with probability ${P}, independently. What is the probability that at least one is late?`,
+      `You ask ${n} strangers the time, and each has a watch with probability ${P}. What is the probability at least one has a watch?`,
+      `Each of ${n} lottery-style draws picks your number with probability ${P}. What is the probability your number comes up at least once?`,
+    ]);
+    return { p: { pn, pd, n, s: S.slice(0, 20) }, q: S, ans: a, work: `"At least one" is easiest from the other side: none at all happens with probability (${fstr(frac(pd - pn, pd))})^${n} = ${fstr(q)}, so the answer is 1 − ${fstr(q)} = ${fstr(a)}.` };
+  } },
+  { id: 'sWaitFirst', cat: 'ev', make() {
+    const [pn, pd] = pick([[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 5], [1, 10]]), p = frac(pn, pd), q = fsubF(frac(1), p), v = pick(['mean', 'onK', 'moreThanK']), k = rint(2, Math.min(4, Math.max(2, Math.floor(Math.log(1000) / Math.log(pd))))), P = fstr(p);
+    const S = pick([[`A salesperson makes calls, and each call makes a sale with probability ${P}.`, 'call', 'the first sale'], [`A learner takes driving tests, passing each with probability ${P}.`, 'test', 'passing'], [`You roll a fair die`.replace('fair die', pd === 6 && pn === 1 ? 'fair die until you get a 6' : `special die that shows a star with probability ${P}`) + '.', 'roll', pd === 6 && pn === 1 ? 'the first 6' : 'the first star'], [`A footballer takes shots, scoring each with probability ${P}.`, 'shot', 'the first goal'], [`A job seeker attends interviews, getting an offer from each with probability ${P}.`, 'interview', 'the first offer'], [`A child opens packets of cards; each packet holds a shiny card with probability ${P}.`, 'packet', 'the first shiny card'], [`A cat tries to catch a fly, succeeding each attempt with probability ${P}.`, 'attempt', 'the first catch'], [`An app crashes on each launch with probability ${P}.`, 'launch', 'the first crash']]);
+    if (v === 'mean') return { p: { pn, pd, v, s: S[1] }, q: `${S[0]} On average, how many ${S[1]}s does it take to get ${S[2]}, counting that ${S[1]}?`, ans: frac(pd, pn), work: `A wait for a first success with probability ${P} each time takes 1/p = ${fstr(frac(pd, pn))} tries on average.` };
+    if (v === 'onK') { const a = fmul(frac((pd - pn) ** (k - 1), pd ** (k - 1)), p); return { p: { pn, pd, v, k, s: S[1] }, q: `${S[0]} What is the probability that ${S[2]} comes on ${S[1]} number ${k}?`, ans: a, work: `${k - 1} failures then a success: (${fstr(q)})^${k - 1} × ${P} = ${fstr(a)}.` }; }
+    const a = frac((pd - pn) ** k, pd ** k); return { p: { pn, pd, v, k, s: S[1] }, q: `${S[0]} What is the probability that it takes more than ${k} ${S[1]}s to get ${S[2]}?`, ans: a, work: `It takes more than ${k} exactly when the first ${k} all fail: (${fstr(q)})^${k} = ${fstr(a)}.` };
+  } },
+  { id: 'sSample', cat: 'draws', make() {
+    const N = rint(8, 14), r = rint(3, N - 4), m = rint(2, 4), j = rint(Math.max(0, m - (N - r)), Math.min(m, r)), a = frac(choose(r, j) * choose(N - r, m - j), choose(N, m)); if (a.d > 1000) return this.make();
+    const S = pick([[`A box of ${N} eggs has ${r} cracked ones. You take ${m} at random.`, 'cracked'], [`A class of ${N} has ${r} left-handed pupils. ${m} are picked at random for a team.`, 'left-handed'], [`A pond holds ${N} fish, ${r} of them tagged. A net catches ${m} at random.`, 'tagged'], [`A jar has ${N} sweets, ${r} of them lemon. You grab ${m} without looking.`, 'lemon'], [`Of ${N} phones in a shipment, ${r} are faulty. An inspector checks ${m} at random.`, 'faulty'], [`A raffle has ${N} tickets and you bought ${r}. ${m} winning tickets are drawn.`, 'yours'], [`${N} players are in a squad, ${r} of them goalkeepers. ${m} are picked at random for a photo.`, 'goalkeepers'], [`A playlist has ${N} songs, ${r} by your favourite band. Shuffle plays ${m} different songs.`, 'by your favourite band'], [`A drawer holds ${N} batteries, ${r} of them flat. You take ${m}.`, 'flat']]);
+    return { p: { N, r, m, j, s: S[1] }, q: `${S[0]} What is the probability that exactly ${j} of them ${S[1] === 'yours' ? 'are yours' : `are ${S[1]}`}?`, ans: a, work: `Sampling without replacement: C(${r}, ${j}) × C(${N - r}, ${m - j}) ways out of C(${N}, ${m}) = ${choose(N, m)}: ${fstr(a)}.` };
+  } },
+  { id: 'sAllDifferent', cat: 'classic', make() {
+    const [d, n, S] = pick([[7, rint(2, 3), x => `${x} people each name a random day of the week.`], [12, rint(2, 3), x => `${x} friends each have a birthday in a random month.`], [6, rint(2, 4), x => `${x} fair dice are rolled.`], [10, rint(2, 3), x => `${x} people each pick a random digit from 0 to 9.`], [5, rint(2, 3), x => `${x} children each grab one of 5 colours of balloon at random.`], [8, rint(2, 3), x => `${x} hikers each pick one of 8 campsites at random.`], [4, rint(2, 4), x => `${x} cards are drawn with replacement, and only the suit is noted.`], [20, 2, x => `${x} people each pick a random number from 1 to 20.`], [9, rint(2, 3), x => `${x} trains each arrive on one of 9 platforms at random.`]]);
+    let num = 1; for (let i = 0; i < n; i++) num *= d - i; const same = Math.random() < 0.5, a = same ? fsubF(frac(1), frac(num, d ** n)) : frac(num, d ** n);
+    if (a.d > 1000) return this.make();
+    return { p: { d, n, same }, q: `${S(n)} What is the probability that ${same ? 'at least two of them match' : 'they are all different'}?`, ans: a, work: `Like the birthday problem: all different has probability ${[...Array(n)].map((_, i) => `${d - i}/${d}`).join(' × ')} = ${fstr(frac(num, d ** n))}${same ? `, so a match has 1 − that = ${fstr(a)}` : ''}.` };
+  } },
+  { id: 'sCollect', cat: 'ev', make() {
+    const d = rint(2, 6), H = [0, 1, 3 / 2, 11 / 6, 25 / 12, 137 / 60, 49 / 20][d], a = fmul(frac(d), [frac(0), frac(1), frac(3, 2), frac(11, 6), frac(25, 12), frac(137, 60), frac(49, 20)][d]);
+    const S = pick([`Each cereal box has one of ${d} different toys, all equally likely.`, `A sticker packet has one of ${d} different stickers, equally likely.`, `A spinner has ${d} equal colours.`, `Each chocolate egg holds one of ${d} figures at random.`, `A vending machine gives one of ${d} flavours at random.`, `Each fun-run medal shows one of ${d} animals at random.`, `A game drops one of ${d} different keys each round, at random.`, `Each comic comes with one of ${d} posters at random.`]);
+    return { p: { d, s: S.slice(0, 15) }, q: `${S} On average, how many do you need to ${/spinner/.test(S) ? 'spin' : 'get'} to collect all ${d}?`, ans: a, work: `Coupon collecting: after i different, a new one appears with probability (${d} − i)/${d}, taking ${d}/(${d} − i) tries on average. ${[...Array(d)].map((_, i) => `${d}/${d - i}`).join(' + ')} = ${fstr(a)}.` };
+  } },
+  { id: 'sNobodyOwn', cat: 'cond', make() {
+    const n = rint(3, 6), D = [1, 0, 1, 2, 9, 44, 265][n], f = [1, 1, 2, 6, 24, 120, 720][n], v = pick(['none', 'exactlyAll', 'expected']);
+    const S = pick([`${n} guests leave coats at a cloakroom, and the coats are handed back at random.`, `${n} friends put their names in a hat for Secret Santa, and each draws one at random (possibly their own).`, `${n} exam scripts are handed back to ${n} students at random.`, `${n} letters are put into ${n} addressed envelopes at random.`, `${n} people at a conference pick up name badges at random.`, `${n} swimmers grab locker keys at random from a pile.`, `${n} umbrellas are returned to ${n} owners at random.`, `${n} children each grab a random lunchbox from the shelf.`]);
+    if (v === 'none') return { p: { n, v, s: S.slice(0, 12) }, q: `${S} What is the probability that nobody gets their own?`, ans: frac(D, f), work: `Count the derangements (orders where nobody gets their own): ${D} of the ${n}! = ${f} orders, so ${fstr(frac(D, f))}. It is always close to 1/e ≈ 0.37.` };
+    if (v === 'exactlyAll') return { p: { n, v, s: S.slice(0, 12) }, q: `${S} What is the probability that everyone gets their own?`, ans: frac(1, f), work: `Only 1 of the ${n}! = ${f} orders: 1/${f}.` };
+    return { p: { n, v, s: S.slice(0, 12) }, q: `${S} On average, how many people get their own?`, ans: frac(1), work: `Each person gets their own with probability 1/${n}, and ${n} × 1/${n} = 1, however many people there are.` };
+  } },
+  { id: 'sBaseRate', cat: 'cond', make() {
+    const base = pick([1, 2, 5, 10, 20]), hit = pick([90, 80, 100, 95]), fa = pick([5, 10, 20]), N = 1000, A = (N * base) / 100, B = N - A, tp = (A * hit) / 100, fp = (B * fa) / 100;
+    if (!Number.isInteger(tp) || !Number.isInteger(fp)) return this.make();
+    const S = pick([[`${base}% of emails are spam. A filter flags ${hit}% of spam, but also flags ${fa}% of genuine emails.`, 'An email is flagged', 'it is spam', 'are spam'], [`${base}% of transactions are fraud. A system flags ${hit}% of frauds and ${fa}% of honest transactions.`, 'A transaction is flagged', 'it is fraud', 'are fraud'], [`${base}% of parts from a factory are faulty. A scanner rejects ${hit}% of faulty parts and ${fa}% of good ones.`, 'A part is rejected', 'it is faulty', 'are faulty'], [`It snows on ${base}% of winter days. The forecast predicts snow on ${hit}% of snowy days and on ${fa}% of other days.`, 'Snow is forecast', 'it actually snows', 'are snowy days'], [`${base}% of applicants are strong. An interview rates ${hit}% of strong applicants and ${fa}% of others as "excellent".`, 'An applicant is rated excellent', 'they are strong', 'are strong'], [`${base}% of bags at an airport contain something banned. A scanner beeps for ${hit}% of those and ${fa}% of others.`, 'A bag makes the scanner beep', 'it contains something banned', 'contain something banned'], [`${base}% of coins in a jar are fake. A tester rejects ${hit}% of fakes and ${fa}% of real coins.`, 'A coin is rejected', 'it is fake', 'are fake']]);
+    const a = frac(tp, tp + fp);
+    return { p: { base, hit, fa, s: S[3] }, q: `${S[0]} ${S[1]}. What is the probability that ${S[2]}?`, ans: a, work: `Imagine 1,000 cases: ${A} ${S[3]}, and ${tp} of those are picked up. Of the other ${B}, ${fp} are picked up by mistake. So ${tp}/(${tp} + ${fp}) = ${fstr(a)}: when the thing is rare, false alarms dominate.` };
+  } },
+  { id: 'sRuinStory', cat: 'markov', make() {
+    const N = rint(3, 10), k = rint(1, N - 1), v = pick(['prob', 'steps']);
+    const S = pick([[`A frog sits on lily pad ${k} of a row numbered 0 to ${N}. Each jump goes one pad left or right with equal chance, and it stops at either end.`, `reaches pad ${N} before pad 0`, 'jumps'], [`A share price starts at £${k} and moves up or down £1 each day with equal chance. You sell if it hits £${N} or £0.`, `you sell at £${N}`, 'days'], [`A lift starts on floor ${k} of a building with floors 0 to ${N}. Each minute it moves up or down one floor at random, stopping at the top or bottom.`, `it stops at the top floor`, 'minutes'], [`In a tug of war, a marker on the rope starts at position ${k} on a line marked 0 to ${N}. Each pull moves it one place either way with equal chance, and the game ends at 0 or ${N}.`, `it reaches ${N} first`, 'pulls'], [`A robot vacuum starts at spot ${k} of a hallway marked 0 to ${N} and moves one spot left or right at random, stopping at either end.`, `it reaches spot ${N} first`, 'moves'], [`A player has ${k} counters, and on each turn wins or loses one counter with equal chance. The game ends at 0 or ${N} counters.`, `they reach ${N} counters`, 'turns']]);
+    if (v === 'prob') return { p: { N, k, v, s: S[2] }, q: `${S[0]} What is the probability that ${S[1]}?`, ans: frac(k, N), work: `A fair walk is like a fair game, so the expected position never changes: P × ${N} = ${k}, giving ${fstr(frac(k, N))}.` };
+    return { p: { N, k, v, s: S[2] }, q: `${S[0]} On average, how many ${S[2]} until it stops?`, ans: frac(k * (N - k)), work: `For a fair walk between 0 and ${N}, the expected time from ${k} is ${k} × (${N} − ${k}) = ${k * (N - k)}.` };
+  } },
+  { id: 'sRaceStory', cat: 'cond', make() {
+    const v = pick(['twoDice', 'cards', 'traffic', 'spinner', 'darts']);
+    if (v === 'twoDice') { const [x, y] = pick([[7, 8], [6, 8], [5, 9], [7, 11], [4, 10], [8, 9], [6, 7]]), w = s => 6 - Math.abs(s - 7), a = frac(w(x), w(x) + w(y)); return { p: { v, x, y }, q: `Two dice are rolled again and again. What is the probability that a total of ${x} comes up before a total of ${y}?`, ans: a, work: `Only those two totals matter: ${w(x)} ways against ${w(y)} ways, so ${w(x)}/${w(x) + w(y)} = ${fstr(a)}.` }; }
+    if (v === 'cards') { const [x, cx, y, cy] = pick([['an ace', 4, 'a king', 4], ['a heart', 13, 'an ace', 4], ['a picture card', 12, 'an ace', 4], ['a red card', 26, 'a black ace', 2], ['a diamond', 13, 'a black card', 26]]); if (x === 'a heart' && y === 'an ace') return { p: { v, x }, q: 'Cards are drawn with replacement from a standard pack. What is the probability that a heart that isn’t an ace comes up before any ace?', ans: frac(12, 16), work: 'Only the 12 non-ace hearts and the 4 aces matter: 12/16 = 3/4.' }; const a = frac(cx, cx + cy); return { p: { v, x }, q: `Cards are drawn with replacement from a standard pack. What is the probability that ${x} comes up before ${y}?`, ans: a, work: `Only those cards matter: ${cx} against ${cy}, so ${fstr(a)}.` }; }
+    if (v === 'traffic') { const g = rint(2, 5), r = rint(1, 4), am = rint(1, 3); return { p: { v, g, r, am }, q: `A traffic light is checked at random moments. It is green ${g} parts of the time, amber ${am} and red ${r}. What is the probability that you catch it on green before you ever catch it on red?`, ans: frac(g, g + r), work: `Ignore amber: green against red is ${g} : ${r}, so ${g}/${g + r}.` }; }
+    if (v === 'spinner') { const [a1, a2, a3] = [rint(1, 4), rint(1, 4), rint(1, 5)]; return { p: { v, a1, a2, a3 }, q: `A spinner has ${a1} blue, ${a2} yellow and ${a3} white equal sections. It is spun until it lands on blue or yellow. What is the probability it ends on blue?`, ans: frac(a1, a1 + a2), work: `White spins change nothing: ${a1}/(${a1} + ${a2}).` }; }
+    const [pn, pd] = pick([[1, 3], [1, 4], [2, 5]]), [qn, qd] = pick([[1, 2], [1, 3], [1, 5]]), p = frac(pn, pd), q = frac(qn, qd), [A, B] = two(), both = fmul(fsubF(frac(1), p), fsubF(frac(1), q)), a = fdiv(fmul(p, fsubF(frac(1), q)), fsubF(frac(1), both));
+    return { p: { v, pn, pd, qn, qd }, q: `${A} and ${B} throw darts at the same moment each round. ${A} hits the bullseye with probability ${fstr(p)}, ${B} with ${fstr(q)}. They stop when someone hits. What is the probability that ${A} hits and ${B} misses in that final round?`, ans: a, work: `Rounds with two misses don't matter. In a deciding round, "${A} only" has probability ${fstr(fmul(p, fsubF(frac(1), q)))}, and a round decides with probability ${fstr(fsubF(frac(1), both))}: ratio ${fstr(a)}.` };
+  } },
+  { id: 'sStraws', cat: 'draws', make() {
+    const n = rint(4, 12), k = rint(2, n), r = rint(1, Math.min(4, n - 1));
+    const S = pick([[`${n} friends draw straws one at a time, and ${r === 1 ? 'one straw is short' : r + ' straws are short'}.`, `the ${ord(k)} person to draw gets a short straw`], [`A teacher puts ${n} names in a hat${r > 1 ? ` and ${r} of them win a prize` : ' and one wins'}; the names are pulled out one by one.`, `the ${ord(k)} name pulled is a winner`], [`${n} cards are face down, ${r} of them jokers. Players take turns turning one over.`, `the ${ord(k)} card turned is a joker`], [`A bag has ${n} sweets, ${r} of them sour. Children take turns taking one without looking.`, `the ${ord(k)} child gets a sour one`], [`${n} keys are on a ring, and ${r} of them open the door. You try them in a random order.`, `the ${ord(k)} key you try opens it`], [`A box has ${n} chocolates, ${r} with a hidden nut. They are eaten one at a time in a random order.`, `the ${ord(k)} one eaten has a nut`]]);
+    return { p: { n, k, r, s: S[1].slice(0, 12) }, q: `${S[0]} What is the probability that ${S[1]}?`, ans: frac(r, n), work: `Order doesn't matter: before anything is revealed, every position is equally likely to hold a special one, so ${r}/${n}${fstr(frac(r, n)) !== `${r}/${n}` ? ' = ' + fstr(frac(r, n)) : ''}. Going first or last makes no difference.` };
+  } },
+  { id: 'sArrive', cat: 'geom', make() {
+    const g = pick([6, 8, 10, 12, 15, 20, 30]), w = rint(1, g - 1), v = pick(['less', 'more', 'mean']);
+    const S = pick([[`Trains leave every ${g} minutes, and you arrive at the platform at a random time.`, 'wait for a train'], [`A lighthouse flashes every ${g} seconds, and you look at a random moment.`, 'wait for the next flash'], [`A bus comes every ${g} minutes, and you reach the stop at a random time.`, 'wait for a bus'], [`A sprinkler sweeps past your spot every ${g} seconds; you walk up at a random moment.`, 'wait to get wet'], [`A ferry departs every ${g} minutes, and you turn up at a random time.`, 'wait for a ferry'], [`A website refreshes its prices every ${g} minutes; you check at a random moment.`, 'wait for the next refresh']]), unit = /seconds/.test(S[0]) ? 'seconds' : 'minutes';
+    if (v === 'mean') return { p: { g, v, s: S[1] }, q: `${S[0]} On average, how long do you ${S[1]}, in ${unit}?`, ans: frac(g, 2), work: `Your wait is uniform between 0 and ${g}, so ${fstr(frac(g, 2))} on average.` };
+    return { p: { g, w, v, s: S[1] }, q: `${S[0]} What is the probability that you ${S[1]} ${v === 'less' ? 'less' : 'more'} than ${w} ${unit}?`, ans: v === 'less' ? frac(w, g) : frac(g - w, g), work: `The wait is equally likely to be anywhere from 0 to ${g}: ${v === 'less' ? `${w}/${g}` : `(${g} − ${w})/${g}`} = ${fstr(v === 'less' ? frac(w, g) : frac(g - w, g))}.` };
+  } },
+  { id: 'sBestOfTwo', cat: 'ev', make() {
+    const n = pick([4, 6, 8, 10, 12, 20]), v = pick(['max', 'min']), tot = (() => { let t = 0; for (let a = 1; a <= n; a++) for (let b = 1; b <= n; b++) t += v === 'max' ? Math.max(a, b) : Math.min(a, b); return t; })(), a = frac(tot, n * n);
+    const S = pick([`In a game you spin a spinner numbered 1 to ${n} twice and keep the ${v === 'max' ? 'higher' : 'lower'} score.`, `A ${n}-sided die is rolled twice and the ${v === 'max' ? 'better' : 'worse'} result is kept.`, `Two players each pick a random number from 1 to ${n}, and the ${v === 'max' ? 'larger' : 'smaller'} one wins a prize of that many pounds.`, `You get two random tickets numbered 1 to ${n} (repeats possible) and keep the ${v === 'max' ? 'higher' : 'lower'} number.`, `A shop gives a discount of a random 1 to ${n} pounds, twice, and you use the ${v === 'max' ? 'bigger' : 'smaller'} one.`]);
+    return { p: { n, v, s: S.slice(0, 18) }, q: `${S} What is the expected value of the number kept?`, ans: a, work: `Use E = Σ P(kept ≥ k): ${v === 'max' ? `P(max ≥ k) = 1 − ((k − 1)/${n})²` : `P(min ≥ k) = ((${n} − k + 1)/${n})²`}; adding these gives ${fstr(a)}.` };
+  } },
+  { id: 'sMontyStory', cat: 'cond', make() {
+    const n = rint(3, 6), v = pick(['switch', 'stay']);
+    const S = pick([[`There are ${n} cups and a ball is under one of them. You point to a cup. The magician, who knows where the ball is, lifts ${n - 2 === 1 ? 'one other empty cup' : n - 2 + ' other empty cups'}, leaving your cup and one other.`, 'cup'], [`One of ${n} envelopes holds a cheque. You choose one. The host, who knows, opens ${n - 2 === 1 ? 'one other empty envelope' : n - 2 + ' other empty envelopes'}, leaving yours and one other.`, 'envelope'], [`A prize is in one of ${n} boxes. You pick a box. Someone who knows where it is removes ${n - 2 === 1 ? 'one empty box' : n - 2 + ' empty boxes'} you didn't pick, leaving yours and one other.`, 'box'], [`One of ${n} lockers has the key. You choose one. The caretaker, who knows, opens ${n - 2 === 1 ? 'one other empty locker' : n - 2 + ' other empty lockers'}, leaving yours and one other closed.`, 'locker'], [`A treasure is buried under one of ${n} rocks. You choose a rock. A guide who knows the spot turns over ${n - 2 === 1 ? 'one other rock' : n - 2 + ' other rocks'} with nothing underneath, leaving yours and one other.`, 'rock'], [`One of ${n} doors in an escape room is unlocked. You walk towards one. The game master, who knows, shows that ${n - 2 === 1 ? 'one other door is' : n - 2 + ' other doors are'} locked, leaving yours and one other.`, 'door']]);
+    return { p: { n, v, s: S[1] }, q: `${S[0]} What is the probability of winning if you ${v === 'switch' ? 'switch to the other one' : 'stick with your first choice'}?`, ans: v === 'switch' ? frac(n - 1, n) : frac(1, n), work: `Your first pick is right with probability 1/${n}, and the host's knowledge doesn't change that. Everything else, ${fstr(frac(n - 1, n))}, piles onto the one remaining ${S[1]}${v === 'switch' ? ': switch' : ''}.` };
+  } },
+  { id: 'sLinearity', cat: 'ev', make() {
+    const v = pick(['rainDays', 'seats', 'pairsMatch', 'couplesLine', 'diffMonths', 'birthdaysWeek']);
+    if (v === 'rainDays') { const [pn, pd] = pick([[1, 3], [2, 5], [1, 4], [3, 10]]), n = pick([10, 12, 20, 30, 40]); return { p: { v, pn, pd, n }, q: `It rains on each day with probability ${fstr(frac(pn, pd))}, but rainy days tend to come in runs (they are not independent). What is the expected number of rainy days in ${n} days?`, ans: frac(n * pn, pd), work: `Expectations add even when events depend on each other: ${n} × ${fstr(frac(pn, pd))} = ${fstr(frac(n * pn, pd))}.` }; }
+    if (v === 'seats') { const n = rint(5, 30); return { p: { v, n }, q: `${n} people with numbered tickets sit in ${n} numbered seats completely at random. On average, how many sit in their own seat?`, ans: frac(1), work: `Each person is in their own seat with probability 1/${n}: ${n} × 1/${n} = 1.` }; }
+    if (v === 'pairsMatch') { const n = rint(4, 12), d = pick([6, 7, 12]); return { p: { v, n, d }, q: `${n} people each pick a random ${d === 6 ? 'number from 1 to 6' : d === 7 ? 'day of the week' : 'month'}. On average, how many pairs of people pick the same?`, ans: frac(choose(n, 2), d), work: `${choose(n, 2)} pairs, each matching with probability 1/${d}: ${fstr(frac(choose(n, 2), d))}.` }; }
+    if (v === 'couplesLine') { const k = rint(2, 8); return { p: { v, k }, q: `${k} couples stand in a line in a random order. On average, how many couples are standing next to each other?`, ans: frac(1), work: `A given couple is together with probability 2/${2 * k} = 1/${k}; times ${k} couples gives exactly 1.` }; }
+    if (v === 'diffMonths') { const n = rint(2, 3), e = fmul(frac(12), fsubF(frac(1), frac(11 ** n, 12 ** n))); if (e.d > 1000) return this.make(); return { p: { v, n }, q: `${n} people each have a birthday in a random month. On average, how many different months are covered?`, ans: e, work: `Each month is covered with probability 1 − (11/12)^${n}; times 12: ${fstr(e)}.` }; }
+    const n = rint(2, 3), e = fmul(frac(7), fsubF(frac(1), frac(6 ** n, 7 ** n))); return { p: { v, n }, q: `${n} people each name a random day of the week. On average, how many different days are named?`, ans: e, work: `Each day is named with probability 1 − (6/7)^${n}; times 7: ${fstr(e)}.` };
   } },
 ];
 /* ---------- many more question families: answers are counted exactly wherever possible ---------- */
@@ -4982,9 +5410,10 @@ function makePuzzle(cats, seen) {
   if (!fams.length) return null;
   const old = (typeof store !== 'undefined' && store.probSeen) || [], been = new Set(old);
   const ok = c => c && c.q && c.ans && c.ans.d <= 1000 && c.ans.n <= 100000 && c.ans.n >= 0;   // small enough to do in your head
+  const recent = (typeof store !== 'undefined' && store.probRecent) || [], avoid = new Set(recent.slice(-Math.min(40, Math.floor(fams.length / 2)))), fresh = fams.filter(f => !avoid.has(f.id)), pool = fresh.length ? fresh : fams;   // skip types you've had in roughly your last 40 questions
   let p = null;
   for (let pickTry = 0; pickTry < 20 && !p; pickTry++) {
-    const fam = pick(fams);
+    const fam = pick(pool);
     let first = null;
     for (let t = 0; t < 12; t++) {
       const c = fam.make(); c.fam = fam.id;
@@ -4998,6 +5427,7 @@ function makePuzzle(cats, seen) {
   if (!p) return null;
   if (seen) seen.add(p.sig);
   if (typeof store !== 'undefined') { old.push(p.sig); if (old.length > 4000) old.splice(0, old.length - 4000); store.probSeen = old; }
+  if (typeof store !== 'undefined') { recent.push(p.fam); if (recent.length > 200) recent.splice(0, recent.length - 200); store.probRecent = recent; }
   return p;
 }
 /* PUZZLES END */
@@ -5096,6 +5526,8 @@ function load() {
     },
     history: Array.isArray(v && v.history) ? v.history.slice(-300) : [],
     probStats: v && v.probStats && Number.isFinite(v.probStats.right) ? v.probStats : { right: 0, seen: 0 },
+    probSeen: Array.isArray(v && v.probSeen) ? v.probSeen.filter(x => typeof x === 'string').slice(-4000) : [],   // questions already had, kept between visits
+    probRecent: Array.isArray(v && v.probRecent) ? v.probRecent.filter(x => typeof x === 'string').slice(-200) : [],   // question types had recently
   };
 }
 const store = load();
@@ -5229,10 +5661,10 @@ function practiceHtml() {
       <p class="pq">${esc(p.q)}</p>
       <div class="pans answer-wrap">${asking
         ? `<input class="answer small" id="answer" type="text" inputmode="decimal" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="${esc(prac.typed)}">`
-        : `<span class="answer done">${esc(prac.state === 'right' ? prac.typed : fstr(p.ans))}</span>`}</div>
+        : `<span class="answer done${prac.state === 'right' ? '' : prac.typed ? ' was' : ' blank'}" aria-label="${prac.state === 'right' ? 'Your answer' : prac.typed ? 'Your answer, which was not right' : 'No answer given'}">${esc(prac.state === 'right' ? prac.typed : prac.typed || '–')}</span>`}</div>
       ${asking
-        ? `<p class="phint">Answer with a whole number or a fraction. On a phone, type / with the . key.</p><button class="reveal" data-act="reveal">Show answer</button><p class="hint" id="hint" hidden>Tap anywhere to bring the keyboard back</p>`
-        : `<div class="feedback${prac.state === 'right' ? '' : ' miss'}" role="status"><b>${prac.state === 'right' ? 'Right!' : 'The answer is ' + esc(fstr(p.ans))}</b><p>${esc(p.work)}</p></div><button class="next" data-act="pnext">Next question</button>`}
+        ? `<p class="phint">Answer with a whole number or a fraction (on a phone, type / with the . key). A right answer is marked as you type; press return to check a wrong one.</p><button class="reveal" data-act="reveal">Show answer</button><p class="hint" id="hint" hidden>Tap anywhere to bring the keyboard back</p>`
+        : `<div class="feedback${prac.state === 'right' ? '' : ' miss'}" role="status"><b>${prac.state === 'right' ? 'Right!' : (prac.typed ? 'Not quite. ' : '') + 'The answer is ' + esc(fstr(p.ans))}</b><p>${esc(p.work)}</p></div><button class="next" data-act="pnext">Next question</button>`}
     </div>
   </section>`;
 }
@@ -5580,6 +6012,7 @@ document.addEventListener('keydown', e => {
   } else if (screen === 'practice') {
     if (e.key === 'Escape') { e.preventDefault(); endPractice(); return; }
     if (prac.state !== 'ask') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); newPuzzle(); } return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (prac.typed) reveal(); return; }
     if (onAnswer) return;
     if (/^[\d./,]$/.test(e.key)) { e.preventDefault(); typedPractice(prac.typed + e.key); focusAnswer(); }
     else if (e.key === 'Backspace') { e.preventDefault(); typedPractice(prac.typed.slice(0, -1)); focusAnswer(); }
