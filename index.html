@@ -355,6 +355,28 @@ span.cd-l:empty { background: var(--line); }
 .koffer { font-size: 18px; font-weight: 700; text-align: center; padding: 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line); margin: 10px auto; max-width: 460px; }
 .kslider { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 8px 0; font-size: 15px; } .kslider input { width: min(320px, 90%); }
 .kres { font-size: 20px; font-weight: 800; text-align: center; margin: 4px 0; } .kres.won { color: #2E7D32; } .kres.lost { color: #C62828; }
+:root { --c-falling: #C2410C; --c-maketotal: #0F766E; }
+/* these boxes are centred in a column, so give them a real width (content that floats or uses % widths can't set one) */
+.fall-area, .gm-bar, .agboxes, .agkeys, .mt-grid, .qeopts, .nmpad, .agcard, .nmboxes, .rtpair, .koffer, .mt-target, .gm-top { width: 100%; box-sizing: border-box; }
+.fall-area { max-width: 460px; } .agboxes, .agkeys { max-width: 520px; }
+.gm-top { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin: 2px 0 6px; flex-wrap: wrap; }
+.gm-score { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.gm-mult { padding: 2px 9px; border-radius: 999px; background: #F59F00; color: #fff; font-weight: 800; font-size: 14px; animation: gmpulse .5s ease-out; }
+.gm-lvl { font-size: 13px; font-weight: 700; opacity: .7; }
+.gm-pop { font-weight: 800; font-size: 15px; animation: gmpop .6s ease-out; } .gm-pop.ok { color: #2E7D32; } .gm-pop.bad { color: #C62828; }
+@keyframes gmpop { from { transform: translateY(6px) scale(1.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes gmpulse { from { transform: scale(1.5); } to { transform: none; } }
+.gm-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 0 auto 12px; max-width: 460px; } .gm-bar span { display: block; height: 100%; background: linear-gradient(90deg, #2E9E5B, #F59F00); transition: width .1s linear; }
+.agshape.pop { animation: gmpop .25s ease-out; }
+.agcard { max-width: 460px; margin: 6px auto; padding: 16px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--line); text-align: center; } .agcard h3 { margin: 0 0 10px; }
+.agrules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .agrules div { padding: 10px; border-radius: 12px; border: 1.5px solid var(--line); } .agrules span { font-size: 12px; font-weight: 800; opacity: .7; text-transform: uppercase; } .agrules p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; }
+.fall-banner { text-align: center; font-weight: 800; font-size: 18px; margin: 0 0 8px; } .fall-banner.new { animation: gmpulse .6s ease-out; color: #C2410C; }
+.fall-area { position: relative; height: min(58vh, 460px); border-radius: 18px; background: var(--surface); border: 1.5px solid var(--line); overflow: hidden; touch-action: manipulation; }
+.fall-area::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8%; background: linear-gradient(transparent, rgba(198, 40, 40, .15)); pointer-events: none; }
+.fall-num { position: absolute; width: 52px; height: 52px; margin-left: -4px; border-radius: 50%; border: 0; background: var(--c-falling); color: #fff; font-size: 20px; font-weight: 800; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+.fall-flash { position: absolute; left: 0; right: 0; top: 40%; margin: 0; text-align: center; font-weight: 800; color: #C62828; pointer-events: none; }
+.mt-target { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 4px 0 10px; } .mt-target b { font-size: 44px; } .mt-target span, .mt-target small { font-weight: 700; opacity: .75; }
+.mt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 340px; margin: 0 auto; } .mt-tile { aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 26px; font-weight: 800; } .mt-tile.sel { background: var(--c-maketotal); color: #fff; border-color: var(--c-maketotal); transform: scale(.96); }
 .mmset { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 6px; }
 .mmcards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 6px; }
 .mmcard { position: relative; width: 54px; height: 76px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff; color: #1B1F2A; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
@@ -801,10 +823,10 @@ const DAILY = ['word', 'bee', 'equation', 'chess', 'globe', 'sudoku', 'code', 'n
 const MATHS = ['mental', 'advanced', 'probability', 'estimathon', 'g24', 'sequences'];
 const TRADING = ['floor', 'scalper', 'markets', 'kelly'];
 const CARDGAMES = ['blackjack', 'poker'];
-const TRAINING = ['memory', 'numbers', 'sequences', 'rotation', 'truefalse', 'quickest', 'triples', 'clash', 'agility', 'mines', 'g2048', 'wordgrid', 'ladder', 'countdown', 'studio'];
+const TRAINING = ['memory', 'numbers', 'falling', 'maketotal', 'rotation', 'truefalse', 'quickest', 'triples', 'clash', 'agility', 'mines', 'g2048', 'wordgrid', 'ladder', 'countdown', 'studio'];
 const ICONS = {
   blackjack: '<svg viewBox="0 0 44 44"><g transform="rotate(-13 17 24)"><rect x="6.5" y="9" width="19" height="27" rx="4" fill="#fff" opacity=".55"/></g><g transform="rotate(9 25 23)"><rect x="15" y="8" width="20" height="28" rx="4" fill="#fff"/><text x="25" y="22" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#7A1F2B">A</text><path d="M25 25.5c-2.2 2-4 3.2-4 4.9 0 1.2 1 2.1 2.1 2.1.8 0 1.4-.4 1.9-1-.2 1.2-.6 1.9-1.4 2.5h2.8c-.8-.6-1.2-1.3-1.4-2.5.5.6 1.1 1 1.9 1 1.1 0 2.1-.9 2.1-2.1 0-1.7-1.8-2.9-4-4.9z" fill="#7A1F2B"/></g></svg>',
-  poker: '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="#fff"/><circle cx="22" cy="22" r="10.5" fill="none" stroke="#7A1F2B" stroke-width="1.6" stroke-dasharray="2.6 2.6"/><g fill="#7A1F2B"><rect x="20" y="6" width="4" height="5" rx="1"/><rect x="20" y="33" width="4" height="5" rx="1"/><rect x="6" y="20" width="5" height="4" rx="1"/><rect x="33" y="20" width="5" height="4" rx="1"/><path d="M22 15.5c-3.2 2.9-5.6 4.6-5.6 7 0 1.7 1.3 3 3 3 1.1 0 2-.6 2.6-1.4-.3 1.7-.9 2.7-2 3.5h4c-1.1-.8-1.7-1.8-2-3.5.6.8 1.5 1.4 2.6 1.4 1.7 0 3-1.3 3-3 0-2.4-2.4-4.1-5.6-7z"/></g></svg>',
+  poker: '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="#fff"/><circle cx="22" cy="22" r="10.5" fill="none" stroke="#7A1F2B" stroke-width="1.6" stroke-dasharray="2.6 2.6"/><g fill="#7A1F2B"><rect x="20" y="6" width="4" height="5" rx="1"/><rect x="20" y="33" width="4" height="5" rx="1"/><rect x="6" y="20" width="5" height="4" rx="1"/><rect x="33" y="20" width="5" height="4" rx="1"/><path d="M22 28.6c-.4 0-5.9-3.6-5.9-7.3 0-1.8 1.4-3.2 3.1-3.2 1.2 0 2.2.6 2.8 1.6.6-1 1.6-1.6 2.8-1.6 1.7 0 3.1 1.4 3.1 3.2 0 3.7-5.5 7.3-5.9 7.3z"/></g></svg>',
   word: '<svg viewBox="0 0 44 44"><rect x="1" y="13" width="13" height="18" rx="3" fill="#fff"/><rect x="15.5" y="13" width="13" height="18" rx="3" fill="#F2C94C"/><rect x="30" y="13" width="13" height="18" rx="3" fill="#fff" opacity=".45"/></svg>',
   bee: '<svg viewBox="0 0 44 44"><path d="M13 4h18l9 18-9 18H13L4 22z" fill="none" stroke="#2A2104" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="22" r="5" fill="#2A2104"/></svg>',
   equation: '<svg viewBox="0 0 44 44"><path d="M6 15h12M12 9v12M26 15h12M6 31h32" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
@@ -812,16 +834,18 @@ const ICONS = {
   globe: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3"><circle cx="22" cy="22" r="17"/><ellipse cx="22" cy="22" rx="7.5" ry="17"/><path d="M5 22h34M8 13h28M8 31h28"/></svg>',
   sudoku: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff"><rect x="4" y="4" width="36" height="36" rx="4" stroke-width="3.5"/><path d="M16 4v36M28 4v36M4 16h36M4 28h36" stroke-width="2"/><text x="10" y="13.5" font-size="9" font-weight="800" fill="#fff" stroke="none" text-anchor="middle" font-family="sans-serif">5</text><text x="34" y="37.5" font-size="9" font-weight="800" fill="#fff" stroke="none" text-anchor="middle" font-family="sans-serif">3</text></svg>',
   memory: '<svg viewBox="0 0 44 44"><g fill="#fff"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="30" y="16.5" width="11" height="11" rx="3"/><rect x="16.5" y="30" width="11" height="11" rx="3"/></g><g fill="#fff" opacity=".35"><rect x="16.5" y="3" width="11" height="11" rx="3"/><rect x="30" y="3" width="11" height="11" rx="3"/><rect x="3" y="16.5" width="11" height="11" rx="3"/><rect x="16.5" y="16.5" width="11" height="11" rx="3"/><rect x="3" y="30" width="11" height="11" rx="3"/><rect x="30" y="30" width="11" height="11" rx="3"/></g></svg>',
-  sequences: '<svg viewBox="0 0 44 44"><text x="22" y="19" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" letter-spacing="-0.5" fill="#fff">2 4 8</text><text x="22" y="41" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="21" fill="#fff">?</text></svg>',
+  sequences: '<svg viewBox="0 0 44 44"><g font-family="sans-serif" font-weight="800" font-size="16" fill="#fff" text-anchor="middle"><text x="5.5" y="28">2</text><text x="16.5" y="28">4</text><text x="27.5" y="28">?</text><text x="38.5" y="28">8</text></g></svg>',
   numbers: '<svg viewBox="0 0 44 44"><rect x="3" y="12" width="11" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="16.5" y="12" width="11" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="30" y="12" width="11" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><text x="8.5" y="27" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#fff">3</text><text x="22" y="27" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#fff">1</text><text x="35.5" y="27" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#fff">7</text></svg>',
   rotation: '<svg viewBox="0 0 44 44" fill="#fff"><rect x="4" y="8" width="7" height="7"/><rect x="4" y="15" width="7" height="7"/><rect x="11" y="15" width="7" height="7"/><rect x="26" y="22" width="7" height="7"/><rect x="33" y="22" width="7" height="7"/><rect x="33" y="29" width="7" height="7"/><path d="M14 30a10 10 0 0 0 10 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M24 33l1 4-4 1" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   truefalse: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 23l6 6 11-13"/><path d="M27 15l12 13M39 15L27 28"/></svg>',
-  quickest: '<svg viewBox="0 0 44 44"><text x="22" y="29" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#fff">≈</text><circle cx="22" cy="22" r="17" fill="none" stroke="#fff" stroke-width="2.5"/></svg>',
+  quickest: '<svg viewBox="0 0 44 44"><text x="22" y="36" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="46" fill="#fff">≈</text></svg>',
   triples: '<svg viewBox="0 0 44 44"><ellipse cx="8" cy="22" rx="5.5" ry="11" fill="#fff"/><path d="M22 10l6 12-6 12-6-12z" fill="none" stroke="#fff" stroke-width="2.6"/><ellipse cx="36" cy="22" rx="5.5" ry="11" fill="#fff" opacity=".5"/></svg>',
-  clash: '<svg viewBox="0 0 44 44"><g transform="rotate(-24 19 25)"><path d="M8 17h22l-2.6 17.5a3 3 0 0 1-3 2.5h-10.8a3 3 0 0 1-3-2.5z" fill="#fff"/><path d="M11 17c0-6 16-6 16 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="19" cy="17" rx="11" ry="2.6" fill="#FFD43B"/></g><path d="M34.5 23c2.6 3.6 4.4 6.4 4.4 8.4a4.4 4.4 0 0 1-8.8 0c0-2 1.8-4.8 4.4-8.4z" fill="#FFD43B"/></svg>',
+  clash: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3"><circle cx="16" cy="22" r="11"/><circle cx="28" cy="22" r="11"/></svg>',
   code: '<svg viewBox="0 0 44 44"><circle cx="11" cy="15" r="6" fill="#FF8787"/><circle cx="33" cy="15" r="6" fill="#FFD43B"/><circle cx="11" cy="31" r="6" fill="#8CE99A"/><circle cx="33" cy="31" r="6" fill="#fff"/></svg>',
   nonogram: '<svg viewBox="0 0 44 44"><g fill="#fff"><rect x="14" y="14" width="8" height="8"/><rect x="22" y="14" width="8" height="8"/><rect x="30" y="22" width="8" height="8"/><rect x="14" y="30" width="8" height="8"/><rect x="22" y="30" width="8" height="8"/></g><g fill="none" stroke="#fff" stroke-width="1.4" opacity=".6"><rect x="14" y="14" width="24" height="24"/></g><text x="7" y="21" font-family="sans-serif" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">2</text><text x="26" y="10" font-family="sans-serif" font-weight="800" font-size="7" fill="#fff" text-anchor="middle">1 1</text></svg>',
   mines: '<svg viewBox="0 0 44 44"><circle cx="22" cy="24" r="10" fill="#fff"/><path d="M22 8v32M6 24h32M11 13l22 22M33 13 11 35" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="2.4" fill="#5C940D"/></svg>',
+  falling: '<svg viewBox="0 0 44 44" fill="#fff"><text x="10" y="14" font-family="sans-serif" font-weight="800" font-size="11">7</text><text x="25" y="24" font-family="sans-serif" font-weight="800" font-size="11" opacity=".6">12</text><text x="12" y="34" font-family="sans-serif" font-weight="800" font-size="11">9</text><path d="M33 31v8M29.5 35.5 33 39l3.5-3.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  maketotal: '<svg viewBox="0 0 44 44"><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="4" y="12" width="10" height="10" rx="2.5"/><rect x="17" y="12" width="10" height="10" rx="2.5"/><rect x="4" y="25" width="10" height="10" rx="2.5"/></g><rect x="17" y="25" width="10" height="10" rx="2.5" fill="#fff"/><text x="36" y="28" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#fff">=</text></svg>',
   agility: '<svg viewBox="0 0 44 44"><rect x="3" y="10" width="17" height="24" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="24" y="10" width="17" height="24" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="11.5" cy="22" r="5" fill="#fff"/><text x="32.5" y="27" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" fill="#fff">7</text></svg>',
   nback: '<svg viewBox="0 0 44 44"><g fill="#fff" opacity=".35"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="16.5" y="3" width="11" height="11" rx="3"/><rect x="3" y="16.5" width="11" height="11" rx="3"/><rect x="30" y="16.5" width="11" height="11" rx="3"/><rect x="3" y="30" width="11" height="11" rx="3"/><rect x="16.5" y="30" width="11" height="11" rx="3"/><rect x="30" y="30" width="11" height="11" rx="3"/><rect x="30" y="3" width="11" height="11" rx="3"/></g><rect x="16.5" y="16.5" width="11" height="11" rx="3" fill="#fff"/></svg>',
   floor: '<svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="34" height="28" rx="3"/><path d="M10 28l6-7 5 4 8-10 6 6"/><path d="M5 15h34" opacity=".6"/></svg>',
@@ -2021,22 +2045,32 @@ GAMES.numbers = (() => {
   return g;
 })();
 
-/* Shared by the 60-second speed games below. */
-function speedGame({ id, name, how, unit, make, render, judge }) {
+/* Shared by the 60-second speed games below: points with a speed bonus, a streak multiplier, and difficulty that climbs
+   with the streak (level 1 to 6). */
+function speedGame({ id, name, how, make, render, judge }) {
   const g = { id, name, how };
   let s = null, timer = 0;
-  g.status = () => bestStatus(id, unit);
+  const mult = st => (st >= 20 ? 4 : st >= 10 ? 3 : st >= 5 ? 2 : 1), level = () => Math.min(6, 1 + Math.floor(s.streak / 4));
+  g.status = () => ({ text: store.best[id] ? `Best ${store.best[id].toLocaleString('en-GB')}` : 'Play' });
   g.enter = () => { clearInterval(timer); s = null; g.draw(); };
   g.leave = () => clearInterval(timer);
-  const next = () => { s.q = make(); s.flash = ''; g.draw(); };
-  function start() { s = { right: 0, wrong: 0, end: Date.now() + 60000, over: false }; next(); clearInterval(timer); timer = setInterval(() => { const el = $('#sgclock'); const left = Math.max(0, Math.ceil((s.end - Date.now()) / 1000)); if (el) el.textContent = left + 's'; if (left <= 0) { clearInterval(timer); s.over = true; s.score = Math.max(0, s.right - s.wrong); s.newBest = recordBest(id, s.score); g.draw(); } }, 200); }
-  g.answer = v => { if (!s || s.over) return false; const ok = judge(s.q, v); if (ok) s.right++; else s.wrong++; s.last = { ok, q: s.q }; next(); return true; };
+  const next = () => { let q = null; for (let t = 0; t < 30 && !q; t++) q = make(level()); s.q = q; s.at = Date.now(); g.draw(); };
+  function start() {
+    s = { points: 0, right: 0, wrong: 0, streak: 0, bestStreak: 0, end: Date.now() + 60000, over: false, pop: '' }; next(); clearInterval(timer);
+    timer = setInterval(() => { const left = Math.max(0, s.end - Date.now()), el = $('#sgbar'); if (el) el.style.width = (100 * left) / 60000 + '%'; if (left <= 0) { clearInterval(timer); s.over = true; s.score = s.points; s.newBest = recordBest(id, s.points); g.draw(); } }, 100);
+  }
+  g.answer = v => {
+    if (!s || s.over) return false; const ok = judge(s.q, v), rt = Date.now() - s.at;
+    if (ok) { s.right++; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak); const gain = (100 + Math.max(0, Math.min(100, Math.round(100 * (1 - (rt - 600) / 2400))))) * mult(s.streak); s.points += gain; s.pop = `+${gain}${mult(s.streak) > 1 ? ' ×' + mult(s.streak) : ''}`; }
+    else { s.wrong++; s.streak = 0; s.points = Math.max(0, s.points - 50); s.pop = '✗ −50'; }
+    s.popOk = ok; next(); return true;
+  };
   g.draw = () => {
     setTitle(name);
-    if (!s) { $('#stage').innerHTML = introHtml(id, unit) + '<p class="score-note">60 seconds · a wrong answer takes a point off</p>'; return; }
-    if (s.over) { $('#stage').innerHTML = overHtml(id, s.score, unit, s.newBest).replace('</h2>', `</h2><p>${s.right} right, ${s.wrong} wrong</p>`); return; }
-    $('#stage').innerHTML = `<div class="hud"><span>Score ${s.right - s.wrong}</span><span id="sgclock">${Math.max(0, Math.ceil((s.end - Date.now()) / 1000))}s</span></div>
-      ${s.last ? `<p class="sgflash ${s.last.ok ? 'ok' : 'bad'}">${s.last.ok ? '✓' : '✗'}</p>` : '<p class="sgflash"></p>'}${render(s.q)}`;
+    if (!s) { $('#stage').innerHTML = `<p class="score-note">${store.best[id] ? `Your best: ${store.best[id].toLocaleString('en-GB')} points` : 'No score yet'}</p><button class="btn primary big-start" data-act="start">Start</button><p class="score-note">60 seconds · fast answers and streaks score more</p>`; return; }
+    if (s.over) { $('#stage').innerHTML = `<div class="result"><h2>${s.points.toLocaleString('en-GB')}</h2><p>${s.newBest ? 'New best! ' : ''}${s.right} right, ${s.wrong} wrong · best streak ${s.bestStreak} · reached level ${Math.min(6, 1 + Math.floor(s.bestStreak / 4))}</p><div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`; return; }
+    $('#stage').innerHTML = `<div class="gm-top"><b class="gm-score">${s.points.toLocaleString('en-GB')}</b>${mult(s.streak) > 1 ? `<span class="gm-mult">×${mult(s.streak)}</span>` : ''}<span class="gm-lvl">Level ${level()}</span><span class="gm-pop ${s.popOk ? 'ok' : 'bad'}">${s.pop}</span></div>
+      <div class="gm-bar"><span id="sgbar" style="width:${(100 * Math.max(0, s.end - Date.now())) / 60000}%"></span></div>${render(s.q)}`;
   };
   g.act = (act, b) => { if (act === 'start') { start(); return true; } if (act === 'sgans') return g.answer(b.dataset.v); return false; };
   g._state = () => s;
@@ -2045,31 +2079,36 @@ function speedGame({ id, name, how, unit, make, render, judge }) {
 
 /* Mental rotation: is the second shape the first one turned, or its mirror image? */
 GAMES.rotation = (() => {
-  const N = 4, key = c => [...c].sort((a, b) => a - b).join('.');
+  let N = 4; const key = c => [...c].sort((a, b) => a - b).join('.');
   const rot = c => new Set([...c].map(i => { const r = Math.floor(i / N), k = i % N; return k * N + (N - 1 - r); })), mir = c => new Set([...c].map(i => Math.floor(i / N) * N + (N - 1 - (i % N))));
-  const svg = c => `<svg class="rtsvg" viewBox="0 0 ${N * 20 + 4} ${N * 20 + 4}" role="img">${Array.from({ length: N * N }, (_, i) => `<rect x="${2 + (i % N) * 20}" y="${2 + Math.floor(i / N) * 20}" width="20" height="20" fill="${c.has(i) ? 'var(--ink)' : 'none'}" stroke="var(--line)" stroke-width="1"/>`).join('')}</svg>`;
-  const make = () => {
+  const svg = (c, n = N) => `<svg class="rtsvg" viewBox="0 0 ${n * 20 + 4} ${n * 20 + 4}" role="img">${Array.from({ length: n * n }, (_, i) => `<rect x="${2 + (i % n) * 20}" y="${2 + Math.floor(i / n) * 20}" width="20" height="20" fill="${c.has(i) ? 'var(--ink)' : 'none'}" stroke="var(--line)" stroke-width="1"/>`).join('')}</svg>`;
+  const make = L => {
+    N = L >= 3 ? 5 : 4;
     for (let t = 0; t < 200; t++) {
-      const A = new Set(shuffleR(Math.random, [...Array(N * N).keys()]).slice(0, rnd(5, 7))), rots = [A]; for (let k = 0; k < 3; k++) rots.push(rot(rots[k]));
+      const A = new Set(shuffleR(Math.random, [...Array(N * N).keys()]).slice(0, N === 5 ? rnd(7, 9) : rnd(5, 7))), rots = [A]; for (let k = 0; k < 3; k++) rots.push(rot(rots[k]));
       const keys = new Set(rots.map(key)), M = mir(A); if (keys.size < 4 || keys.has(key(M))) continue;   // no symmetry, so turned and mirrored really differ
       const same = Math.random() < 0.5, turns = rnd(1, 3); let B = same ? A : M; for (let k = 0; k < turns; k++) B = rot(B);
-      return { A, B, same };
+      return { A, B, same, N };
     }
   };
-  return speedGame({ id: 'rotation', name: 'Mental rotation', unit: 'points', make,
-    how: '<p>Is the second shape the first one <b>turned round</b>, or its <b>mirror image</b>? Answer as many as you can in 60 seconds. A wrong answer takes a point off.</p>',
-    render: q => `<div class="rtpair">${svg(q.A)}<span class="rtarrow">→</span>${svg(q.B)}</div><div class="btn-row"><button class="btn primary" data-act="sgans" data-v="same">Turned</button><button class="btn primary" data-act="sgans" data-v="mirror">Mirror image</button></div>`,
+  return speedGame({ id: 'rotation', name: 'Mental rotation', make,
+    how: '<p>Is the second shape the first one <b>turned round</b>, or its <b>mirror image</b>? 60 seconds. Fast answers earn a speed bonus, streaks multiply your points, and the shapes get bigger as your streak grows.</p>',
+    render: q => `<div class="rtpair">${svg(q.A, q.N)}<span class="rtarrow">→</span>${svg(q.B, q.N)}</div><div class="btn-row"><button class="btn primary" data-act="sgans" data-v="same">Turned</button><button class="btn primary" data-act="sgans" data-v="mirror">Mirror image</button></div>`,
     judge: (q, v) => (v === 'same') === q.same });
 })();
 
 /* True or false: check sums at speed. */
-GAMES.truefalse = speedGame({ id: 'truefalse', name: 'True or false', unit: 'points',
-  how: '<p>Is the sum right? Tap <b>True</b> or <b>False</b> as fast as you can for 60 seconds. A wrong answer takes a point off. On a keyboard, use the left (false) and right (true) arrows.</p>',
-  make: () => {
-    const op = pickOne(['+', '−', '×', '÷']); let a, b, c;
-    if (op === '+') { a = rnd(12, 99); b = rnd(12, 99); c = a + b; } else if (op === '−') { a = rnd(30, 150); b = rnd(11, a - 5); c = a - b; } else if (op === '×') { a = rnd(3, 15); b = rnd(3, 12); c = a * b; } else { b = rnd(3, 12); c = rnd(3, 15); a = b * c; }
+GAMES.truefalse = speedGame({ id: 'truefalse', name: 'True or false',
+  how: '<p>Is the sum right? Tap <b>True</b> or <b>False</b> as fast as you can for 60 seconds (left and right arrows on a keyboard). Fast answers earn a speed bonus, streaks multiply your points, and the sums get harder as your streak grows.</p>',
+  make: L => {
+    const op = pickOne(L <= 1 ? ['+', '−'] : ['+', '−', '×', '÷']); let a, b, c;
+    const big = L >= 4 ? 3 : L >= 2 ? 2 : 1;
+    if (op === '+') { a = big === 3 ? rnd(120, 899) : rnd(12, big === 2 ? 99 : 59); b = big === 3 ? rnd(25, 499) : rnd(12, big === 2 ? 99 : 39); c = a + b; }
+    else if (op === '−') { a = big === 3 ? rnd(200, 999) : rnd(30, big === 2 ? 150 : 99); b = rnd(11, a - 5); c = a - b; }
+    else if (op === '×') { a = big === 3 ? rnd(12, 25) : rnd(3, 12); b = rnd(3, big === 3 ? 9 : 12); c = a * b; }
+    else { b = rnd(3, 12); c = rnd(3, big === 3 ? 25 : 12); a = b * c; }
     const truth = Math.random() < 0.5; let shown = c;
-    if (!truth) { const offs = [1, -1, 2, -2, 10, -10]; shown = c + pickOne(offs); if (op === '×' && Math.random() < 0.4) shown = a * (b + pickOne([1, -1])); if (shown < 0 || shown === c) shown = c + 1; }
+    if (!truth) { const offs = L >= 3 ? [1, -1, 2, -2] : [1, -1, 2, -2, 10, -10]; shown = c + pickOne(offs); if (L >= 3 && c > 20 && Math.random() < 0.35) { const d = String(c).split(''); if (d.length >= 2 && d[d.length - 1] !== d[d.length - 2]) { [d[d.length - 1], d[d.length - 2]] = [d[d.length - 2], d[d.length - 1]]; shown = +d.join(''); } } if (shown < 0 || shown === c) shown = c + 1; }
     return { text: `${a} ${op} ${b} = ${shown}`, truth: shown === c };
   },
   render: q => `<div class="tfq">${q.text}</div><div class="btn-row"><button class="btn" data-act="sgans" data-v="false">False</button><button class="btn primary" data-act="sgans" data-v="true">True</button></div>`,
@@ -2077,9 +2116,9 @@ GAMES.truefalse = speedGame({ id: 'truefalse', name: 'True or false', unit: 'poi
 GAMES.truefalse.key = k => (k === 'ArrowRight' ? GAMES.truefalse.answer('true') : k === 'ArrowLeft' ? GAMES.truefalse.answer('false') : false);
 
 /* Quick estimate: pick the closest answer before time runs out. */
-GAMES.quickest = speedGame({ id: 'quickest', name: 'Quick estimate', unit: 'points',
-  how: '<p>Pick the answer closest to the calculation. You don’t need to work it out exactly: the options are far enough apart to estimate. 60 seconds; a wrong answer takes a point off.</p>',
-  make: () => {
+GAMES.quickest = speedGame({ id: 'quickest', name: 'Quick estimate',
+  how: '<p>Pick the answer closest to the calculation: estimate, don’t work it out exactly. 60 seconds. Fast answers earn a speed bonus, streaks multiply your points, and the options get closer together as your streak grows.</p>',
+  make: L => {
     const k = rnd(0, 4); let text, v;
     if (k === 0) { const a = rnd(21, 98), b = rnd(21, 98); text = `${a} × ${b}`; v = a * b; }
     else if (k === 1) { const b = rnd(12, 49), q = rnd(21, 199); text = `${(b * q + rnd(0, b - 1)).toLocaleString('en-GB')} ÷ ${b}`; v = q; }
@@ -2087,12 +2126,115 @@ GAMES.quickest = speedGame({ id: 'quickest', name: 'Quick estimate', unit: 'poin
     else if (k === 3) { const p = rnd(105, 995) / 100, n = rnd(3, 9); text = `£${p.toFixed(2)} × ${n}`; v = p * n; }
     else { const a = rnd(1200, 9800), b = rnd(1200, 9800); text = `${a.toLocaleString('en-GB')} + ${b.toLocaleString('en-GB')}`; v = a + b; }
     const fmt = x => (k === 3 ? '£' + Math.round(x) : Math.round(x).toLocaleString('en-GB'));
-    const opts = shuffleR(Math.random, [1, pickOne([0.55, 0.6]), pickOne([1.45, 1.5]), pickOne([1.9, 2.1, 0.4])].map(f => fmt(v * f)));
+    const F = L >= 5 ? [0.85, 1.15, 1.3] : L >= 3 ? [0.75, 1.25, 1.5] : [0.55, 1.5, 2];   // closer options as the level rises
+    const opts = [...new Set(shuffleR(Math.random, [1, ...F].map(f => fmt(v * f))))]; if (opts.length < 4) return null;
     return { text, opts, right: fmt(v) };
   },
   render: q => `<div class="tfq">${q.text} ≈ ?</div><div class="qeopts">${q.opts.map(o => `<button class="btn" data-act="sgans" data-v="${o}">${o}</button>`).join('')}</div>`,
   judge: (q, v) => v === q.right });
 
+})();
+
+/* ---------- Arcade brain games: Falling numbers and Make the total ---------- */
+(() => {
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pickOne = a => a[Math.floor(Math.random() * a.length)];
+const mult = st => (st >= 20 ? 4 : st >= 10 ? 3 : st >= 5 ? 2 : 1);
+const fmtPts = n => n.toLocaleString('en-GB');
+
+/* Falling numbers: tap the numbers that fit the rule before they reach the floor. */
+GAMES.falling = (() => {
+  const g = { id: 'falling', name: 'Falling numbers', how: '<p>Numbers drift down the screen. Tap the ones that fit the rule before they reach the floor, and leave the others alone.</p><p>Missing a number that fits, or tapping one that doesn’t, costs a life; you have three. Every 8 hits brings a new rule and faster numbers. Streaks multiply your points.</p>' };
+  const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  const RULES = [
+    { t: 'even numbers', f: n => n % 2 === 0, from: 1 }, { t: 'odd numbers', f: n => n % 2 === 1, from: 1 }, { t: 'multiples of 3', f: n => n % 3 === 0, from: 1 },
+    { t: 'multiples of 4', f: n => n % 4 === 0, from: 2 }, { t: 'numbers more than 50', f: n => n > 50, from: 1 }, { t: 'numbers less than 20', f: n => n < 20, from: 1 },
+    { t: 'multiples of 7', f: n => n % 7 === 0, from: 3 }, { t: 'prime numbers', f: isPrime, from: 3 }, { t: 'square numbers', f: n => Number.isInteger(Math.sqrt(n)), from: 4 },
+  ];
+  let s = null, raf = 0, last = 0;
+  g.status = () => ({ text: store.best.falling ? `Best ${fmtPts(store.best.falling)}` : 'Play' });
+  g.enter = () => { cancelAnimationFrame(raf); s = null; g.draw(); };
+  g.leave = () => cancelAnimationFrame(raf);
+  const newRule = () => { const pool = RULES.filter(r => r.from <= s.level && (!s.rule || r.t !== s.rule.t)); s.rule = pickOne(pool); s.banner = Date.now(); };
+  function spawn() {
+    const want = Math.random() < 0.42; let n = 0;
+    for (let t = 0; t < 60; t++) { n = rnd(1, 99); if (s.rule.f(n) === want) break; }
+    s.items.push({ id: ++s.uid, n, x: rnd(6, 80), y: -12 });
+  }
+  function start() { s = { level: 1, hits: 0, lives: 3, points: 0, streak: 0, bestStreak: 0, items: [], uid: 0, spawnIn: 400, over: false, rule: null }; newRule(); g.draw(); last = performance.now(); raf = requestAnimationFrame(loop); }
+  function lose(why) { s.lives--; s.streak = 0; s.flash = why; s.flashAt = Date.now(); if (s.lives <= 0) { s.over = true; cancelAnimationFrame(raf); s.newBest = recordBest('falling', s.points); g.draw(); } }
+  function loop(now) {
+    if (!s || s.over) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const speed = 9 + s.level * 2.2;   // % of the play area per second
+    s.spawnIn -= dt * 1000; if (s.spawnIn <= 0) { spawn(); s.spawnIn = Math.max(480, 1150 - s.level * 85); }
+    for (const it of s.items) it.y += speed * dt;
+    const fallen = s.items.filter(it => it.y >= 92); s.items = s.items.filter(it => it.y < 92);
+    for (const it of fallen) if (s.rule.f(it.n)) { lose(`Missed ${it.n}`); if (s.over) return; }
+    paint(); raf = requestAnimationFrame(loop);
+  }
+  function paint() {   // move the numbers without rebuilding the page every frame
+    const area = $('#fallarea'); if (!area) return;
+    const have = new Set();
+    for (const it of s.items) { have.add(String(it.id)); let el = area.querySelector(`[data-id="${it.id}"]`); if (!el) { el = document.createElement('button'); el.className = 'fall-num'; el.dataset.act = 'fall'; el.dataset.id = it.id; el.textContent = it.n; el.style.left = it.x + '%'; area.appendChild(el); } el.style.top = it.y + '%'; }
+    area.querySelectorAll('.fall-num').forEach(el => { if (!have.has(el.dataset.id)) el.remove(); });
+    const hud = $('#fallhud'); if (hud) hud.innerHTML = hudHtml();
+    const ban = $('#fallban'); if (ban) { ban.textContent = `Tap ${s.rule.t}`; ban.classList.toggle('new', Date.now() - s.banner < 1500); }
+    const fl = $('#fallflash'); if (fl) { fl.textContent = s.flash && Date.now() - s.flashAt < 1200 ? s.flash : ''; }
+  }
+  const hudHtml = () => `<b class="gm-score">${fmtPts(s.points)}</b>${mult(s.streak) > 1 ? `<span class="gm-mult">×${mult(s.streak)}</span>` : ''}<span class="gm-lvl">Level ${s.level}</span><span class="lives">${'●'.repeat(Math.max(0, s.lives))}${'○'.repeat(3 - Math.max(0, s.lives))}</span>`;
+  function tap(id) {
+    if (!s || s.over) return false; const it = s.items.find(x => String(x.id) === String(id)); if (!it) return true;
+    s.items = s.items.filter(x => x !== it);
+    if (s.rule.f(it.n)) { s.hits++; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak); s.points += 100 * mult(s.streak) + s.level * 10; if (s.hits % 8 === 0) { s.level++; newRule(); } }
+    else lose(`${it.n} isn’t one of the ${s.rule.t}`);
+    if (!s.over) paint(); return true;
+  }
+  g.draw = () => {
+    setTitle(g.name);
+    if (!s) { $('#stage').innerHTML = `<p class="score-note">${store.best.falling ? `Your best: ${fmtPts(store.best.falling)} points` : 'No score yet'}</p><button class="btn primary big-start" data-act="start">Start</button><p class="score-note">3 lives · a new rule every 8 hits</p>`; return; }
+    if (s.over) { $('#stage').innerHTML = `<div class="result"><h2>${fmtPts(s.points)}</h2><p>${s.newBest ? 'New best! ' : ''}${s.hits} hits · reached level ${s.level} · best streak ${s.bestStreak}</p><p class="score-note">${s.flash || ''}</p><div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`; return; }
+    $('#stage').innerHTML = `<div class="gm-top" id="fallhud">${hudHtml()}</div><p class="fall-banner" id="fallban">Tap ${s.rule.t}</p><div class="fall-area" id="fallarea"><p class="fall-flash" id="fallflash"></p></div>`;
+    paint();
+  };
+  g.act = (act, b) => { if (act === 'start') { cancelAnimationFrame(raf); start(); return true; } if (act === 'fall') return tap(b.dataset.id); return false; };
+  g._state = () => s;
+  return g;
+})();
+
+/* Make the total: tap tiles that add up to the target. */
+GAMES.maketotal = (() => {
+  const g = { id: 'maketotal', name: 'Make the total', how: '<p>Tap tiles that add up exactly to the target. Using more tiles scores more, and every success adds 2 seconds and makes the targets a little bigger.</p><p>Go over the target and your selection resets, your streak ends and you lose 2 seconds.</p>' };
+  let s = null, timer = 0;
+  g.status = () => ({ text: store.best.maketotal ? `Best ${fmtPts(store.best.maketotal)}` : 'Play' });
+  g.enter = () => { clearInterval(timer); s = null; g.draw(); };
+  g.leave = () => clearInterval(timer);
+  const newTarget = () => { const k = Math.min(5, 2 + Math.floor(s.level / 2)), idx = shuffleR(Math.random, [...s.tiles.keys()]).slice(0, rnd(2, k)); s.target = idx.reduce((a, i) => a + s.tiles[i], 0); s.sel = []; };
+  function start() { s = { tiles: Array.from({ length: 16 }, () => rnd(1, 9)), level: 1, made: 0, points: 0, streak: 0, bestStreak: 0, end: Date.now() + 60000, over: false, sel: [], msg: '' }; newTarget(); g.draw(); clearInterval(timer); timer = setInterval(tick, 100); }
+  function tick() { const left = Math.max(0, s.end - Date.now()), el = $('#mtbar'); if (el) el.style.width = Math.min(100, (100 * left) / 60000) + '%'; const c = $('#mtclock'); if (c) c.textContent = Math.ceil(left / 1000) + 's'; if (left <= 0) { clearInterval(timer); s.over = true; s.newBest = recordBest('maketotal', s.points); g.draw(); } }
+  function tap(i) {
+    if (!s || s.over) return false;
+    if (s.sel.includes(i)) s.sel = s.sel.filter(x => x !== i); else s.sel.push(i);
+    const sum = s.sel.reduce((a, k) => a + s.tiles[k], 0);
+    if (sum === s.target) {
+      s.made++; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak); const gain = 50 * s.sel.length * mult(s.streak); s.points += gain; s.msg = `+${gain}${mult(s.streak) > 1 ? ' ×' + mult(s.streak) : ''}`; s.ok = true;
+      s.sel.forEach(k => (s.tiles[k] = rnd(1, 9 + Math.min(6, s.level)))); s.end += 2000; if (s.made % 4 === 0) s.level++; newTarget();
+    } else if (sum > s.target) { s.sel = []; s.streak = 0; s.end -= 2000; s.msg = `Over! −2s`; s.ok = false; }
+    g.draw(); return true;
+  }
+  g.draw = () => {
+    setTitle(g.name);
+    if (!s) { $('#stage').innerHTML = `<p class="score-note">${store.best.maketotal ? `Your best: ${fmtPts(store.best.maketotal)} points` : 'No score yet'}</p><button class="btn primary big-start" data-act="start">Start</button><p class="score-note">60 seconds · +2s for every total made</p>`; return; }
+    if (s.over) { $('#stage').innerHTML = `<div class="result"><h2>${fmtPts(s.points)}</h2><p>${s.newBest ? 'New best! ' : ''}${s.made} totals made · reached level ${s.level} · best streak ${s.bestStreak}</p><div class="btn-row"><button class="btn primary" data-act="start">Play again</button></div></div>`; return; }
+    const sum = s.sel.reduce((a, k) => a + s.tiles[k], 0);
+    $('#stage').innerHTML = `<div class="gm-top"><b class="gm-score">${fmtPts(s.points)}</b>${mult(s.streak) > 1 ? `<span class="gm-mult">×${mult(s.streak)}</span>` : ''}<span class="gm-lvl">Level ${s.level}</span><span id="mtclock">${Math.ceil(Math.max(0, s.end - Date.now()) / 1000)}s</span><span class="gm-pop ${s.ok ? 'ok' : 'bad'}">${s.msg}</span></div>
+      <div class="gm-bar"><span id="mtbar" style="width:${Math.min(100, (100 * Math.max(0, s.end - Date.now())) / 60000)}%"></span></div>
+      <div class="mt-target"><span>Make</span><b>${s.target}</b><small>so far ${sum}</small></div>
+      <div class="mt-grid">${s.tiles.map((v, i) => `<button class="mt-tile${s.sel.includes(i) ? ' sel' : ''}" data-act="mt" data-i="${i}">${v}</button>`).join('')}</div>`;
+  };
+  g.act = (act, b) => { if (act === 'start') { start(); return true; } if (act === 'mt') return tap(+b.dataset.i); return false; };
+  g._state = () => s;
+  return g;
+})();
 })();
 
 /* ---------- Sequences: what comes next? ---------- */
@@ -2261,57 +2403,76 @@ GAMES.clash = (() => {
   return g;
 })();
 
-/* ---------- Mental agility: switch between two rules. A shape with a number appears in one of two boxes. Left box: is
-   the shape curved or sharp? Right box: is the number odd or even? ---------- */
+/* ---------- Mental agility: two boxes, two rules. Each game picks a fresh pair of rules (and which arrow means what),
+   shown just before you start, so it trains switching rather than memory. Points: speed bonus × streak multiplier. ---------- */
 GAMES.agility = (() => {
-  const g = { id: 'agility', name: 'Mental agility', how: `<p>A shape with a number inside appears in one of two boxes.</p>
-    <p><b>Left box</b>: judge the <b>shape</b>. Press ← if it’s curved (a circle or an oval) and → if it has sharp corners.</p>
-    <p><b>Right box</b>: judge the <b>number</b>. Press ← if it’s odd and → if it’s even.</p>
-    <p>Answer as many as you can in 60 seconds; a wrong answer takes a point off. Use the buttons, or the arrow keys on a keyboard. At the end you’ll see your switch cost: how much slower you are when the rule changes.</p>` };
-  const SHAPES = { circle: true, oval: true, triangle: false, square: false, diamond: false, star: false };   // true = curved
+  const g = { id: 'agility', name: 'Mental agility', how: `<p>Something appears in one of two boxes. Each box has its own rule, and every game the rules change: shape (curved or sharp), colour (warm or cool), size (big or small), number (odd or even, or more or less than 5) or letter (vowel or consonant).</p>
+    <p>The rules are shown just before you start. Answer with ← and → (buttons or arrow keys) as fast as you can for 60 seconds. Quick answers earn a speed bonus, and a streak multiplies your points (×2 after 5, ×3 after 10, ×4 after 20). A mistake ends the streak.</p>` };
+  const CURVED = ['circle', 'oval'], SHARP = ['triangle', 'square', 'diamond', 'star'], WARM = ['#E8590C', '#E03131'], COOL = ['#1C7ED6', '#0CA678'];
+  // outer rules read the shape itself; inner rules read what is written inside it
+  const OUTER = { shape: { label: 'SHAPE', opts: ['curved', 'sharp'], read: it => (CURVED.includes(it.shape) ? 'curved' : 'sharp') }, colour: { label: 'COLOUR', opts: ['warm', 'cool'], read: it => (WARM.includes(it.col) ? 'warm' : 'cool') }, size: { label: 'SIZE', opts: ['big', 'small'], read: it => (it.big ? 'big' : 'small') } };
+  const INNER = { parity: { label: 'NUMBER', opts: ['odd', 'even'], read: it => (it.n % 2 ? 'odd' : 'even'), kind: 'num' }, magnitude: { label: 'NUMBER', opts: ['less than 5', 'more than 5'], read: it => (it.n < 5 ? 'less than 5' : 'more than 5'), kind: 'num' }, letter: { label: 'LETTER', opts: ['vowel', 'consonant'], read: it => ('AEIOU'.includes(it.ch) ? 'vowel' : 'consonant'), kind: 'letter' } };
   let s = null, timer = 0;
-  g.status = () => bestStatus('agility', 'points');
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  g.status = () => ({ text: store.best.agility ? `Best ${store.best.agility.toLocaleString('en-GB')}` : 'Play' });
   g.enter = () => { clearInterval(timer); s = null; g.draw(); };
   g.leave = () => clearInterval(timer);
-  const shapeSvg = (shape, n) => {
-    const P = { circle: '<circle cx="50" cy="50" r="38"/>', oval: '<ellipse cx="50" cy="50" rx="44" ry="30"/>', triangle: '<path d="M50 10 90 84H10Z"/>', square: '<rect x="14" y="14" width="72" height="72"/>', diamond: '<path d="M50 6 92 50 50 94 8 50Z"/>', star: '<path d="M50 6l12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 38l32-2Z"/>' }[shape];
-    return `<svg class="agshape" viewBox="0 0 100 100" role="img" aria-label="${shape} with ${n}"><g fill="var(--c-agility)" stroke="none">${P}</g><text x="50" y="${shape === 'triangle' ? 70 : 62}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="32" fill="#fff">${n}</text></svg>`;
+  function newRules() {   // one outer rule and one inner rule, in random boxes, with random arrow sides
+    const o = pick(Object.keys(OUTER)), i = pick(Object.keys(INNER)), outerLeft = Math.random() < 0.5;
+    const rule = (key, src) => { const r = src[key], flip = Math.random() < 0.5; return { key, label: r.label, read: r.read, kind: r.kind, left: r.opts[flip ? 1 : 0], right: r.opts[flip ? 0 : 1] }; };
+    const R = { L: outerLeft ? rule(o, OUTER) : rule(i, INNER), R: outerLeft ? rule(i, INNER) : rule(o, OUTER) };
+    R.kind = INNER[i].kind; return R;
+  }
+  const shapeSvg = it => {
+    const P = { circle: '<circle cx="50" cy="50" r="40"/>', oval: '<ellipse cx="50" cy="50" rx="46" ry="31"/>', triangle: '<path d="M50 8 93 86H7Z"/>', square: '<rect x="12" y="12" width="76" height="76"/>', diamond: '<path d="M50 4 95 50 50 96 5 50Z"/>', star: '<path d="M50 4l12.5 31 33 2.5-25.5 21 9 33L50 73 21 91.5l9-33L4.5 37.5l33-2.5Z"/>' }[it.shape];
+    const txt = s.rules.kind === 'letter' ? it.ch : it.n, sz = it.big ? 118 : 70;
+    return `<svg class="agshape pop" style="width:${sz}px;height:${sz}px" viewBox="0 0 100 100" role="img" aria-label="${it.shape}, ${txt}"><g fill="${it.col}">${P}</g><text x="50" y="${it.shape === 'triangle' ? 72 : 63}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="34" fill="#fff">${txt}</text></svg>`;
   };
-  function next() { const prev = s.item; s.item = { side: Math.random() < 0.5 ? 'L' : 'R', shape: pick(Object.keys(SHAPES)), n: 1 + Math.floor(Math.random() * 9), at: Date.now() }; s.item.sw = !!prev && prev.side !== s.item.side; g.draw(); }
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  function start() {
-    s = { right: 0, wrong: 0, end: Date.now() + 60000, over: false, item: null, rt: { sw: [], rep: [] }, last: null };
-    next(); clearInterval(timer);
-    timer = setInterval(() => { const left = Math.max(0, Math.ceil((s.end - Date.now()) / 1000)), el = $('#agclock'); if (el) el.textContent = left + 's'; if (left <= 0) finish(); }, 200);
+  function nextItem() {
+    const prev = s.item, n = pick([1, 2, 3, 4, 6, 7, 8, 9]);   // no 5, so "more or less than 5" is always clear
+    s.item = { side: Math.random() < 0.5 ? 'L' : 'R', shape: pick(CURVED.concat(SHARP)), col: pick(WARM.concat(COOL)), big: Math.random() < 0.5, n, ch: pick('AEIOUBCDFGHKMNPRST'.split('')), at: Date.now() };
+    s.item.sw = !!prev && prev.side !== s.item.side; g.draw();
+  }
+  const mult = st => (st >= 20 ? 4 : st >= 10 ? 3 : st >= 5 ? 2 : 1);
+  function play() {
+    s.phase = 'play'; s.end = Date.now() + 60000; nextItem(); clearInterval(timer);
+    timer = setInterval(() => { const left = Math.max(0, s.end - Date.now()), el = $('#agbar'); if (el) el.style.width = (100 * left) / 60000 + '%'; if (left <= 0) finish(); }, 100);
   }
   function finish() {
-    clearInterval(timer); s.over = true; s.score = Math.max(0, s.right - s.wrong);
+    clearInterval(timer); s.phase = 'over';
     const avg = a => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null); s.avgSw = avg(s.rt.sw); s.avgRep = avg(s.rt.rep);
-    s.newBest = recordBest('agility', s.score); g.draw();
+    s.newBest = recordBest('agility', s.points); g.draw();
   }
-  function answer(key) {   // key: 'L' (←) or 'R' (→)
-    if (!s || s.over || !s.item) return false;
-    const it = s.item, want = it.side === 'L' ? (SHAPES[it.shape] ? 'L' : 'R') : (it.n % 2 ? 'L' : 'R'), ok = key === want, rt = Date.now() - it.at;
-    if (ok) { s.right++; (it.sw ? s.rt.sw : s.rt.rep).push(rt); } else s.wrong++;
-    s.last = { ok, why: it.side === 'L' ? `${it.shape} is ${SHAPES[it.shape] ? 'curved' : 'sharp'}` : `${it.n} is ${it.n % 2 ? 'odd' : 'even'}` };
-    next(); return true;
+  function answer(key) {
+    if (!s || s.phase !== 'play') return false;
+    const it = s.item, rule = s.rules[it.side], val = rule.read(it), want = val === rule.left ? 'L' : 'R', ok = key === want, rt = Date.now() - it.at;
+    if (ok) { s.right++; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak); const bonus = Math.max(0, Math.round(100 * (1 - (rt - 400) / 1600))), gain = (100 + Math.min(100, bonus)) * mult(s.streak); s.points += gain; s.pop = `+${gain}${mult(s.streak) > 1 ? ' ×' + mult(s.streak) : ''}`; (it.sw ? s.rt.sw : s.rt.rep).push(rt); }
+    else { s.wrong++; s.streak = 0; s.points = Math.max(0, s.points - 50); s.pop = `✗ that was ${val}`; }
+    s.popOk = ok; nextItem(); return true;
   }
+  const ruleText = r => `<b>${r.label}</b>: ${r.left} ← · → ${r.right}`;
   g.draw = () => {
     setTitle(g.name);
-    if (!s) { $('#stage').innerHTML = introHtml('agility', 'points') + '<p class="score-note">Left box: shape · Right box: number · 60 seconds</p>'; return; }
-    if (s.over) {
-      const cost = s.avgSw !== null && s.avgRep !== null ? s.avgSw - s.avgRep : null;
-      $('#stage').innerHTML = overHtml('agility', s.score, 'points', s.newBest).replace('</h2>', `</h2><p>${s.right} right, ${s.wrong} wrong</p>${s.avgRep !== null ? `<p>Average answer: ${s.avgRep} ms when the rule stayed the same${s.avgSw !== null ? `, ${s.avgSw} ms when it switched` : ''}.</p>` : ''}${cost !== null ? `<p class="kexplain">Your switch cost was <b>${cost > 0 ? cost + ' ms' : 'nothing'}</b>: the extra time it takes to change rules. Practice shrinks it.</p>` : ''}`);
-      return;
+    if (!s) { $('#stage').innerHTML = `<p class="score-note">${store.best.agility ? `Your best: ${store.best.agility.toLocaleString('en-GB')} points` : 'No score yet'}</p><button class="btn primary big-start" data-act="start">Start</button><p class="score-note">New rules every game · 60 seconds</p>`; return; }
+    if (s.phase === 'rules') {
+      $('#stage').innerHTML = `<div class="agcard"><h3>This game’s rules</h3><div class="agrules"><div><span>Left box</span><p>${ruleText(s.rules.L)}</p></div><div><span>Right box</span><p>${ruleText(s.rules.R)}</p></div></div><p class="score-note">Judge only the rule for the box the item appears in.</p><button class="btn primary big-start" data-act="aggo">Go</button></div>`; return;
     }
-    const it = s.item, box = side => `<div class="agbox${it.side === side ? ' on' : ''}"><span class="aglab">${side === 'L' ? 'Shape' : 'Number'}</span>${it.side === side ? shapeSvg(it.shape, it.n) : ''}<span class="agrule">${side === 'L' ? '← curved · sharp →' : '← odd · even →'}</span></div>`;
-    $('#stage').innerHTML = `<div class="hud"><span>Score ${s.right - s.wrong}</span><span id="agclock">${Math.max(0, Math.ceil((s.end - Date.now()) / 1000))}s</span></div>
-      <p class="sgflash ${s.last ? (s.last.ok ? 'ok' : 'bad') : ''}">${s.last ? (s.last.ok ? '✓' : `✗ ${s.last.why}`) : ''}</p>
+    if (s.phase === 'over') {
+      const cost = s.avgSw !== null && s.avgRep !== null ? s.avgSw - s.avgRep : null;
+      $('#stage').innerHTML = `<div class="result"><h2>${s.points.toLocaleString('en-GB')}</h2><p>${s.newBest ? 'New best! ' : ''}${s.right} right, ${s.wrong} wrong · best streak ${s.bestStreak}</p>${s.avgRep !== null ? `<p>Average answer ${s.avgRep} ms${s.avgSw !== null ? `, ${s.avgSw} ms just after a switch` : ''}.</p>` : ''}${cost !== null ? `<p class="kexplain">Switch cost: <b>${cost > 0 ? cost + ' ms' : 'none'}</b>, the extra time it takes to change rules.</p>` : ''}<div class="btn-row"><button class="btn primary" data-act="start">Play again (new rules)</button></div></div>`; return;
+    }
+    const it = s.item, box = side => `<div class="agbox${it.side === side ? ' on' : ''}"><span class="aglab">${side === 'L' ? 'Left' : 'Right'} · ${s.rules[side].label}</span>${it.side === side ? shapeSvg(it) : ''}<span class="agrule">${s.rules[side].left} ← · → ${s.rules[side].right}</span></div>`;
+    $('#stage').innerHTML = `<div class="gm-top"><b class="gm-score">${s.points.toLocaleString('en-GB')}</b>${mult(s.streak) > 1 ? `<span class="gm-mult">×${mult(s.streak)}</span>` : ''}<span class="gm-pop ${s.popOk ? 'ok' : 'bad'}" key="${Date.now()}">${s.pop || ''}</span></div><div class="gm-bar"><span id="agbar" style="width:${(100 * Math.max(0, s.end - Date.now())) / 60000}%"></span></div>
       <div class="agboxes">${box('L')}${box('R')}</div>
       <div class="agkeys"><button class="btn primary" data-act="agL" aria-label="Left">←</button><button class="btn primary" data-act="agR" aria-label="Right">→</button></div>`;
   };
-  g.act = (act) => { if (act === 'start') { start(); return true; } if (act === 'agL') return answer('L'); if (act === 'agR') return answer('R'); return false; };
-  g.key = k => (k === 'ArrowLeft' ? answer('L') : k === 'ArrowRight' ? answer('R') : false);
+  g.act = act => {
+    if (act === 'start') { clearInterval(timer); s = { phase: 'rules', rules: newRules(), points: 0, right: 0, wrong: 0, streak: 0, bestStreak: 0, rt: { sw: [], rep: [] }, item: null, pop: '' }; g.draw(); return true; }
+    if (act === 'aggo' && s && s.phase === 'rules') { play(); return true; }
+    if (act === 'agL') return answer('L'); if (act === 'agR') return answer('R');
+    return false;
+  };
+  g.key = k => (k === 'ArrowLeft' ? answer('L') : k === 'ArrowRight' ? answer('R') : k === 'Enter' && s && s.phase === 'rules' ? (play(), true) : false);
   g._state = () => s;
   return g;
 })();
@@ -3617,7 +3778,7 @@ GAMES.studio = (() => {
   const BOTS = [
     // Pip, Bea and Cal: the engine's top moves, picked with human-like randomness and the odd careless move.
     // Measured in thousands of games against Stockfish's calibrated 1350 level (Dot), then Cal, then Bea.
-    { id: 'pip', name: 'Pip', rating: 400, human: { depth: 1, k: 12, temp: 210, blunder: 0.27 }, line: 'Knows the rules, but leaves pieces hanging and misses threats.', colour: '#6CA0DC' },
+    { id: 'pip', name: 'Pip', rating: 400, human: { natural: true, depth: 1, k: 14, temp: 60, ok: 150, mistake: 0.29, band: [150, 600], blunder: 0.32, book: 4, obv: 0.6 }, line: 'Knows the rules, but leaves pieces hanging and misses threats.', colour: '#6CA0DC' },
     { id: 'bea', name: 'Bea', rating: 700, human: { natural: true, depth: 2, k: 14, temp: 40, ok: 100, mistake: 0.275, band: [120, 450], blunder: 0.29, book: 6, obv: 0.3 }, line: 'Spots free pieces, but leaves plenty of her own en prise.', colour: '#E8A33D' },
     { id: 'cal', name: 'Cal', rating: 1000, human: { natural: true, depth: 3, k: 14, temp: 20, ok: 60, mistake: 0.22, band: [100, 350], blunder: 0.2, book: 8, obv: 0.1 }, line: 'Looks a move ahead and dodges simple traps; misses deeper tactics.', colour: '#4DAA7C' },
     { id: 'dot', name: 'Dot', rating: 1350, elo: 1350, time: 250, line: 'A solid club player.', colour: '#C0587E' },
