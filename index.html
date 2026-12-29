@@ -332,6 +332,8 @@ span.cd-l:empty { background: var(--line); }
 .stage > .wg-words { flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: flex-start; }
 .wg-words span { padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 650; }
 .wg-end b { width: 100%; text-align: center; color: var(--muted); }
+.wg-mini span { position: relative; } .wg-mini span.on { background: #2E9E5B; color: #fff; border-color: #2E9E5B; } .wg-mini span i { position: absolute; top: 1px; right: 3px; font-size: 9px; font-style: normal; font-weight: 800; }
+.wg-miss { padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: inherit; font-size: 14px; font-weight: 650; cursor: pointer; } .wg-miss.on { background: #2E9E5B; color: #fff; text-decoration: none; }
 .wg-mini { display: grid; grid-template-columns: repeat(4, 30px); gap: 3px; } .wg-mini span { display: grid; place-items: center; height: 30px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-weight: 800; font-size: 14px; }
 /* Word ladder */
 .stage > .ld-ladder { flex: 1 1 0; min-height: 0; overflow-y: auto; }
@@ -4442,8 +4444,9 @@ GAMES.wordgrid = (() => {
       const missed = s.common.filter(w => !s.found.includes(w)).sort((a, b) => b.length - a.length || a.localeCompare(b));
       const possible = s.common.reduce((t, w) => t + PTS(w.length), 0);
       $('#stage').innerHTML = `<div class="result"><h2>${plural(s.score, 'point')}</h2><p>${s.newBest ? 'New best! ' : store.best.wordgrid ? `Your best: ${store.best.wordgrid}. ` : ''}You found ${plural(s.found.length, 'word')}; the grid had ${s.common.length} everyday words worth ${possible}.</p></div>
-        <div class="wg-mini">${s.grid.map(c => `<span>${face(c)}</span>`).join('')}</div>
-        <div class="wg-words wg-end"><b>Missed</b> ${missed.map(w => `<span>${w.toUpperCase()}</span>`).join('') || '<em>Nothing! Every everyday word found.</em>'}</div>
+        <div class="wg-mini" id="wg-mini">${s.grid.map((c, i) => `<span data-i="${i}">${face(c)}<i></i></span>`).join('')}</div>
+        <p class="score-note" id="wg-howto">Tap a missed word to see how it’s made on the grid.</p>
+        <div class="wg-words wg-end"><b>Missed</b> ${missed.map(w => `<button class="wg-miss" data-act="wg-show" data-w="${w}">${w.toUpperCase()}</button>`).join('') || '<em>Nothing! Every everyday word found.</em>'}</div>
         <div class="btn-row"><button class="btn primary" data-act="wg-start">New grid</button><button class="btn" data-act="wg-menu">Menu</button></div>`;
       return;
     }
@@ -4477,8 +4480,8 @@ GAMES.wordgrid = (() => {
   };
   g.key = k => {
     if (!s || s.over) return false;
-    if (/^[a-z]$/i.test(k)) { const typed = (s.typed || '') + k.toLowerCase(), p = pathFor(s.grid, typed); if (p) { s.typed = typed; s.path = p; paint(); } return true; }
-    if (k === 'Backspace') { s.typed = (s.typed || '').slice(0, -1); s.path = s.typed ? pathFor(s.grid, s.typed) || [] : []; paint(); return true; }
+    if (/^[a-z]$/i.test(k)) { const c = k.toLowerCase(); if (c === 'u' && s.autoU) { s.autoU = false; return true; } const typed = (s.typed || '') + (c === 'q' ? 'qu' : c), p = pathFor(s.grid, typed); if (p) { s.typed = typed; s.path = p; s.autoU = c === 'q'; paint(); } return true; }   // the Qu tile: typing q enters both letters
+    if (k === 'Backspace') { s.autoU = false; s.typed = /qu$/.test(s.typed || '') ? s.typed.slice(0, -2) : (s.typed || '').slice(0, -1); s.path = s.typed ? pathFor(s.grid, s.typed) || [] : []; paint(); return true; }
     if (k === 'Enter') { const w = s.path.length ? wordOf(s.path) : ''; s.typed = ''; submit(w); return true; }
     return false;
   };
@@ -4486,6 +4489,13 @@ GAMES.wordgrid = (() => {
     if (act === 'wg-start') { start(); return true; }
     if (act === 'wg-menu') { s = null; g.draw(); return true; }
     if (act === 'wg-mins') { mins = +b.dataset.v; store.wgMins = mins; save(); g.draw(); return true; }
+    if (act === 'wg-show' && s && s.over) {   // light up the path of a missed word, numbered in order
+      const path = pathFor(s.grid, b.dataset.w) || [];
+      document.querySelectorAll('#wg-mini span').forEach(t => { const k = path.indexOf(+t.dataset.i); t.classList.toggle('on', k >= 0); t.querySelector('i').textContent = k >= 0 ? k + 1 : ''; });
+      document.querySelectorAll('.wg-miss').forEach(x => x.classList.toggle('on', x === b));
+      const h = $('#wg-howto'); if (h) h.textContent = path.length ? `${b.dataset.w.toUpperCase()}: follow the numbers (diagonals count, and Qu is one tile)` : '';
+      return true;
+    }
     if (!s || s.over) return false;
     if (act === 'wg-clear') { s.path = []; s.typed = ''; s.flash = ''; paint(); return true; }
     if (act === 'wg-enter') { const w = s.path.length ? wordOf(s.path) : ''; s.typed = ''; submit(w); return true; }
