@@ -80,3 +80,5 @@ All three weak chess bots (Pip, Bea, Cal) now play in the natural style and rare
 Brain games made more game-like (inspired by Elevate: points, speed bonuses, streak multipliers ×2/×3/×4, difficulty that rises with your streak). Mental agility now picks a fresh pair of rules every game (shape, colour, size, number parity or size, letter) with random arrow sides, shown on a rule card before you start. New arcade games: Falling numbers (tap the numbers that fit the rule before they land; 3 lives; a new rule every 8 hits) and Make the total (tap tiles that add up to the target; +2 s per total). Fixed: centred game boxes now have a real width (Falling numbers' play area had collapsed to zero width).
 
 Word grid: tap a missed word at the end to see its path on the grid, numbered tile by tile (every listed word was checked to be makeable: 126,829 words over 3,000 grids). Typing q on a keyboard now enters the whole Qu tile.
+
+Navigation: screens replace each other instead of adding browser history, and horizontal overscroll navigation is off, so swiping back or forward no longer moves between screens. Use the ‹ IQ button to go home.
