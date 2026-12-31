@@ -1515,7 +1515,7 @@ GAMES.globe = (() => {
     if (c.n === target.n) { st.status = 'won'; view = { x: 0, y: 0, w: data.w, h: data.h }; persist(); if (!practice) recordDaily('globe', true); }
     else persist();
     g.draw();
-    if (st.status === 'playing' && !isTouch()) { const n = $('#gq'); if (n) n.focus(); }
+    if (st.status === 'playing') { const n = $('#gq'); if (n) n.focus({ preventScroll: true }); }   // keep the keyboard up for the next guess, on phones too
   }
   /* map: drag to pan, pinch or wheel to zoom */
   const pointers = new Map();
