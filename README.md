@@ -82,3 +82,5 @@ Brain games made more game-like (inspired by Elevate: points, speed bonuses, str
 Word grid: tap a missed word at the end to see its path on the grid, numbered tile by tile (every listed word was checked to be makeable: 126,829 words over 3,000 grids). Typing q on a keyboard now enters the whole Qu tile.
 
 Navigation: screens replace each other instead of adding browser history, and horizontal overscroll navigation is off, so swiping back or forward no longer moves between screens. Use the ‹ IQ button to go home.
+
+Word grid scoring: points by length (3 letters 1, 4 letters 2, 5 letters 3, 6 letters 5, 7 letters 8, 8 letters 11, +3 for each extra letter), multiplied for rarer words (uncommon ×1.5, rare ×2), plus a bonus for awkward letters (+2 J, Q, X, Z; +1 K, V, W, Y). The pop-up shows the breakdown and found words show their points.

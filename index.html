@@ -331,6 +331,7 @@ span.cd-l:empty { background: var(--line); }
 .wg-cur { min-height: 34px; font-size: 24px; font-weight: 800; letter-spacing: .06em; } .wg-cur.good { color: var(--good); font-size: 18px; } .wg-cur.bad { color: var(--bad); font-size: 18px; }
 .wg-words { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; max-width: 440px; justify-content: center; }
 .stage > .wg-words { flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: flex-start; }
+.wg-words span sup { font-size: 10px; margin-left: 3px; opacity: .7; font-weight: 800; }
 .wg-words span { padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 650; }
 .wg-end b { width: 100%; text-align: center; color: var(--muted); }
 .wg-mini span { position: relative; } .wg-mini span.on { background: #2E9E5B; color: #fff; border-color: #2E9E5B; } .wg-mini span i { position: absolute; top: 1px; right: 3px; font-size: 9px; font-style: normal; font-weight: 800; }
@@ -4358,9 +4359,13 @@ GAMES.g24 = (() => {
 
 /* ---------- Word grid: find words in a 4×4 grid of letters (Boggle) ---------- */
 GAMES.wordgrid = (() => {
-  const g = { id: 'wordgrid', name: 'Word grid', how: '<p>Find words by joining letters that touch, across, down or diagonally. Each letter is used once per word, and words need at least three letters. Drag your finger across the letters, or tap them and press Enter.</p><p>Points: 3–4 letters 1, 5 letters 2, 6 letters 3, 7 letters 5, 8 or more 11. When time’s up you’ll see the everyday words you missed.</p>' };
+  const g = { id: 'wordgrid', name: 'Word grid', how: '<p>Find words by joining letters that touch, across, down or diagonally. Each letter is used once per word, and words need at least three letters. Drag your finger across the letters, or tap them and press Enter.</p><p>Points: 3 letters 1, 4 letters 2, 5 letters 3, 6 letters 5, 7 letters 8, 8 letters 11, and 3 more for every extra letter. Rarer words are worth more: uncommon words ×1.5 and rare words ×2. Awkward letters add a bonus: +2 for each J, Q, X or Z and +1 for each K, V, W or Y. When time’s up you’ll see the everyday words you missed.</p>' };
   const DICE = ['AAEEGN', 'ABBJOO', 'ACHOPS', 'AFFKPS', 'AOOTTW', 'CIMOTU', 'DEILRX', 'DELRVY', 'DISTTY', 'EEGHNW', 'EEINSU', 'EHRTVW', 'EIOSST', 'ELRTTY', 'HIMNQU', 'HLNNRZ'];
-  const PTS = n => (n <= 4 ? 1 : n === 5 ? 2 : n === 6 ? 3 : n === 7 ? 5 : 11);
+  // Points: longer words score more, rarer words are multiplied (everyday ×1, uncommon ×1.5, rare ×2), and awkward letters add a bonus
+  const LEN_PTS = n => (n <= 3 ? 1 : n === 4 ? 2 : n === 5 ? 3 : n === 6 ? 5 : n === 7 ? 8 : 11 + 3 * (n - 8));
+  const MULT = [1, 1.5, 2], TIER = ['everyday', 'uncommon', 'rare'], LETTER = { j: 2, q: 2, x: 2, z: 2, k: 1, v: 1, w: 1, y: 1 };
+  const tierOf = w => (W.top && W.top.has(w) ? 0 : W.common.has(w) ? 1 : 2);
+  const scoreOf = w => { const t = tierOf(w), bonus = [...w.replace(/qu/g, 'q')].reduce((a, c) => a + (LETTER[c] || 0), 0); return { pts: Math.round(LEN_PTS(w.length) * MULT[t]) + bonus, t, bonus }; };
   let s = null, W = null, prefixes = null, timer = 0, mins = 2, drag = null;
   g.status = () => ({ text: store.best.wordgrid ? `Best ${store.best.wordgrid}` : 'Play' });
   const face = c => (c === 'Q' ? 'Qu' : c);
@@ -4426,13 +4431,13 @@ GAMES.wordgrid = (() => {
     if (!word || word.length < 3) { s.flash = word ? 'Too short' : ''; s.ok = false; return paint(); }
     if (s.found.includes(word)) { s.flash = `Already found ${word.toUpperCase()}`; s.ok = false; return paint(); }
     if (!W.all.has(word)) { s.flash = `${word.toUpperCase()} isn’t a word`; s.ok = false; return paint(); }
-    s.found.unshift(word); s.score += PTS(word.length); s.flash = `${word.toUpperCase()} +${PTS(word.length)}`; s.ok = true; paint(true);
+    const sc = scoreOf(word); s.found.unshift(word); s.score += sc.pts; s.flash = `${word.toUpperCase()} +${sc.pts}${sc.t ? ` · ${TIER[sc.t]} ×${MULT[sc.t]}` : ''}${sc.bonus ? ` · letters +${sc.bonus}` : ''}`; s.ok = true; paint(true);
   }
   function paint(list) {   // update in place while playing, so a drag isn't interrupted
     document.querySelectorAll('.wg-t').forEach(t => { const i = +t.dataset.i, k = s.path.indexOf(i); t.classList.toggle('on', k >= 0); t.classList.toggle('tip', k === s.path.length - 1 && k >= 0); });
     const cur = $('#wg-cur'); if (cur) { cur.textContent = s.path.length ? wordOf(s.path).toUpperCase() : s.flash; cur.className = 'wg-cur' + (!s.path.length && s.flash ? (s.ok ? ' good' : ' bad') : ''); }
     const sc = $('#wg-score'); if (sc) sc.textContent = plural(s.score, 'point');
-    if (list) { const l = $('#wg-found'); if (l) l.innerHTML = s.found.map(w => `<span>${w.toUpperCase()}</span>`).join(''); }
+    if (list) { const l = $('#wg-found'); if (l) l.innerHTML = s.found.map(w => `<span>${w.toUpperCase()}<sup>${scoreOf(w).pts}</sup></span>`).join(''); }
   }
   g.draw = () => {
     if (!W) return;
@@ -4444,7 +4449,7 @@ GAMES.wordgrid = (() => {
     }
     if (s.over) {
       const missed = s.common.filter(w => !s.found.includes(w)).sort((a, b) => b.length - a.length || a.localeCompare(b));
-      const possible = s.common.reduce((t, w) => t + PTS(w.length), 0);
+      const possible = s.common.reduce((t, w) => t + scoreOf(w).pts, 0);
       $('#stage').innerHTML = `<div class="result"><h2>${plural(s.score, 'point')}</h2><p>${s.newBest ? 'New best! ' : store.best.wordgrid ? `Your best: ${store.best.wordgrid}. ` : ''}You found ${plural(s.found.length, 'word')}; the grid had ${s.common.length} everyday words worth ${possible}.</p></div>
         <div class="wg-mini" id="wg-mini">${s.grid.map((c, i) => `<span data-i="${i}">${face(c)}<i></i></span>`).join('')}</div>
         <p class="score-note" id="wg-howto">Tap a missed word to see how it’s made on the grid.</p>
@@ -4456,7 +4461,7 @@ GAMES.wordgrid = (() => {
       <div class="wg-cur" id="wg-cur"></div>
       <div class="wg-grid" id="wg-grid">${s.grid.map((c, i) => `<div class="wg-t" data-i="${i}"><span>${face(c)}</span></div>`).join('')}</div>
       <div class="btn-row"><button class="btn" data-act="wg-clear">Clear</button><button class="btn primary" data-act="wg-enter">Enter</button><button class="btn" data-act="wg-stop">End</button></div>
-      <div class="wg-words" id="wg-found" data-optional="1">${s.found.map(w => `<span>${w.toUpperCase()}</span>`).join('')}</div>`;
+      <div class="wg-words" id="wg-found" data-optional="1">${s.found.map(w => `<span>${w.toUpperCase()}<sup>${scoreOf(w).pts}</sup></span>`).join('')}</div>`;
     const grid = $('#wg-grid');
     fitStage(() => { const size = Math.max(220, Math.floor(Math.min(stageWidth(), 440, spareFor(grid)))); grid.style.width = grid.style.height = size + 'px'; });
     // finger and mouse: press on a letter and drag; letters are only picked up near their centre
@@ -4487,6 +4492,7 @@ GAMES.wordgrid = (() => {
     if (k === 'Enter') { const w = s.path.length ? wordOf(s.path) : ''; s.typed = ''; submit(w); return true; }
     return false;
   };
+  g._state = () => s; g._score = w => scoreOf(w);   // used by the checks
   g.act = (act, b) => {
     if (act === 'wg-start') { start(); return true; }
     if (act === 'wg-menu') { s = null; g.draw(); return true; }
